@@ -1,0 +1,162 @@
+{
+    "kind":  "singleType",
+    "collectionName":  "homepages",
+    "info":  {
+                 "singularName":  "homepage",
+                 "pluralName":  "homepages",
+                 "displayName":  "Homepage"
+             },
+    "options":  {
+                    "draftAndPublish":  true
+                },
+    "pluginOptions":  {
+                          "i18n":  {
+                                       "localized":  true
+                                   }
+                      },
+    "attributes":  {
+                       "heroKicker":  {
+                                          "type":  "string",
+                                          "required":  true
+                                      },
+                       "heroTitle":  {
+                                         "type":  "string",
+                                         "required":  true
+                                     },
+                       "heroIntro":  {
+                                         "type":  "text",
+                                         "required":  true
+                                     },
+                       "heroImage":  {
+                                         "type":  "media",
+                                         "multiple":  false,
+                                         "allowedTypes":  [
+                                                              "images"
+                                                          ]
+                                     },
+                       "heroImageUrl":  {
+                                            "type":  "string"
+                                        },
+                       "heroImageAlt":  {
+                                            "type":  "string",
+                                            "required":  true
+                                        },
+                       "musicHeading":  {
+                                            "type":  "string",
+                                            "required":  true
+                                        },
+                       "musicIntro":  {
+                                          "type":  "text"
+                                      },
+                       "aboutKicker":  {
+                                           "type":  "string",
+                                           "required":  true
+                                       },
+                       "aboutHeading":  {
+                                            "type":  "string",
+                                            "required":  true
+                                        },
+                       "aboutBody":  {
+                                         "type":  "text",
+                                         "required":  true
+                                     },
+                       "portrait":  {
+                                        "type":  "media",
+                                        "multiple":  false,
+                                        "allowedTypes":  [
+                                                             "images"
+                                                         ]
+                                    },
+                       "portraitUrl":  {
+                                           "type":  "string"
+                                       },
+                       "portraitAlt":  {
+                                           "type":  "string",
+                                           "required":  true
+                                       },
+                       "stats":  {
+                                     "type":  "component",
+                                     "component":  "shared.stat",
+                                     "repeatable":  true
+                                 },
+                       "videoHeading":  {
+                                            "type":  "string",
+                                            "required":  true
+                                        },
+                       "featuredVideoUrl":  {
+                                                "type":  "string",
+                                                "required":  true
+                                            },
+                       "featuredVideoImage":  {
+                                                  "type":  "media",
+                                                  "multiple":  false,
+                                                  "allowedTypes":  [
+                                                                       "images"
+                                                                   ]
+                                              },
+                       "featuredVideoImageUrl":  {
+                                                     "type":  "string"
+                                                 },
+                       "featuredVideoImageAlt":  {
+                                                     "type":  "string",
+                                                     "required":  true
+                                                 },
+                       "galleryHeading":  {
+                                              "type":  "string",
+                                              "required":  true
+                                          },
+                       "bookingHeading":  {
+                                              "type":  "string",
+                                              "required":  true
+                                          },
+                       "seo":  {
+                                   "type":  "component",
+                                   "component":  "shared.seo",
+                                   "repeatable":  false
+                               },
+                       "musicKicker":  {
+                                           "type":  "string",
+                                           "required":  true
+                                       },
+                       "musicCtaLabel":  {
+                                             "type":  "string",
+                                             "required":  true
+                                         },
+                       "videoKicker":  {
+                                           "type":  "string",
+                                           "required":  true
+                                       },
+                       "videoIntro":  {
+                                          "type":  "string",
+                                          "required":  true
+                                      },
+                       "videoCtaLabel":  {
+                                             "type":  "string",
+                                             "required":  true
+                                         },
+                       "galleryKicker":  {
+                                             "type":  "string",
+                                             "required":  true
+                                         },
+                       "galleryCategoriesLabel":  {
+                                                      "type":  "string",
+                                                      "required":  true
+                                                  },
+                       "bookingKicker":  {
+                                             "type":  "string",
+                                             "required":  true
+                                         },
+                       "bookingCtaLabel":  {
+                                               "type":  "string",
+                                               "required":  true
+                                           },
+                       "pressKitCtaLabel":  {
+                                                "type":  "string",
+                                                "required":  true
+                                            },
+                       "tickerText":  {
+                                          "type":  "string",
+                                          "required":  true
+                                      }
+                   }
+}

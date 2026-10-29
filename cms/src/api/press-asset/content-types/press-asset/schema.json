@@ -1,0 +1,53 @@
+{
+    "kind":  "collectionType",
+    "collectionName":  "press_assets",
+    "info":  {
+                 "singularName":  "press-asset",
+                 "pluralName":  "press-assets",
+                 "displayName":  "Press asset"
+             },
+    "options":  {
+                    "draftAndPublish":  true
+                },
+    "pluginOptions":  {
+                          "i18n":  {
+                                       "localized":  true
+                                   }
+                      },
+    "attributes":  {
+                       "title":  {
+                                     "type":  "string",
+                                     "required":  true
+                                 },
+                       "description":  {
+                                           "type":  "text"
+                                       },
+                       "file":  {
+                                    "type":  "media",
+                                    "multiple":  false,
+                                    "allowedTypes":  [
+                                                         "files",
+                                                         "images"
+                                                     ]
+                                },
+                       "externalUrl":  {
+                                           "type":  "string"
+                                       },
+                       "kind":  {
+                                    "type":  "enumeration",
+                                    "enum":  [
+                                                 "photo",
+                                                 "logo",
+                                                 "rider",
+                                                 "biography",
+                                                 "other"
+                                             ],
+                                    "required":  true
+                                },
+                       "order":  {
+                                     "type":  "integer",
+                                     "required":  true,
+                                     "default":  0
+                                 }
+                   }
+}

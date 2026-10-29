@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "status": "complete",
+  "context_path": "docs/PROJECT_CONTEXT.md",
+  "scope": ["product.identity", "product.purpose", "product.language", "architecture.structure", "architecture.context", "environment.setup", "validation.commands", "delivery.git", "delivery.plans", "delivery.tracking", "delivery.pr", "agents.models", "agents.conventions"],
+  "decisions": {
+    "product.identity": {"status": "confirmed", "source": "project.name dj-site: workspace e remoto origin; produto Scorpion Live: package.json displayName e páginas"},
+    "product.purpose": {"status": "confirmed", "source": "Propósito e termos hero/booking/press kit/CMS: app/page.tsx, app/presskit/page.tsx e plano 002; público e prioridade música/booking: resposta do usuário"},
+    "product.language": {"status": "confirmed", "source": "pt-BR: convenção explícita de plans/README.md e idioma da conversa"},
+    "architecture.structure": {"status": "confirmed", "source": "Componentes/responsabilidades: app/, lib/strapi/, cms/, worker/, scripts/ e seus arquivos; limites server-side e runtime independente: README, plano 001 e cms/OPERATIONS; preservar base e importar direção visual: pedido do usuário/plano 002; exceção fixtures dev/test: content.ts; checks de contrato/renderização: tests/; sem regra adicional de camadas imposta"},
+    "architecture.context": {"status": "confirmed", "source": "Contextos Node/React correspondem aos package.json e código; contexto consumidor docs/PROJECT_CONTEXT.md reúne convenções reais e fontes"},
+    "environment.setup": {"status": "confirmed", "source": "Runtime/package manager: package.json e lockfiles; serviços e SQLite: scripts/dev-local.mjs; build Bash/GNU timeout: run-build.mjs e build-verified.sh; serviços desligados a pedido do usuário; mecanismos de autenticação documentados sem valores"},
+    "validation.commands": {"status": "confirmed", "source": "IDs/cwd/argv: package.json raiz/CMS; escopo e pré-requisitos: scripts e testes inspecionados; obrigatoriedade por área confirmada pelo usuário; não executados no setup"},
+    "delivery.git": {"status": "confirmed", "source": "remote origin e repository adminorcode/dj-site: git remote -v; base_branch main: usuário; branch_pattern codex/{ticket}-{slug}: prefixo exigido pela sessão; nenhum rename/commit/push efetuado"},
+    "delivery.plans": {"status": "confirmed", "source": "paths plans/ e plans/STATUS.md: convenção existente e confirmação explícita do usuário"},
+    "delivery.tracking": {"status": "confirmed", "source": "provider none: usuário escolheu somente acompanhamento local; list_id/workspace_id/statuses externos não se aplicam sem provider"},
+    "delivery.pr": {"status": "confirmed", "source": "create_pr false: usuário pediu entrega local e PR somente mediante pedido"},
+    "agents.models": {"status": "not_applicable", "source": "Nenhuma necessidade explícita de modelo por ferramenta/role; preservar herança conforme orientação de setup, sem overrides"},
+    "agents.conventions": {"status": "confirmed", "source": "Escopo, preservação de referências, demo 3 e hero obrigatório: usuário/plano 002; convenções pt-BR e planos: plans/README; limites musicais: instruções do usuário; configuração local documentada sem alterar arquivos gerenciados"}
+  },
+  "pending": [],
+  "next_question": null,
+  "verification": {
+    "configuration": "specdev check aprovado sem issues ou warnings; caminhos/contextos existentes dentro da raiz e sem links nos destinos; IDs únicos; 13 decisões avaliadas sem pendências",
+    "availability": "Node 24.18.0 e Python 3.13.14 observados nesta sessão; serviços foram desligados; disponibilidade de build/testes não revalidada",
+    "execution": "Instalação dry-run, instalação, check inicial e check final aprovados; verificações de estrutura/caminhos/IDs concluídas; nenhum comando de produto executado no setup"
+  }
+}

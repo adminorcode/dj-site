@@ -1,0 +1,17 @@
+{
+  "kind": "singleType",
+  "collectionName": "site_settings",
+  "info": { "singularName": "site-setting", "pluralName": "site-settings", "displayName": "Site settings" },
+  "options": { "draftAndPublish": true },
+  "pluginOptions": { "i18n": { "localized": true } },
+  "attributes": {
+    "artistName": { "type": "string", "required": true, "pluginOptions": { "i18n": { "localized": true } } },
+    "tagline": { "type": "string", "required": true, "pluginOptions": { "i18n": { "localized": true } } },
+    "genre": { "type": "string", "required": true },
+    "location": { "type": "string", "required": true },
+    "bookingEmail": { "type": "email", "required": true },
+    "instagramUrl": { "type": "string" },
+    "youtubeUrl": { "type": "string" },
+    "defaultSeo": { "type": "component", "component": "shared.seo", "repeatable": false, "required": true }
+  }
+}

@@ -1,0 +1,312 @@
+{
+  "schema_version": 1,
+  "kit": "spec-dev-arcega",
+  "version": "0.5.0",
+  "tools": [
+    "codex",
+    "cursor",
+    "claude"
+  ],
+  "files": {
+    ".agents/CATALOG.md": {
+      "mode": "file",
+      "sha256": "1209ccde8c3a69cc682437fc57d644d1c7ee9e6ce8319746d61b07ae129cbe76",
+      "hash_mode": "text-lf"
+    },
+    ".agents/context/dotnet-angular.md": {
+      "mode": "file",
+      "sha256": "eb1f8f71b5bde7dd7ba114ea8f08dee220b1e74606c0df5428219a756bd41cb1",
+      "hash_mode": "text-lf"
+    },
+    ".agents/context/node.md": {
+      "mode": "file",
+      "sha256": "f86abc090786897b0e9a18c425c940327924d9d540f059fb3d9f5e765effc260",
+      "hash_mode": "text-lf"
+    },
+    ".agents/context/python.md": {
+      "mode": "file",
+      "sha256": "5c50ce22ed6515800d98a1155815d5d68148e6b0ace97fad61b242b64c27071f",
+      "hash_mode": "text-lf"
+    },
+    ".agents/context/react.md": {
+      "mode": "file",
+      "sha256": "7d6d0acf01e00c52d34376b8a9fb97bc2abcd8dfd17d792551e6bf00ccad68fc",
+      "hash_mode": "text-lf"
+    },
+    ".agents/integrations/clickup.md": {
+      "mode": "file",
+      "sha256": "954d0dff23ba059ca232b329bae72c4fc606ba33cb0f476fdce928c8e40ed095",
+      "hash_mode": "text-lf"
+    },
+    ".agents/integrations/github.md": {
+      "mode": "file",
+      "sha256": "84a3969b02fcca9dd547562e05ed5045ef94f1cbb97fd701cde4875dea112514",
+      "hash_mode": "text-lf"
+    },
+    ".agents/roles/explorer.md": {
+      "mode": "file",
+      "sha256": "f9cbda91dc4660e77c5a2e9c8f1234029e7fc237a8754b892960840d0e84fdac",
+      "hash_mode": "text-lf"
+    },
+    ".agents/roles/investigator.md": {
+      "mode": "file",
+      "sha256": "1fac0ff94d76f3d2095737f8306ba8b318f79e60de76661743172e661d38fe61",
+      "hash_mode": "text-lf"
+    },
+    ".agents/roles/reviewer.md": {
+      "mode": "file",
+      "sha256": "40b5cfd23fe25987b71e6870e36e374628e53b3f2ace7a90709fa2b5dba88f79",
+      "hash_mode": "text-lf"
+    },
+    ".agents/roles/worker.md": {
+      "mode": "file",
+      "sha256": "6edb99469544d8e1c762783c12e58b9ab69b2833e833ad02ebdb0414a46eabc4",
+      "hash_mode": "text-lf"
+    },
+    ".agents/rules/DELEGATION.md": {
+      "mode": "file",
+      "sha256": "8846007fc23ed29b2542aa941ef0c8610b17d1a1371b987a27e6cca7e9a33c99",
+      "hash_mode": "text-lf"
+    },
+    ".agents/rules/WORKFLOW.md": {
+      "mode": "file",
+      "sha256": "eef74746afaec0ce3f18784ce11a9f6ddc721c9889b613789021c9bb75fca28f",
+      "hash_mode": "text-lf"
+    },
+    ".agents/skills/create-pr/SKILL.md": {
+      "mode": "file",
+      "sha256": "1d5cf8f1a4da4640c8e3af1cf38cc4a10f56a0bd37a1a7cffddc9de401fa3f48",
+      "hash_mode": "text-lf"
+    },
+    ".agents/skills/enrich-plan/SKILL.md": {
+      "mode": "file",
+      "sha256": "1588280ac9cd5e1248eb26538fe20600cc1d66585b3b80735f9d68e2e77f3b08",
+      "hash_mode": "text-lf"
+    },
+    ".agents/skills/fast-merge/SKILL.md": {
+      "mode": "file",
+      "sha256": "eb0b6bee90c2cf09db71eff9a7669c65f1587aa3b367e04151028a2ff8d786b3",
+      "hash_mode": "text-lf"
+    },
+    ".agents/skills/implement-in-worktree/SKILL.md": {
+      "mode": "file",
+      "sha256": "11da887d8d747526b1ff7eef3f38104fd5eea3107b42799e072c62421f6a134e",
+      "hash_mode": "text-lf"
+    },
+    ".agents/skills/implement-ticket/SKILL.md": {
+      "mode": "file",
+      "sha256": "17b435fe2bcef36be4ec2f74a6136547f14cf1eecbd8526012ef1230206e8d8c",
+      "hash_mode": "text-lf"
+    },
+    ".agents/skills/merge-and-close/SKILL.md": {
+      "mode": "file",
+      "sha256": "082394ff899c3e580676e539683758fd682c0f7c7ba52b4960c1c54898e9e85d",
+      "hash_mode": "text-lf"
+    },
+    ".agents/skills/record-test/SKILL.md": {
+      "mode": "file",
+      "sha256": "bcc5b5c0d5523fea92d89baec7a793deb99c0a7bdbe533d8adb753e34343c1c0",
+      "hash_mode": "text-lf"
+    },
+    ".agents/skills/review-changes/references/review.schema.json": {
+      "mode": "file",
+      "sha256": "a068ec8d3b75c95274f2526ac5a3e0e9cda921368caadd9a8015cda1a5c67a98",
+      "hash_mode": "text-lf"
+    },
+    ".agents/skills/review-changes/scripts/validate_review.py": {
+      "mode": "file",
+      "sha256": "0d88fd8153cc8d61096a44af19a8717864e97a71763cf57093f2a6204863ff60",
+      "hash_mode": "text-lf"
+    },
+    ".agents/skills/review-changes/SKILL.md": {
+      "mode": "file",
+      "sha256": "87cc47984b2e780e65c1fa466ba215ec1d75de711fa395ffc1edd4a308ca8cef",
+      "hash_mode": "text-lf"
+    },
+    ".agents/skills/setup-project/assets/project-context.md": {
+      "mode": "file",
+      "sha256": "1eecd678bf49827edf67c609f9dc7bdecf08b14744b20890107a6a6b290b14bb",
+      "hash_mode": "text-lf"
+    },
+    ".agents/skills/setup-project/references/questions.md": {
+      "mode": "file",
+      "sha256": "0d829e341572ccf5107f0272b0457e28fafae797dabcfdafe72f1f887f275b7f",
+      "hash_mode": "text-lf"
+    },
+    ".agents/skills/setup-project/SKILL.md": {
+      "mode": "file",
+      "sha256": "ef9a8241f5bfedc4b4e42d54b54eae2f3dbbd46af764f3c43b9967659160a653",
+      "hash_mode": "text-lf"
+    },
+    ".agents/skills/write-ticket/SKILL.md": {
+      "mode": "file",
+      "sha256": "37560b9ddfd791bf6dcb651992e045e596392f4f322d0a0367aceeeff401f9b6",
+      "hash_mode": "text-lf"
+    },
+    ".agents/templates/BACKEND.md": {
+      "mode": "file",
+      "sha256": "ba5b53d57361679fd6441d2cee813b88b95c00aa34892f6b4d449de745ebcd1d",
+      "hash_mode": "text-lf"
+    },
+    ".agents/templates/FRONTEND.md": {
+      "mode": "file",
+      "sha256": "9a00fa473804e3b1e3486c57ab3c9fb3709095a6c5dc299a0b9559493c1cd152",
+      "hash_mode": "text-lf"
+    },
+    ".agents/templates/PLAN.md": {
+      "mode": "file",
+      "sha256": "2bf56432ac041c4d30bbc9ff6fbc60e37bb82845d5ea8a1da8f9af3ce164c0b1",
+      "hash_mode": "text-lf"
+    },
+    ".agents/templates/PLAYWRIGHT.md": {
+      "mode": "file",
+      "sha256": "e251dc8f266f868a453df4d3d9af44caaff781c9aefeaf2b268e37d4e60fcc0f",
+      "hash_mode": "text-lf"
+    },
+    "AGENTS.md": {
+      "mode": "block",
+      "sha256": "1e102d434ccbcddc2d42267a021cba8f92ae552ea69b7dc4ec1c838e4ce022b1",
+      "hash_mode": "text-lf"
+    },
+    ".codex/agents/specdev-explorer.toml": {
+      "mode": "file",
+      "sha256": "8e79affa581204f72bda1082713b1a8fa107d2972b1870609b67ee9758f02a44",
+      "hash_mode": "text-lf"
+    },
+    ".cursor/agents/specdev-explorer.md": {
+      "mode": "file",
+      "sha256": "f0ba998c3486794d5f99eeea7dc4dc46c9bcb9bac6c306454af84bb2d18e5f57",
+      "hash_mode": "text-lf"
+    },
+    ".claude/agents/specdev-explorer.md": {
+      "mode": "file",
+      "sha256": "9fe13f4f3f2c90c64e9f6fe861d38bca1c402ef4ef096001525d939c11afa9b3",
+      "hash_mode": "text-lf"
+    },
+    ".codex/agents/specdev-investigator.toml": {
+      "mode": "file",
+      "sha256": "1330f1f052e33498f301af105b0477f79e6dcb86578a36a4c7f18d3293085fc2",
+      "hash_mode": "text-lf"
+    },
+    ".cursor/agents/specdev-investigator.md": {
+      "mode": "file",
+      "sha256": "95f325ca3b5fe97b6f57128e8e2624164bccbc92ad4a22d76d41f515187151c5",
+      "hash_mode": "text-lf"
+    },
+    ".claude/agents/specdev-investigator.md": {
+      "mode": "file",
+      "sha256": "0630d725746c2d4e3fd8f0512ab6ef8c610f707e020aaf66446494dcbf386cfc",
+      "hash_mode": "text-lf"
+    },
+    ".codex/agents/specdev-reviewer.toml": {
+      "mode": "file",
+      "sha256": "be47b46078aad86f727cb87a4b11455f9fabe7d49041abfb9e1b13204ffe3831",
+      "hash_mode": "text-lf"
+    },
+    ".cursor/agents/specdev-reviewer.md": {
+      "mode": "file",
+      "sha256": "16dab36e2d5ec7d6d3d6c6c0accb26ef5e34ffa125b82bfc79ce0ef44abebdc5",
+      "hash_mode": "text-lf"
+    },
+    ".claude/agents/specdev-reviewer.md": {
+      "mode": "file",
+      "sha256": "d91450cd5746c018460b9ded4ac61a2b2fc9fb04cab92f0078cf7644ceddd95d",
+      "hash_mode": "text-lf"
+    },
+    ".codex/agents/specdev-worker.toml": {
+      "mode": "file",
+      "sha256": "0005f07eb4fd17ab041eafe711687a13c3124af3cab301ada0d3683ad82b8445",
+      "hash_mode": "text-lf"
+    },
+    ".cursor/agents/specdev-worker.md": {
+      "mode": "file",
+      "sha256": "93a319a8476f378decaa6abaec29024c5554e2ca943f885eba514524105f0151",
+      "hash_mode": "text-lf"
+    },
+    ".claude/agents/specdev-worker.md": {
+      "mode": "file",
+      "sha256": "93a319a8476f378decaa6abaec29024c5554e2ca943f885eba514524105f0151",
+      "hash_mode": "text-lf"
+    },
+    ".cursor/rules/specdev.mdc": {
+      "mode": "file",
+      "sha256": "09d95584c991905499b135515692fed9778d724899348714d223675453a7e7d7",
+      "hash_mode": "text-lf"
+    },
+    "CLAUDE.md": {
+      "mode": "block",
+      "sha256": "420612d822a46839b10de6d89e3330d6c3c920e8765ef34d774688f238a556bb",
+      "hash_mode": "text-lf"
+    },
+    ".claude/skills/create-pr/SKILL.md": {
+      "mode": "file",
+      "sha256": "1d5cf8f1a4da4640c8e3af1cf38cc4a10f56a0bd37a1a7cffddc9de401fa3f48",
+      "hash_mode": "text-lf"
+    },
+    ".claude/skills/enrich-plan/SKILL.md": {
+      "mode": "file",
+      "sha256": "1588280ac9cd5e1248eb26538fe20600cc1d66585b3b80735f9d68e2e77f3b08",
+      "hash_mode": "text-lf"
+    },
+    ".claude/skills/fast-merge/SKILL.md": {
+      "mode": "file",
+      "sha256": "eb0b6bee90c2cf09db71eff9a7669c65f1587aa3b367e04151028a2ff8d786b3",
+      "hash_mode": "text-lf"
+    },
+    ".claude/skills/implement-in-worktree/SKILL.md": {
+      "mode": "file",
+      "sha256": "11da887d8d747526b1ff7eef3f38104fd5eea3107b42799e072c62421f6a134e",
+      "hash_mode": "text-lf"
+    },
+    ".claude/skills/implement-ticket/SKILL.md": {
+      "mode": "file",
+      "sha256": "17b435fe2bcef36be4ec2f74a6136547f14cf1eecbd8526012ef1230206e8d8c",
+      "hash_mode": "text-lf"
+    },
+    ".claude/skills/merge-and-close/SKILL.md": {
+      "mode": "file",
+      "sha256": "082394ff899c3e580676e539683758fd682c0f7c7ba52b4960c1c54898e9e85d",
+      "hash_mode": "text-lf"
+    },
+    ".claude/skills/record-test/SKILL.md": {
+      "mode": "file",
+      "sha256": "bcc5b5c0d5523fea92d89baec7a793deb99c0a7bdbe533d8adb753e34343c1c0",
+      "hash_mode": "text-lf"
+    },
+    ".claude/skills/review-changes/references/review.schema.json": {
+      "mode": "file",
+      "sha256": "a068ec8d3b75c95274f2526ac5a3e0e9cda921368caadd9a8015cda1a5c67a98",
+      "hash_mode": "text-lf"
+    },
+    ".claude/skills/review-changes/scripts/validate_review.py": {
+      "mode": "file",
+      "sha256": "0d88fd8153cc8d61096a44af19a8717864e97a71763cf57093f2a6204863ff60",
+      "hash_mode": "text-lf"
+    },
+    ".claude/skills/review-changes/SKILL.md": {
+      "mode": "file",
+      "sha256": "87cc47984b2e780e65c1fa466ba215ec1d75de711fa395ffc1edd4a308ca8cef",
+      "hash_mode": "text-lf"
+    },
+    ".claude/skills/setup-project/assets/project-context.md": {
+      "mode": "file",
+      "sha256": "1eecd678bf49827edf67c609f9dc7bdecf08b14744b20890107a6a6b290b14bb",
+      "hash_mode": "text-lf"
+    },
+    ".claude/skills/setup-project/references/questions.md": {
+      "mode": "file",
+      "sha256": "0d829e341572ccf5107f0272b0457e28fafae797dabcfdafe72f1f887f275b7f",
+      "hash_mode": "text-lf"
+    },
+    ".claude/skills/setup-project/SKILL.md": {
+      "mode": "file",
+      "sha256": "ef9a8241f5bfedc4b4e42d54b54eae2f3dbbd46af764f3c43b9967659160a653",
+      "hash_mode": "text-lf"
+    },
+    ".claude/skills/write-ticket/SKILL.md": {
+      "mode": "file",
+      "sha256": "37560b9ddfd791bf6dcb651992e045e596392f4f322d0a0367aceeeff401f9b6",
+      "hash_mode": "text-lf"
+    }
+  }
+}

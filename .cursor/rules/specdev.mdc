@@ -1,0 +1,8 @@
+---
+description: Shared entry point for Spec Dev Arcega
+alwaysApply: true
+---
+
+Read AGENTS.md and .specdev/project.json. Follow .agents/rules/WORKFLOW.md.
+Canonical skills are in .agents/skills/; see .agents/CATALOG.md.
+Before delegating, read .agents/rules/DELEGATION.md.

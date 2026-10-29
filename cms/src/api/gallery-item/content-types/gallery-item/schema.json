@@ -1,0 +1,54 @@
+{
+    "kind":  "collectionType",
+    "collectionName":  "gallery_items",
+    "info":  {
+                 "singularName":  "gallery-item",
+                 "pluralName":  "gallery-items",
+                 "displayName":  "Gallery item"
+             },
+    "options":  {
+                    "draftAndPublish":  true
+                },
+    "pluginOptions":  {
+                          "i18n":  {
+                                       "localized":  true
+                                   }
+                      },
+    "attributes":  {
+                       "title":  {
+                                     "type":  "string",
+                                     "required":  true
+                                 },
+                       "image":  {
+                                     "type":  "media",
+                                     "multiple":  false,
+                                     "allowedTypes":  [
+                                                          "images"
+                                                      ]
+                                 },
+                       "imageUrl":  {
+                                        "type":  "string"
+                                    },
+                       "altText":  {
+                                       "type":  "string",
+                                       "required":  true
+                                   },
+                       "caption":  {
+                                       "type":  "text"
+                                   },
+                       "category":  {
+                                        "type":  "enumeration",
+                                        "enum":  [
+                                                     "live",
+                                                     "studio",
+                                                     "people"
+                                                 ],
+                                        "required":  true
+                                    },
+                       "order":  {
+                                     "type":  "integer",
+                                     "required":  true,
+                                     "default":  0
+                                 }
+                   }
+}

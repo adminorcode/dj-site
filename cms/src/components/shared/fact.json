@@ -1,0 +1,8 @@
+{
+  "collectionName": "components_shared_facts",
+  "info": { "displayName": "Fact" },
+  "attributes": {
+    "label": { "type": "string", "required": true },
+    "value": { "type": "string", "required": true }
+  }
+}

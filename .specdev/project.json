@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "project": {
+    "name": "dj-site",
+    "language": "pt-BR"
+  },
+  "git": {
+    "remote": "origin",
+    "repository": "adminorcode/dj-site",
+    "base_branch": "main",
+    "branch_pattern": "codex/{ticket}-{slug}"
+  },
+  "paths": {
+    "plans": "plans",
+    "status": "plans/STATUS.md"
+  },
+  "context": [
+    ".agents/context/node.md",
+    ".agents/context/react.md",
+    "docs/PROJECT_CONTEXT.md"
+  ],
+  "validation": [
+    {
+      "id": "frontend-contract",
+      "cwd": ".",
+      "argv": ["npm", "run", "test:unit"],
+      "surfaces": ["frontend", "strapi-client"],
+      "requires": ["Node.js >=22.13.0 com suporte aos imports TypeScript dos testes", "Dependências da raiz instaladas"],
+      "required": true
+    },
+    {
+      "id": "frontend-build",
+      "cwd": ".",
+      "argv": ["npm", "run", "build"],
+      "surfaces": ["frontend", "strapi-client", "worker"],
+      "requires": ["Node.js >=22.13.0", "Dependências da raiz instaladas", "Bash e GNU timeout; Git Bash no Windows"],
+      "required": true
+    },
+    {
+      "id": "frontend-rendered",
+      "cwd": ".",
+      "argv": ["npm", "run", "test:rendered"],
+      "surfaces": ["frontend", "strapi-client", "worker"],
+      "requires": ["Node.js com suporte aos imports TypeScript dos testes", "Dependências da raiz instaladas", "frontend-build aprovado para a mesma versão do código; dist/server/index.js atualizado", "Porta HTTP local disponível para o CMS simulado criado pelo teste"],
+      "required": true
+    },
+    {
+      "id": "frontend-lint",
+      "cwd": ".",
+      "argv": ["npm", "run", "lint"],
+      "surfaces": ["frontend", "strapi-client", "worker"],
+      "requires": ["Dependências da raiz instaladas", "Mudança de código; o script atual também alcança referências e não cobre cms"],
+      "required": true
+    },
+    {
+      "id": "cms-build",
+      "cwd": "cms",
+      "argv": ["npm", "run", "build"],
+      "surfaces": ["cms"],
+      "requires": ["Node.js compatível com cms/package.json", "Dependências do CMS instaladas", "Configuração local exigida pelo build do Strapi disponível sem expor segredos"],
+      "required": true
+    }
+  ],
+  "tracking": {
+    "provider": "none",
+    "list_id": null,
+    "workspace_id": null,
+    "statuses": {}
+  },
+  "delivery": {
+    "create_pr": false
+  },
+  "models": {
+    "codex": {},
+    "cursor": {},
+    "claude": {}
+  }
+}

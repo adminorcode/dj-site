@@ -1,0 +1,102 @@
+{
+    "kind":  "singleType",
+    "collectionName":  "press_kits",
+    "info":  {
+                 "singularName":  "press-kit",
+                 "pluralName":  "press-kits",
+                 "displayName":  "Press kit"
+             },
+    "options":  {
+                    "draftAndPublish":  true
+                },
+    "pluginOptions":  {
+                          "i18n":  {
+                                       "localized":  true
+                                   }
+                      },
+    "attributes":  {
+                       "eyebrow":  {
+                                       "type":  "string",
+                                       "required":  true
+                                   },
+                       "title":  {
+                                     "type":  "string",
+                                     "required":  true
+                                 },
+                       "intro":  {
+                                     "type":  "text",
+                                     "required":  true
+                                 },
+                       "heroImage":  {
+                                         "type":  "media",
+                                         "multiple":  false,
+                                         "allowedTypes":  [
+                                                              "images"
+                                                          ]
+                                     },
+                       "heroImageUrl":  {
+                                            "type":  "string"
+                                        },
+                       "heroImageAlt":  {
+                                            "type":  "string",
+                                            "required":  true
+                                        },
+                       "shortBiography":  {
+                                              "type":  "text",
+                                              "required":  true
+                                          },
+                       "fullBiography":  {
+                                             "type":  "text",
+                                             "required":  true
+                                         },
+                       "facts":  {
+                                     "type":  "component",
+                                     "component":  "shared.fact",
+                                     "repeatable":  true
+                                 },
+                       "downloadAll":  {
+                                           "type":  "media",
+                                           "multiple":  false,
+                                           "allowedTypes":  [
+                                                                "files"
+                                                            ]
+                                       },
+                       "seo":  {
+                                   "type":  "component",
+                                   "component":  "shared.seo",
+                                   "repeatable":  false
+                               },
+                       "backLabel":  {
+                                         "type":  "string",
+                                         "required":  true
+                                     },
+                       "aboutKicker":  {
+                                           "type":  "string",
+                                           "required":  true
+                                       },
+                       "biographyHeading":  {
+                                                "type":  "string",
+                                                "required":  true
+                                            },
+                       "assetsKicker":  {
+                                            "type":  "string",
+                                            "required":  true
+                                        },
+                       "assetsHeading":  {
+                                             "type":  "string",
+                                             "required":  true
+                                         },
+                       "emptyAssetsMessage":  {
+                                                  "type":  "string",
+                                                  "required":  true
+                                              },
+                       "downloadAllLabel":  {
+                                                "type":  "string",
+                                                "required":  true
+                                            },
+                       "footerLabel":  {
+                                           "type":  "string",
+                                           "required":  true
+                                       }
+                   }
+}
