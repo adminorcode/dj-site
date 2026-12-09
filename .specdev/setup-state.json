@@ -11,7 +11,7 @@
     "architecture.context": {"status": "confirmed", "source": "Contextos Node/React correspondem aos package.json e código; contexto consumidor docs/PROJECT_CONTEXT.md reúne convenções reais e fontes"},
     "environment.setup": {"status": "confirmed", "source": "Runtime/package manager: package.json e lockfiles; serviços e SQLite: scripts/dev-local.mjs; build Bash/GNU timeout: run-build.mjs e build-verified.sh; serviços desligados a pedido do usuário; mecanismos de autenticação documentados sem valores"},
     "validation.commands": {"status": "confirmed", "source": "IDs/cwd/argv: package.json raiz/CMS; escopo e pré-requisitos: scripts e testes inspecionados; obrigatoriedade por área confirmada pelo usuário; não executados no setup"},
-    "delivery.git": {"status": "confirmed", "source": "remote origin e repository adminorcode/dj-site: git remote -v; base_branch main: usuário; branch_pattern codex/{ticket}-{slug}: prefixo exigido pela sessão; nenhum rename/commit/push efetuado"},
+    "delivery.git": {"status": "confirmed", "source": "remote origin e repository adminorcode/dj-site: git remote -v; base_branch master: usuário em 2026-12-09 (o remoto só tem master; antes main); branch_pattern codex/{ticket}-{slug}: prefixo exigido pela sessão; nenhum rename/commit/push efetuado"},
     "delivery.plans": {"status": "confirmed", "source": "paths plans/ e plans/STATUS.md: convenção existente e confirmação explícita do usuário"},
     "delivery.tracking": {"status": "confirmed", "source": "provider none: usuário escolheu somente acompanhamento local; list_id/workspace_id/statuses externos não se aplicam sem provider"},
     "delivery.pr": {"status": "confirmed", "source": "create_pr false: usuário pediu entrega local e PR somente mediante pedido"},

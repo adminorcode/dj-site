@@ -7,7 +7,7 @@
   "git": {
     "remote": "origin",
     "repository": "adminorcode/dj-site",
-    "base_branch": "main",
+    "base_branch": "master",
     "branch_pattern": "codex/{ticket}-{slug}"
   },
   "paths": {
