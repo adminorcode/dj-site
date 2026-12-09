@@ -7,6 +7,7 @@
 | 001 | [Portar conteúdo para Strapi](./001-strapi-cms/README.md) | Concluído | Ambiente local integrado validado | N/A |
 | 002 | [Incorporar direção visual do demo 3](./002-direcao-visual-demo-3/README.md) | Cancelado — substituído pelo 003 | Hero implementado no Next vira referência visual do 003 | N/A |
 | 003 | [Migração para WordPress com Elementor](./003-migracao-wordpress-elementor/README.md) | Em andamento | Aprovação da etapa 4 e dos idiomas pt-BR/EN; depois etapa 5: loja | N/A |
+| 004 | [Parallax e movimento nas seções D2](./004-movimento-parallax/README.md) | Em andamento | Etapa 1: fundação de movimento | N/A |
 
 ## Etapas do plano 003
 
@@ -37,3 +38,5 @@ fonte e a referência visual do widget do 003.
 2. `002-direcao-visual-demo-3`: cancelado; hero serve de referência.
 3. `003-migracao-wordpress-elementor`: ambiente Docker, hero como widget
    Elementor, home e press kit, loja de camisetas.
+4. `004-movimento-parallax`: depende das etapas 1–4 do 003; entra antes da
+   validação final do 003 (003.6), se aprovado.
