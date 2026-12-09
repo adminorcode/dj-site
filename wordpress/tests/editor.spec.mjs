@@ -126,8 +126,10 @@ test('editor: preview sem movimento e opção Movimento por widget', async ({ pa
   const frame = await openEditor(page, path);
   await expect(frame.locator('.elementor-widget-scorpion-section-header')).toHaveCount(2);
   expect(await frame.evaluate(() => document.documentElement.classList.contains('sc-motion'))).toBe(false);
+  // Camadas decorativas não entram no editor (AC-13).
+  await expect(frame.locator('.sc-signal-line')).toHaveCount(0);
 
-  const first = frame.locator('.elementor-widget-scorpion-section-header').first();
+  const first =frame.locator('.elementor-widget-scorpion-section-header').first();
   await expect(first).toHaveClass(/(^|\s)sc-motion-on(\s|$)/);
   const toggle = async () => {
     await first.locator('.sc-head__title').click();

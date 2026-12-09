@@ -116,7 +116,7 @@ aprovação da etapa 3. Durações e curvas ficam em variáveis do `motion.css`:
 
 ### Linha de sinal (AC-03)
 
-- **Inserção:** o `motion.js` insere `<span class="sc-signal" aria-hidden="true"></span>`
+- **Inserção:** o `motion.js` insere `<span class="sc-signal-line" aria-hidden="true"></span>`
   como último filho de cada `.e-con.sc-sec:not(.sc-still)`. Se o elemento já
   existir, não insere de novo.
 - **Posição:** `position: absolute; top: 0; bottom: 0; left: var(--sc-rail); width: 1px; z-index: 3; pointer-events: none`.
@@ -133,13 +133,13 @@ aprovação da etapa 3. Durações e curvas ficam em variáveis do `motion.css`:
 ```css
 @supports (animation-timeline: view()) {
   .sc-motion .e-con.sc-sec { view-timeline: --sc-sec block; }
-  .sc-motion .sc-signal {
-    animation: sc-signal linear both;
+  .sc-motion .sc-signal-line {
+    animation: sc-signal-line linear both;
     animation-timeline: --sc-sec;
     animation-range: cover 50vh cover calc(100% - 50vh);
   }
 }
-@keyframes sc-signal {
+@keyframes sc-signal-line {
   from { clip-path: inset(0 0 100% 0); }
   to   { clip-path: inset(0 0 0 0); }
 }

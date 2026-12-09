@@ -9,6 +9,8 @@
  *   sc-paper          fundo papel (#e8f4f8)
  *   sc-fade-to-paper  preto que vira papel no fim  sc-fade-to-black  o inverso
  *   sc-flush          sem respiro (seções de foto, que desenham a própria linha)
+ *   sc-still          sem movimento na seção: linha de sinal e estrelas paradas
+ *                     (motion.css, plano 004)
  */
 
 :root {

@@ -31,6 +31,68 @@
 	translate: 0 24px;
 }
 
+/* ---------- Linha de sinal ----------
+ * Traço de 1 px sobre a linha lateral (inserido pelo motion.js como
+ * .sc-signal-line) que se preenche de cima para baixo: vazio com o topo da seção
+ * no centro da tela, cheio quando o fim da seção passa dele. Anima clip-path
+ * (e não scaleY) para o degradê das seções de transição não se deformar.
+ */
+
+.sc-signal-line {
+	--sc-signal-line: var(--sc-cyan);
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: var(--sc-rail);
+	z-index: 3;
+	width: 1px;
+	background: var(--sc-signal-line);
+	clip-path: inset(0 0 100% 0);
+	pointer-events: none;
+}
+
+.sc-paper > .sc-signal-line {
+	--sc-signal-line: var(--sc-abyss);
+}
+
+.sc-fade-to-paper > .sc-signal-line {
+	background: linear-gradient(var(--sc-cyan), var(--sc-cyan) calc(100% - 300px), var(--sc-abyss));
+}
+
+.sc-fade-to-black > .sc-signal-line {
+	background: linear-gradient(var(--sc-abyss), var(--sc-abyss) calc(100% - 300px), var(--sc-cyan));
+}
+
+/* No celular a linha das seções de transição é de uma cor só (site.css). */
+@media (max-width: 767px) {
+	.sc-fade-to-paper > .sc-signal-line,
+	.sc-fade-to-black > .sc-signal-line {
+		background: var(--sc-signal-line);
+	}
+}
+
+@keyframes sc-signal-line {
+	from { clip-path: inset(0 0 100% 0); }
+	to { clip-path: inset(0 0 0% 0); }
+}
+
+@supports (animation-timeline: view()) {
+	.sc-motion .e-con.sc-sec {
+		view-timeline: --sc-sec block;
+	}
+
+	.sc-motion .sc-signal-line {
+		animation: sc-signal-line linear both;
+		animation-timeline: --sc-sec;
+		animation-range: cover 50vh cover calc(100% - 50vh);
+	}
+}
+
+/* Sem a chave (reduced motion ao vivo, filtro), a camada some. */
+html:not(.sc-motion) .sc-signal-line {
+	display: none;
+}
+
 @media print {
 	.sc-motion [data-sc-reveal] {
 		opacity: 1 !important;

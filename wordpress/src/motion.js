@@ -10,7 +10,26 @@ const REVEAL = '[data-sc-reveal]';
 // Widgets com a opção "Movimento" desligada perdem a classe sc-motion-on.
 const STILL = '.elementor-widget:not(.sc-motion-on) [data-sc-reveal]';
 
+// Seções com linha lateral: fundo preto ou papel (linha no fundo) ou seções
+// de foto que desenham a própria .sc-rail (Live sets, booking).
+const SECTIONS = '.e-con.sc-sec:not(.sc-still)';
+const scrollDriven = window.CSS?.supports?.('animation-timeline: view()') ?? false;
+
 let observer = null;
+
+// Camadas decorativas, só onde há scroll-driven animations: sem suporte, a
+// página fica com a linha lateral de sempre. Idempotente.
+function decorate() {
+  if (!scrollDriven) return;
+  document.querySelectorAll(SECTIONS).forEach((section) => {
+    const hasRail = section.matches('.sc-black, .sc-paper') || section.querySelector('.sc-rail');
+    if (!hasRail || section.querySelector(':scope > .sc-signal-line')) return;
+    const signal = document.createElement('span');
+    signal.className = 'sc-signal-line';
+    signal.setAttribute('aria-hidden', 'true');
+    section.append(signal);
+  });
+}
 
 function allowed() {
   return root.dataset.scMotion !== 'off'
@@ -31,6 +50,7 @@ function inView(element) {
 
 function start() {
   if (observer || !allowed()) return;
+  decorate();
   const pending = [];
   document.querySelectorAll(REVEAL).forEach((element) => {
     // Primeira dobra, âncora (/#live) e widgets parados entram sem animar.

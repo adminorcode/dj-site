@@ -50,6 +50,94 @@ test('opção Movimento: classe sc-motion-on só no widget com ela ligada', asyn
   expect(await widgets.nth(1).getAttribute('class')).not.toMatch(/sc-motion-/);
 });
 
+// ---------- Etapa 2: linha de sinal (AC-03, AC-12) ----------
+
+// Rola até y e espera dois quadros, para as timelines de rolagem atualizarem.
+async function scrollTo(page, y) {
+  await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), y);
+  await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+}
+
+// Fração visível da .sc-signal-line da seção: 1 - (recorte de baixo do inset()).
+function signalFraction(page, id) {
+  return page.locator(`#${id} > .sc-signal-line`).evaluate((element) => {
+    const clip = getComputedStyle(element).clipPath;
+    const values = clip.match(/inset\(([^)]*)\)/)?.[1].trim().split(/\s+/) ?? [];
+    const bottom = values[2] ?? values[0] ?? '0%';
+    const height = element.getBoundingClientRect().height;
+    const cut = bottom.endsWith('%') ? parseFloat(bottom) / 100 : parseFloat(bottom) / height;
+    return 1 - cut;
+  });
+}
+
+test('linha de sinal acompanha o centro da tela', async ({ page }) => {
+  await offlineYouTube(page);
+  const { errors } = watch(page);
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await expect.poll(() => hasMotion(page)).toBe(true);
+  const supported = await page.evaluate(() => CSS.supports('animation-timeline: view()'));
+
+  if (!supported) {
+    // Sem scroll-driven animations: linha lateral de sempre, sem camada nova.
+    await expect(page.locator('.sc-signal-line')).toHaveCount(0);
+    expect(errors.filter((message) => !/WebGL/i.test(message))).toEqual([]);
+    return;
+  }
+
+  // Uma camada por seção com linha; o rodapé (sc-flush sem .sc-rail) fica sem.
+  const layout = await page.evaluate(() => [...document.querySelectorAll('.e-con.sc-sec')].map((section) => ({
+    id: section.id,
+    signals: section.querySelectorAll(':scope > .sc-signal-line').length,
+    rail: section.matches('.sc-black, .sc-paper') || Boolean(section.querySelector('.sc-rail')),
+  })));
+  for (const section of layout) expect(section.signals, section.id || 'seção sem id').toBe(section.rail ? 1 : 0);
+
+  const viewport = page.viewportSize().height;
+  for (const id of ['music', 'live', 'about', 'dates']) {
+    const { top, height } = await page.locator(`#${id}`).evaluate((element) => {
+      const box = element.getBoundingClientRect();
+      return { top: box.top + window.scrollY, height: box.height };
+    });
+    for (const [at, expected] of [[0, 0], [0.5, 0.5], [1, 1]]) {
+      await scrollTo(page, top + height * at - viewport / 2);
+      const fraction = await signalFraction(page, id);
+      expect(Math.abs(fraction - expected), `#${id} em ${at * 100}%: ${fraction.toFixed(2)}`).toBeLessThanOrEqual(0.1);
+    }
+  }
+
+  const color = (id) => page.locator(`#${id} > .sc-signal-line`).evaluate((element) => getComputedStyle(element).backgroundColor);
+  expect(await color('music')).toBe('rgb(0, 229, 255)');
+  expect(await color('signal')).toBe('rgb(0, 229, 255)');
+  // Papel: tinta. No desktop é o começo do degradê para o preto; no celular, cor sólida.
+  const paper = await page.locator('#dates > .sc-signal-line').evaluate((element) => {
+    const style = getComputedStyle(element);
+    return style.backgroundImage === 'none' ? style.backgroundColor : style.backgroundImage.match(/rgb\([^)]*\)/)?.[0];
+  });
+  expect(paper).toBe('rgb(2, 6, 9)');
+
+  // Linha alinhada à lateral: mesma coordenada x da .sc-rail do Live sets.
+  const x = (selector) => page.locator(selector).evaluate((element) => Math.round(element.getBoundingClientRect().left));
+  expect(await x('#live > .sc-signal-line')).toBe(await x('#live .sc-rail'));
+
+  await scrollTo(page, (await page.locator('#about').evaluate((element) => element.getBoundingClientRect().top + window.scrollY + element.offsetHeight / 2)) - viewport / 2);
+  await page.screenshot({ path: `.local/evidence/004-etapa2-sinal-${test.info().project.name}.png` });
+  expect(errors.filter((message) => !/WebGL/i.test(message))).toEqual([]);
+});
+
+test('navegador sem scroll-driven animations fica com a linha de sempre', async ({ page }) => {
+  // Chromium e Firefox da imagem suportam; simula um navegador que não suporta.
+  await page.addInitScript(() => {
+    const supports = CSS.supports.bind(CSS);
+    CSS.supports = (...args) => (/animation-timeline/.test(args.join(' ')) ? false : supports(...args));
+  });
+  await offlineYouTube(page);
+  const { errors } = watch(page);
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await expect.poll(() => hasMotion(page)).toBe(true);
+  await expect(page.locator('.sc-signal-line')).toHaveCount(0);
+  expect(errors.filter((message) => !/WebGL/i.test(message))).toEqual([]);
+});
+
 test('home carrega o movimento; a loja não carrega o script', async ({ page }) => {
   await offlineYouTube(page);
   const home = watch(page);

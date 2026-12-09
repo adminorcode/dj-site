@@ -161,7 +161,7 @@ e deixar a suíte completa para a validação final.
 |---|---|---|---|
 | AC-01 | `src/motion.js`, `assets/css/motion.css` | `motion.spec.mjs`: `sc-motion` presente/ausente por condição; conteúdo visível sem JS e com reduced motion; troca da preferência ao vivo | Chave e reduced motion passaram na etapa 1 ([evidências](./stages/01-fundacao.md#evidências)); entradas ficam para a etapa 4 |
 | AC-02 | Trait `Motion` (`trait-motion.php`), widgets D2 e hero | `editor.spec.mjs`: desligar "Movimento" no Live sets, publicar, conferir a ausência de `sc-motion-on` e a foto parada em `/` e `/en/` | Classe por widget passou na etapa 1 (fixture `/scorpion-fixture-motion/`); efeito parado é conferido a partir da etapa 3 |
-| AC-03 | `motion.js` (inserção da `.sc-signal`), `motion.css` | `motion.spec.mjs`: fração visível do `clip-path` ≈ 0 no topo, ≈ 0,5 no meio, 1 no fim da seção (±0,1); cor por fundo; capturas 1440 e 390 | Pendente |
+| AC-03 | `motion.js` (inserção da `.sc-signal-line`), `motion.css` | `motion.spec.mjs`: fração visível do `clip-path` ≈ 0 no topo, ≈ 0,5 no meio, 1 no fim da seção (±0,1); cor por fundo; capturas 1440 e 390 | Passou na etapa 2 ([evidências](./stages/02-linha-de-sinal.md#evidências)) |
 | AC-04 | `motion.css` (`.sc-live__bg img`) | `motion.spec.mjs`: transform diferente em duas posições; caixa da foto cobre a seção em 5 posições | Pendente |
 | AC-05 | `motion.js` (camadas `.sc-starfield`), `motion.css` | `motion.spec.mjs`: duas camadas, deslocamentos diferentes entre duas posições | Pendente |
 | AC-06 | `motion.css` (Sobre e galeria), moldura `.sc-about__frame` | `motion.spec.mjs`: translação em 1440, `none` em 390; hover ainda aplica `scale` | Pendente |
@@ -171,7 +171,7 @@ e deixar a suíte completa para a validação final.
 | AC-10 | `class-cosmic-hero.php`, `src/cosmic-hero.js`, `cosmic-hero.css`, `languages/` | `hero.spec.mjs`: botão, `aria-pressed`, `animation-play-state`, teclado, rótulo em `/en/` | Pendente |
 | AC-11 | `scripts/motion-performance.mjs` | JSON em `evidence/` com tarefas longas e CLS; `home.spec.mjs`, `i18n.spec.mjs` e `foundation.spec.mjs` verdes | Pendente |
 | AC-12 | `@supports` em `motion.css` | `motion.spec.mjs` no projeto `firefox` | Pendente |
-| AC-13 | Guardas de editor em `motion.js` | `editor.spec.mjs`: preview sem `sc-motion`, 1 `.sc-signal` por seção após 5 edições | Preview sem `sc-motion` passou na etapa 1; camadas na etapa 2 |
+| AC-13 | Guardas de editor em `motion.js` | `editor.spec.mjs`: preview sem `sc-motion`, 1 `.sc-signal-line` por seção após 5 edições | Preview sem `sc-motion` passou na etapa 1; camadas na etapa 2 |
 
 Validações do perfil `.specdev/project.json` cobrem o Next/Strapi e não se
 aplicam. As aplicáveis são as do 003:
@@ -208,14 +208,14 @@ aprovar a intensidade do parallax antes das entradas.
 
 ## Retomada
 
-**Último passo concluído:** etapa 1 (fundação), 2026-12-09, na worktree
+**Último passo concluído:** etapa 2 (linha de sinal), 2026-12-09, na worktree
 `.claude/worktrees/004-movimento-parallax`, com a stack própria `scorpion-004`
 em `http://localhost:8890`. As sugestões de D-01 a D-03 valem até revisão.  
-**Revisão:** base `a196c3f` mais as mudanças locais, ainda sem commit;
-revisão em [`evidence/etapa1-review.json`](./evidence/etapa1-review.json).  
+**Revisão:** etapa 1 em `a0fb907`; etapa 2 revisada em
+[`evidence/etapa2-review.json`](./evidence/etapa2-review.json).  
 **Bloqueio:** nenhum.  
-**Próxima ação:** commit da etapa 1, se o usuário autorizar; depois a etapa 2
-(linha de sinal).
+**Próxima ação:** etapa 3 (parallax), com o vídeo para aprovação da
+intensidade.
 
 ## Sugestões de melhoria
 
