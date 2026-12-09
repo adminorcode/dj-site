@@ -57,3 +57,7 @@ next-env.d.ts
 /cms/public/uploads/*
 !/cms/public/uploads/.gitkeep
 /plans/**/evidence/*.zip
+
+# WordPress (plano 003)
+!/wordpress/.env.example
+/wordpress/.local/

@@ -6,13 +6,13 @@
 |---|---|---|---|---|
 | 001 | [Portar conteúdo para Strapi](./001-strapi-cms/README.md) | Concluído | Ambiente local integrado validado | N/A |
 | 002 | [Incorporar direção visual do demo 3](./002-direcao-visual-demo-3/README.md) | Cancelado — substituído pelo 003 | Hero implementado no Next vira referência visual do 003 | N/A |
-| 003 | [Migração para WordPress com Elementor](./003-migracao-wordpress-elementor/README.md) | Pronto | Etapa 3: widget do hero revisado pelo usuário | N/A |
+| 003 | [Migração para WordPress com Elementor](./003-migracao-wordpress-elementor/README.md) | Em andamento | Etapa 3: widget do hero revisado pelo usuário | N/A |
 
 ## Etapas do plano 003
 
 | Etapa | Entrega | Estado |
 |---|---|---|
-| 003.1 | [Checkpoint e ambiente Docker](./003-migracao-wordpress-elementor/stages/01-ambiente-docker.md) | Não iniciada |
+| 003.1 | [Checkpoint e ambiente Docker](./003-migracao-wordpress-elementor/stages/01-ambiente-docker.md) | Concluída |
 | 003.2 | [Plugin e fundação visual](./003-migracao-wordpress-elementor/stages/02-fundacao.md) | Não iniciada |
 | 003.3 | [Widget do hero — obrigatório](./003-migracao-wordpress-elementor/stages/03-hero.md) | Não iniciada |
 | 003.4 | [Home e press kit no Elementor](./003-migracao-wordpress-elementor/stages/04-home-presskit.md) | Não iniciada |

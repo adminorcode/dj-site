@@ -37,15 +37,16 @@ Reaproveitar `compose.yaml`, `Dockerfile` e scripts do petshop com estes ajustes
 | Plugins de terceiros | WooCommerce, Blocksy Companion, frete BR | **WooCommerce, Elementor** |
 | Plugin próprio | `petshop-core` | `scorpion-core` |
 | Volume de personalizações | sim | não |
-| Imagem base | `wordpress:7.0.2-php8.3-apache@sha256:…` | mesma, fixada por digest |
+| Imagem base | `wordpress:7.0.2-php8.3-apache@sha256:…` | `wordpress:7.2.0-php8.4-apache`, fixada por digest |
+| Backups | volume nomeado | bind mount `wordpress/.local/backups/` |
 
-Serviços mantidos: `db` (MariaDB 11.4), `init`, `wordpress`, `cli` (profile
-`tools`), `node` com Playwright (profile `tools`), `phpmyadmin` (profile
-`tools`), `backup`/`restore` (profile `migration`). Sem `test-db`/PHPUnit no
+Serviços: `db` (MariaDB 11.4.14), `init`, `wordpress`, `cli` (profile
+`tools`), `phpmyadmin` (profile `tools`), `backup`/`restore` (profile
+`migration`). O serviço `node` (esbuild + Playwright) entra na etapa 2. Sem `test-db`/PHPUnit no
 início: o plugin tem pouca lógica de servidor; a cobertura vem do Playwright.
 
-Versões de Elementor e Hello Elementor são fixadas na etapa 1 a partir da
-última estável em `downloads.wordpress.org`, como o petshop faz com WooCommerce.
+Versões fixadas na etapa 1: WooCommerce 11.3.1, Elementor 4.4.3, Hello
+Elementor 3.5.2, WP-CLI 2.12.0, baixadas de `downloads.wordpress.org` no build.
 
 `develop.watch` sincroniza `scorpion-core` no container. Os assets do hero são
 compilados por esbuild: no build da imagem (estágio node) e, no desenvolvimento,
@@ -63,7 +64,7 @@ permalinks e ativa tema e plugins. Depois chama `seed-content`, idempotente:
    (`wp media import`) e guarda os IDs.
 3. Cria as páginas Home e Press kit, grava `_elementor_data` a partir dos JSON
    versionados (substituindo os IDs de mídia), marca `_elementor_edit_mode =
-   builder`, define a Home como página inicial e roda `wp elementor flush-css`.
+   builder`, define a Home como página inicial e roda `wp elementor flush_css`.
 4. Cria a camiseta variável e as configurações locais de WooCommerce
    (pagamento offline, frete fixo).
 

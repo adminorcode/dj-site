@@ -1,7 +1,7 @@
 # 003 — Migração para WordPress com Elementor
 
 **Branch:** `codex/003-migracao-wordpress-elementor` (a criar na execução)  
-**Status:** Pronto  
+**Status:** Em andamento  
 **Prioridade:** Hero Scorpion Galactic primeiro; demais áreas com fidelidade razoável  
 **Dependências:** estado do plano 002 versionado como referência visual (etapa 1)  
 **Data:** 2026-12-09  
@@ -80,7 +80,7 @@ Verificações de UI: [PLAYWRIGHT.md](./PLAYWRIGHT.md).
 
 | Critério | Implementação/teste | Evidência esperada | Estado |
 |---|---|---|---|
-| AC-01 | `wordpress/compose.yaml`, `docker/wordpress/Dockerfile`, `init-wordpress.sh` | Saída do `up --wait`, manifesto de versões, petshop rodando ao mesmo tempo | Pendente |
+| AC-01 | `wordpress/compose.yaml`, `docker/wordpress/Dockerfile`, `init-wordpress.sh` | `up --build --wait` exit 0 (2×), manifesto com versões fixadas, 8889 e 8888 respondendo 200 juntos — [etapa 1](./stages/01-ambiente-docker.md#evidências) | Passou |
 | AC-02 | `scorpion-core/includes/widgets/class-cosmic-hero.php` | Captura do painel e da página após edição; teste Playwright no front | Pendente |
 | AC-03 | `scorpion-core/assets/` (hero, cosmic, CSS) | Capturas lado a lado Next × WP nas duas resoluções | Pendente |
 | AC-04 | Handler do widget, fallback CSS | Playwright com reduced motion, JS desligado, WebGL bloqueado; contagem de contextos após 10 edições | Pendente |
@@ -89,7 +89,7 @@ Verificações de UI: [PLAYWRIGHT.md](./PLAYWRIGHT.md).
 | AC-07 | Template JSON do press kit, mídias seedadas | Playwright verificando downloads com status 200 | Pendente |
 | AC-08 | Seed de produto e configuração WooCommerce | Playwright do fluxo de compra e pedido no admin | Pendente |
 | AC-09 | `seed-content` no init | Log do ciclo `down -v` + `up`, capturas | Pendente |
-| AC-10 | Profiles `migration` | Log de backup e restore, checagem de páginas e mídia | Pendente |
+| AC-10 | Profiles `migration`, `backup.sh`, `restore.sh` | Ciclo backup → `down -v` → `up` → restore devolveu página e mídia marcadoras — [etapa 1](./stages/01-ambiente-docker.md#evidências) | Passou |
 
 Validações do perfil `.specdev/project.json` cobrem o Next/Strapi. As novas
 (subir ambiente, `php -l` no container, Playwright contra 8889) entram no
@@ -122,10 +122,10 @@ Não bloqueiam este plano, que entrega o ambiente local. Bloqueiam a produção.
 
 ## Retomada
 
-**Último passo concluído:** planejamento.  
-**Revisão:** plano escrito sobre `8a9151f` com alterações locais do 002 não versionadas.  
+**Último passo concluído:** etapa 1 (ambiente Docker), 2026-12-09.  
+**Revisão:** `a2da8cc` + alterações locais em `wordpress/`, `.gitignore`, `.gitattributes` (não commitadas).  
 **Bloqueio:** nenhum.  
-**Próxima ação:** etapa 1 — versionar o estado do 002 (requer autorização para commit).
+**Próxima ação:** etapa 2 — serviço `node`, estrutura do plugin, fontes e kit global do Elementor.
 
 ## Fora de escopo
 

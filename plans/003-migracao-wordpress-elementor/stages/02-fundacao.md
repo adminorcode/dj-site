@@ -13,6 +13,8 @@ e o kit global do Elementor tem a paleta e a tipografia do projeto.
 
 - [ ] Estrutura do plugin: bootstrap, registro de widgets em
   `elementor/widgets/register`, categoria "Scorpion" no painel.
+- [ ] Serviço `node` no compose (profile `tools`) com esbuild e Playwright
+  (adiado da etapa 1).
 - [ ] Build com esbuild (estágio node do Dockerfile e watch no serviço `node`),
   saída em `assets/build/` com split do Three.js.
 - [ ] Fontes woff2 locais (Orbitron, Space Grotesk, Share Tech Mono) com licença OFL.

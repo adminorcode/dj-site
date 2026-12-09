@@ -1,0 +1,14 @@
+{
+  "name": "scorpion-wordpress",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Site Scorpion em WordPress + Elementor + WooCommerce, rodando em Docker.",
+  "scripts": {
+    "bootstrap": "docker compose up -d --build --wait",
+    "up": "docker compose up --watch --build",
+    "down": "docker compose down",
+    "wp": "docker compose --profile tools run --rm --no-deps cli wp",
+    "backup": "docker compose --profile migration run --rm backup",
+    "restore": "docker compose --profile migration run --rm restore"
+  }
+}

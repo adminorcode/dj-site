@@ -1,0 +1,51 @@
+# Scorpion — WordPress
+
+Site do Scorpion em WordPress + Elementor + WooCommerce, rodando em Docker.
+Plano: [../plans/003-migracao-wordpress-elementor](../plans/003-migracao-wordpress-elementor/README.md).
+
+## Requisitos no host
+
+Docker Desktop com Docker Compose 5.3+. PHP, MariaDB e WP-CLI rodam nos
+contêineres. Node só é usado para os atalhos `npm run`.
+
+## Subir
+
+```powershell
+Copy-Item .env.example .env
+docker compose up -d --build --wait
+```
+
+- Site: <http://localhost:8889>
+- Admin: <http://localhost:8889/wp-admin> (credenciais locais em `.env.example`)
+- phpMyAdmin: `docker compose --profile tools up -d phpmyadmin` → <http://localhost:8893>
+
+Roda ao lado do `ecommerce-petshop` (porta 8888): projeto compose, rede e
+volumes próprios (`scorpion_*`).
+
+## Comandos
+
+| Comando | Ação |
+|---|---|
+| `npm run bootstrap` | build + subir e esperar ficar saudável |
+| `npm run up` | subir com watch: sincroniza `wp-content/plugins/scorpion-core` |
+| `npm run down` | parar (mantém volumes) |
+| `npm run wp -- plugin list` | WP-CLI |
+| `npm run backup` | dump do banco + uploads em `.local/backups/` |
+| `npm run restore` | restaura `.local/backups/` sobre o ambiente atual |
+
+`docker compose down -v` apaga banco e uploads. Faça backup antes.
+
+## Versões fixadas
+
+Definidas em `docker/wordpress/Dockerfile`: WordPress 7.2.0 (PHP 8.4, imagem
+por digest), WooCommerce 11.3.1, Elementor 4.4.3, Hello Elementor 3.5.2,
+WP-CLI 2.12.0, MariaDB 11.4.14. Atualizar = mudar o ARG, rebuild e testar.
+
+## Estrutura
+
+- `docker/` — imagem, PHP e scripts de init, healthcheck, backup e restore.
+- `wp-content/plugins/scorpion-core/` — plugin próprio (widget do hero).
+- O tema é o Hello Elementor, baixado na imagem; não há tema próprio.
+
+O init roda a cada `up`: recopia core, plugins de terceiros e `scorpion-core`
+da imagem, mas só instala o WordPress se o banco estiver vazio.
