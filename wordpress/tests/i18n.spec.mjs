@@ -70,7 +70,7 @@ test('cabeçalhos hreflang e textos fixos dos widgets em cada idioma', async ({ 
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /^Original music/);
 });
 
-test('seletor PT · EN troca o idioma mantendo a página', async ({ page }) => {
+test('seletor PT · EN troca o idioma mantendo a página', async ({ page, baseURL }) => {
   await offlineYouTube(page);
   await page.goto('/press-kit/');
   const switcher = page.locator('.sc-topbar .sc-lang');
@@ -81,10 +81,10 @@ test('seletor PT · EN troca o idioma mantendo a página', async ({ page }) => {
   await expect(page.locator('.sc-topbar .sc-lang').getByRole('link', { name: 'EN' })).toHaveAttribute('aria-current', 'page');
 
   await page.locator('.sc-footer .sc-lang').getByRole('link', { name: 'PT' }).click();
-  await expect(page).toHaveURL(/localhost:8889\/press-kit\/$/);
+  await expect(page).toHaveURL(`${baseURL}/press-kit/`);
 });
 
-test('seletor no menu do hero, também no celular', async ({ page, isMobile }) => {
+test('seletor no menu do hero, também no celular', async ({ page, isMobile, baseURL }) => {
   await offlineYouTube(page);
   await page.goto('/en/', { waitUntil: 'networkidle' });
   const nav = page.locator('.cosmicHero .cosmicNav');
@@ -96,11 +96,11 @@ test('seletor no menu do hero, também no celular', async ({ page, isMobile }) =
   }
   await expect(nav.getByRole('link', { name: 'Music' })).toBeVisible();
   await nav.locator('.sc-lang').getByRole('link', { name: 'PT' }).click();
-  await expect(page).toHaveURL(/localhost:8889\/$/);
+  await expect(page).toHaveURL(`${baseURL}/`);
   await expect(page.locator('.cosmicHero .cosmicNav').getByRole('link', { name: 'Música' })).toBeAttached();
 });
 
-test('inscrição feita em /en/ volta para /en/ e guarda o idioma', async ({ page, isMobile }) => {
+test('inscrição feita em /en/ volta para /en/ e guarda o idioma', async ({ page, isMobile, baseURL }) => {
   test.skip(isMobile, 'Fluxo de dados testado uma vez, no desktop');
   await offlineYouTube(page);
   await page.goto('/en/#signal');
@@ -121,7 +121,7 @@ test('inscrição feita em /en/ volta para /en/ e guarda o idioma', async ({ pag
   const line = (await (await page.request.get(href)).text()).split('\n').find((row) => row.startsWith(`${email},`));
   // O consentimento guardado é o texto original (português), com o idioma em que foi mostrado.
   expect(line).toContain('Aceito receber novidades do Scorpion');
-  expect(line).toMatch(/,http:\/\/localhost:8889\/en\/,en_US\r?$/);
+  expect(line.trimEnd().endsWith(`,${baseURL}/en/,en_US`)).toBe(true);
 
   const row = page.locator('#the-list tr', { hasText: email });
   await page.goto(await row.locator('a.submitdelete').getAttribute('href'));

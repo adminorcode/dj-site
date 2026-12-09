@@ -1,0 +1,39 @@
+/*
+ * Movimento das seções D2 (plano 004).
+ *
+ * Tudo o que esconde ou move algo fica sob .sc-motion, a chave que o
+ * build/motion.js põe no <html> só com JavaScript, sem reduced motion e fora
+ * do editor do Elementor. Sem ela, este arquivo não muda nada na página.
+ *
+ *   .sc-motion-on     wrapper de widget com a opção "Movimento" ligada (padrão)
+ *   [data-sc-reveal]  elemento que entra uma vez ao aparecer na tela
+ *   --sc-i            posição na sequência (0 a 5)
+ *   sc-still          classe de contêiner: sem linha de sinal nem estrelas
+ */
+
+:root {
+	--sc-ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+	--sc-reveal: 600ms;
+	--sc-stagger: 80ms;
+}
+
+/* ---------- Entradas ---------- */
+
+.sc-motion .sc-motion-on [data-sc-reveal] {
+	transition:
+		opacity var(--sc-reveal) var(--sc-ease-out),
+		translate var(--sc-reveal) var(--sc-ease-out);
+	transition-delay: calc(var(--sc-i, 0) * var(--sc-stagger));
+}
+
+.sc-motion .sc-motion-on [data-sc-reveal]:not(.is-in) {
+	opacity: 0;
+	translate: 0 24px;
+}
+
+@media print {
+	.sc-motion [data-sc-reveal] {
+		opacity: 1 !important;
+		translate: none !important;
+	}
+}

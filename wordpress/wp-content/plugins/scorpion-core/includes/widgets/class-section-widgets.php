@@ -67,6 +67,7 @@ class Section_Header extends Base {
 			)
 		);
 		$this->end_controls_section();
+		$this->motion_control();
 	}
 
 	protected function render(): void {
@@ -162,6 +163,7 @@ class Music extends Base {
 		$this->text_control( 'more_label', 'Link final', 'Todas as músicas no YouTube ↗', array( 'separator' => 'before' ) );
 		$this->url_control( 'more_link', 'Destino do link final' );
 		$this->end_controls_section();
+		$this->motion_control();
 	}
 
 	protected function render(): void {
@@ -293,6 +295,7 @@ class About extends Base {
 			)
 		);
 		$this->end_controls_section();
+		$this->motion_control();
 	}
 
 	protected function render(): void {
@@ -359,6 +362,7 @@ class Gallery extends Base {
 		$this->add_control( 'photos', array( 'label' => 'Fotos (a 1ª fica maior)', 'type' => Controls_Manager::GALLERY, 'default' => array() ) );
 		$this->text_control( 'more_label', 'Texto do link com o total ({n} = fotos restantes)', '+{n} fotos · abrir galeria →' );
 		$this->end_controls_section();
+		$this->motion_control();
 	}
 
 	/**
@@ -565,7 +569,7 @@ class Quick_Bar extends Base {
 	}
 
 	public function get_script_depends(): array {
-		return array( 'scorpion-site' );
+		return array( 'scorpion-site', 'scorpion-motion' );
 	}
 
 	protected function register_controls(): void {

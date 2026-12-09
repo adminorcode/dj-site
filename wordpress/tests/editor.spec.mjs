@@ -19,6 +19,11 @@ async function openEditor(page, path = FIXTURE) {
   await page.locator('#wp-submit').click();
   await page.waitForURL(/wp-admin/);
 
+  // Numa instalação nova, o Elementor abre uma promoção (Angie) sobre o painel.
+  // Só fecha: não instala nada nem aceita termos.
+  const promo = page.getByRole('dialog').filter({ hasText: 'Angie' });
+  await page.addLocatorHandler(promo, () => promo.getByRole('button', { name: 'Fechar' }).click());
+
   await page.goto(`/wp-admin/post.php?post=${pageId}&action=elementor`);
   await expect(page.locator('#elementor-panel-elements-search-input')).toBeVisible({ timeout: 60_000 });
   await expect(page.locator('#elementor-loading')).toBeHidden({ timeout: 30_000 });
@@ -103,4 +108,42 @@ test('editar o hero no Elementor atualiza preview e página sem acumular WebGL',
   await setTitle(page, frame, 'SCORPION');
   await publish(page);
   expect(await (await page.request.get(FIXTURE)).text()).not.toContain('SCORPION EDIT');
+});
+
+// Plano 004 (AC-02, AC-13): no editor, o preview fica parado e a opção
+// "Movimento" troca a classe sc-motion-on do widget, no preview e na página.
+test('editor: preview sem movimento e opção Movimento por widget', async ({ page }) => {
+  test.setTimeout(120_000);
+  const path = '/scorpion-fixture-motion/';
+  // Wrapper do primeiro título (id fm00002 no seed) com ou sem sc-motion-on.
+  const published = async () => {
+    const html = await (await page.request.get(path)).text();
+    const wrapper = html.match(/<div[^>]*elementor-element-fm00002[^>]*>/)?.[0] ?? '';
+    expect(wrapper).not.toBe('');
+    return /\bsc-motion-on\b/.test(wrapper);
+  };
+
+  const frame = await openEditor(page, path);
+  await expect(frame.locator('.elementor-widget-scorpion-section-header')).toHaveCount(2);
+  expect(await frame.evaluate(() => document.documentElement.classList.contains('sc-motion'))).toBe(false);
+
+  const first = frame.locator('.elementor-widget-scorpion-section-header').first();
+  await expect(first).toHaveClass(/(^|\s)sc-motion-on(\s|$)/);
+  const toggle = async () => {
+    await first.locator('.sc-head__title').click();
+    const control = page.locator('.elementor-control-motion');
+    if (!(await control.isVisible())) await page.locator('.elementor-control-motion_section').click();
+    await control.locator('.elementor-switch').click();
+  };
+
+  await toggle();
+  await expect(first).not.toHaveClass(/sc-motion-on/);
+  await publish(page);
+  expect(await published()).toBe(false);
+
+  // Volta ao padrão para os demais testes.
+  await toggle();
+  await expect(first).toHaveClass(/(^|\s)sc-motion-on(\s|$)/);
+  await publish(page);
+  expect(await published()).toBe(true);
 });

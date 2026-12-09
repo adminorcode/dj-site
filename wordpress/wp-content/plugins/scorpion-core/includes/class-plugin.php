@@ -41,6 +41,7 @@ final class Plugin {
 		wp_register_style( 'scorpion-fonts', self::asset_url( 'fonts/fonts.css' ), array(), self::asset_version( 'fonts/fonts.css' ) );
 		wp_register_style( 'scorpion-site', self::asset_url( 'css/site.css' ), array( 'scorpion-fonts' ), self::asset_version( 'css/site.css' ) );
 		wp_register_style( 'scorpion-cosmic-hero', self::asset_url( 'css/cosmic-hero.css' ), array( 'scorpion-fonts' ), self::asset_version( 'css/cosmic-hero.css' ) );
+		wp_register_style( 'scorpion-motion', self::asset_url( 'css/motion.css' ), array( 'scorpion-site' ), self::asset_version( 'css/motion.css' ) );
 		wp_register_script(
 			'scorpion-cosmic-hero',
 			self::asset_url( 'build/cosmic-hero.js' ),
@@ -58,12 +59,35 @@ final class Plugin {
 				'strategy'  => 'defer',
 			)
 		);
+		// Movimento das seções (plano 004): carregado só pelos widgets Scorpion.
+		wp_register_script(
+			'scorpion-motion',
+			self::asset_url( 'build/motion.js' ),
+			array(),
+			self::asset_version( 'build/motion.js' ),
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+		/**
+		 * Desliga todo o movimento das seções sem editar páginas.
+		 *
+		 * @param bool $enabled Padrão true.
+		 */
+		if ( ! apply_filters( 'scorpion_motion_enabled', true ) ) {
+			wp_add_inline_script( 'scorpion-motion', 'document.documentElement.dataset.scMotion="off";', 'before' );
+		}
 	}
 
-	/** Fontes e estilos das seções do site (home, press kit), em todas as páginas. */
+	/**
+	 * Fontes e estilos das seções do site (home, press kit), em todas as páginas.
+	 * motion.css fica inerte sem a classe sc-motion, que só o motion.js põe.
+	 */
 	public static function enqueue_fonts(): void {
 		wp_enqueue_style( 'scorpion-fonts' );
 		wp_enqueue_style( 'scorpion-site' );
+		wp_enqueue_style( 'scorpion-motion' );
 	}
 
 	/** Pré-carrega a fonte do wordmark, a primeira a aparecer na home. */
@@ -109,6 +133,7 @@ final class Plugin {
 
 	/** @param \Elementor\Widgets_Manager $widgets_manager */
 	public static function register_widgets( $widgets_manager ): void {
+		require_once SCORPION_CORE_DIR . 'includes/widgets/trait-motion.php';
 		require_once SCORPION_CORE_DIR . 'includes/widgets/class-cosmic-hero.php';
 		require_once SCORPION_CORE_DIR . 'includes/widgets/class-base.php';
 		require_once SCORPION_CORE_DIR . 'includes/widgets/class-section-widgets.php';

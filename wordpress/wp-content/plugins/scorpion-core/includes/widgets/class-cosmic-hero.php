@@ -16,6 +16,8 @@ defined( 'ABSPATH' ) || exit;
  */
 class Cosmic_Hero extends Widget_Base {
 
+	use Motion;
+
 	public function get_name(): string {
 		return 'scorpion-cosmic-hero';
 	}
@@ -37,7 +39,7 @@ class Cosmic_Hero extends Widget_Base {
 	}
 
 	public function get_script_depends(): array {
-		return array( 'scorpion-cosmic-hero' );
+		return array( 'scorpion-cosmic-hero', 'scorpion-motion' );
 	}
 
 	public function get_style_depends(): array {
@@ -47,6 +49,7 @@ class Cosmic_Hero extends Widget_Base {
 	protected function register_controls(): void {
 		$this->register_content_controls();
 		$this->register_navigation_controls();
+		$this->motion_control();
 		$this->register_style_controls();
 	}
 

@@ -1,0 +1,62 @@
+// Movimento das seções D2 (plano 004). Liga a chave global `html.sc-motion`
+// só quando há JavaScript, sem reduced motion, fora do editor do Elementor e
+// com IntersectionObserver; sem ela, motion.css não esconde nem move nada.
+// Entradas: cada [data-sc-reveal] ganha `.is-in` uma vez, ao entrar na tela.
+// Sem listener de scroll: o parallax fica no CSS (scroll-driven animations).
+
+const root = document.documentElement;
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+const REVEAL = '[data-sc-reveal]';
+// Widgets com a opção "Movimento" desligada perdem a classe sc-motion-on.
+const STILL = '.elementor-widget:not(.sc-motion-on) [data-sc-reveal]';
+
+let observer = null;
+
+function allowed() {
+  return root.dataset.scMotion !== 'off'
+    && !reduce.matches
+    && !document.body.classList.contains('elementor-editor-active')
+    && !window.elementorFrontend?.isEditMode?.()
+    && 'IntersectionObserver' in window;
+}
+
+function show(element) {
+  element.classList.add('is-in');
+}
+
+function inView(element) {
+  const box = element.getBoundingClientRect();
+  return box.bottom > 0 && box.top < window.innerHeight && box.right > 0 && box.left < window.innerWidth;
+}
+
+function start() {
+  if (observer || !allowed()) return;
+  const pending = [];
+  document.querySelectorAll(REVEAL).forEach((element) => {
+    // Primeira dobra, âncora (/#live) e widgets parados entram sem animar.
+    if (element.classList.contains('is-in') || element.matches(STILL) || inView(element)) show(element);
+    else pending.push(element);
+  });
+  observer = new IntersectionObserver((records) => {
+    records.forEach((record) => {
+      if (!record.isIntersecting) return;
+      show(record.target);
+      observer.unobserve(record.target);
+    });
+  }, { threshold: 0.2, rootMargin: '0px 0px -10% 0px' });
+  pending.forEach((element) => observer.observe(element));
+  // A classe vem por último: se algo acima falhar, nada fica escondido.
+  root.classList.add('sc-motion');
+}
+
+function stop() {
+  root.classList.remove('sc-motion');
+  document.querySelectorAll(REVEAL).forEach(show);
+  observer?.disconnect();
+  observer = null;
+}
+
+reduce.addEventListener?.('change', () => (reduce.matches ? stop() : start()));
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+else start();

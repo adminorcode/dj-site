@@ -1,0 +1,106 @@
+{
+  "schema_version": 2,
+  "summary": "Etapa 1 do plano 004: chave global html.sc-motion (motion.js), motion.css inerte sem a chave, opção Movimento por widget via prefix_class (trait Motion), filtro scorpion_motion_enabled, fixture de teste e specs. Sem regressões nas specs do 003; os testes com porta fixa 8889 passaram a usar o baseURL. Nenhum problema P1/P2 encontrado.",
+  "verdict": "approve",
+  "findings": [
+    {
+      "severity": "P3",
+      "file": "wordpress/wp-content/plugins/scorpion-core/includes/widgets/class-cosmic-hero.php",
+      "line": 52,
+      "title": "Opção Movimento do hero ainda sem efeito",
+      "body": "O controle aparece no painel do hero, mas a saída do hero (único efeito que ele controla) só entra na etapa 3. Até lá, desligá-lo não muda nada visível. Aceitável dentro da sequência do plano; conferir na etapa 3."
+    },
+    {
+      "severity": "P3",
+      "file": "wordpress/tests/editor.spec.mjs",
+      "line": 139,
+      "title": "Teste do editor pode deixar a fixture com o movimento desligado se falhar no meio",
+      "body": "O teste desliga a opção no primeiro título da fixture, publica e só religa no fim. Se falhar entre os dois passos, a fixture fica desligada e o teste 'opção Movimento' do motion.spec passa a falhar até subir a versão do seed fixture-motion. Mesmo padrão do teste do hero no 003; baixo impacto (só ambiente de teste)."
+    },
+    {
+      "severity": "P3",
+      "file": "wordpress/src/motion.js",
+      "line": 32,
+      "title": "Elementos [data-sc-reveal] inseridos depois da carga não são observados",
+      "body": "start() varre os [data-sc-reveal] uma vez. Conteúdo injetado depois (popup, carregamento dinâmico) ficaria sem .is-in e, com sc-motion-on, escondido. Hoje todos os widgets renderizam no servidor, então não ocorre; reavaliar se algum widget passar a montar conteúdo no cliente."
+    }
+  ],
+  "scope": {
+    "base": "master a196c3f9ad59a4b67be873d4eb66d9a1de1a8e68",
+    "head": "a196c3f9ad59a4b67be873d4eb66d9a1de1a8e68 + working tree (codex/004-movimento-parallax): git diff sha256 da0dafd47f8635b56ad2b31e0206bb4cd2f17c2f64d23ef3c9e3514a4f4cba1b; novos: src/motion.js 357d4c31, tests/motion.spec.mjs 2300cdd0, tests/support/youtube.mjs 97ecf668, assets/build/motion.js 09f16ea3, assets/css/motion.css bfc78b4e, trait-motion.php a9c9bc55",
+    "files": [
+      "wordpress/src/motion.js",
+      "wordpress/wp-content/plugins/scorpion-core/assets/css/motion.css",
+      "wordpress/wp-content/plugins/scorpion-core/assets/build/motion.js",
+      "wordpress/wp-content/plugins/scorpion-core/includes/class-plugin.php",
+      "wordpress/wp-content/plugins/scorpion-core/includes/widgets/trait-motion.php",
+      "wordpress/wp-content/plugins/scorpion-core/includes/widgets/class-base.php",
+      "wordpress/wp-content/plugins/scorpion-core/includes/widgets/class-cosmic-hero.php",
+      "wordpress/wp-content/plugins/scorpion-core/includes/widgets/class-section-widgets.php",
+      "wordpress/wp-content/plugins/scorpion-core/includes/widgets/class-feature-widgets.php",
+      "wordpress/seed/seed.php",
+      "wordpress/playwright.config.mjs",
+      "wordpress/tests/motion.spec.mjs",
+      "wordpress/tests/support/youtube.mjs",
+      "wordpress/tests/editor.spec.mjs",
+      "wordpress/tests/home.spec.mjs",
+      "wordpress/tests/i18n.spec.mjs"
+    ]
+  },
+  "checks": [
+    {
+      "cwd": "wordpress",
+      "argv": ["npm", "run", "assets:build"],
+      "status": "passed",
+      "evidence": "esbuild gerou build/motion.js (1.1 KB; 619 bytes com gzip) junto dos demais; cosmic-hero.js, site.js e licenças sem mudança de conteúdo (git diff --numstat vazio)."
+    },
+    {
+      "cwd": "wordpress",
+      "argv": ["docker", "compose", "up", "-d", "--build", "--wait"],
+      "status": "passed",
+      "evidence": "Stack isolada scorpion-004 na porta 8890: wordpress Healthy; init aplicou 'seed fixture-motion v1'."
+    },
+    {
+      "cwd": "wordpress",
+      "argv": ["docker", "compose", "exec", "-T", "wordpress", "php", "-l", "<6 PHP alterados ou novos do scorpion-core>"],
+      "status": "passed",
+      "evidence": "No syntax errors detected em class-plugin.php, trait-motion.php, class-base.php, class-cosmic-hero.php, class-section-widgets.php e class-feature-widgets.php."
+    },
+    {
+      "cwd": "wordpress",
+      "argv": ["npm", "run", "test:ui", "--", "tests/motion.spec.mjs"],
+      "status": "passed",
+      "evidence": "15 passed (desktop, mobile, firefox). Primeira rodada: 1 falha no Firefox por erro de WebGL do Three.js no headless sem GPU; filtro igual ao do hero.spec aplicado e nova rodada verde."
+    },
+    {
+      "cwd": "wordpress",
+      "argv": ["npm", "run", "test:ui", "--", "tests/editor.spec.mjs", "--project", "desktop"],
+      "status": "passed",
+      "evidence": "4 passed, incluindo 'editor: preview sem movimento e opção Movimento por widget'. Primeira rodada falhou pela promoção Angie do Elementor em instalação nova; addLocatorHandler fecha a promoção."
+    },
+    {
+      "cwd": "wordpress",
+      "argv": ["npm", "run", "test:ui", "--", "tests/foundation.spec.mjs", "tests/hero.spec.mjs", "tests/home.spec.mjs", "--project", "desktop", "--project", "mobile"],
+      "status": "passed",
+      "evidence": "Primeira rodada: 23 passed, 3 skipped, 2 failed (live sets com porta 8889 fixa no teste). Após trocar pela checagem com baseURL: 'live sets' 2 passed em desktop e mobile."
+    },
+    {
+      "cwd": "wordpress",
+      "argv": ["npm", "run", "test:ui", "--", "tests/i18n.spec.mjs", "--project", "desktop", "--project", "mobile"],
+      "status": "passed",
+      "evidence": "11 passed, 1 skipped (inscrição só no desktop), depois de trocar as três URLs fixas em 8889 pelo baseURL."
+    },
+    {
+      "cwd": "wordpress",
+      "argv": ["docker", "compose", "exec", "-T", "wordpress", "sh", "-c", "mu-plugin temporário com add_filter('scorpion_motion_enabled', '__return_false') + curl da fixture; remove e curl de novo"],
+      "status": "passed",
+      "evidence": "Com o filtro, a fixture traz 'scMotion=\"off\";' antes do motion.js; sem ele, 0 ocorrências. mu-plugin removido."
+    }
+  ],
+  "limitations": [
+    "Etapa 1 ainda não marca elementos com data-sc-reveal (etapa 4): os testes de entrada (primeira dobra, rolagem completa) ficam para lá.",
+    "O Firefox headless do contêiner não tem WebGL; o hero roda no fundo em CSS nesse projeto.",
+    "O build do contêiner troca o fim de linha da cópia local de arquivos gerados (LF x CRLF) sem mudar conteúdo; git diff --numstat confirma zero linhas alteradas neles."
+  ],
+  "blockers": []
+}

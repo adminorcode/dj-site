@@ -13,12 +13,27 @@ defined( 'ABSPATH' ) || exit;
  */
 abstract class Base extends Widget_Base {
 
+	use Motion;
+
 	public function get_categories(): array {
 		return array( Plugin::CATEGORY );
 	}
 
 	public function get_style_depends(): array {
 		return array( 'scorpion-site' );
+	}
+
+	public function get_script_depends(): array {
+		return array( 'scorpion-motion' );
+	}
+
+	/**
+	 * Atributos de um elemento que entra ao aparecer na tela (plano 004):
+	 * data-sc-reveal e, a partir do segundo, a posição na sequência (até 5).
+	 */
+	protected static function reveal( int $index = 0 ): string {
+		$index = max( 0, min( 5, $index ) );
+		return ' data-sc-reveal' . ( $index > 0 ? sprintf( ' style="--sc-i:%d"', $index ) : '' );
 	}
 
 	/** Aviso no topo do painel, com a classe de contêiner esperada. */

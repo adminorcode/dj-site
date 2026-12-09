@@ -32,7 +32,7 @@ class Live_Sets extends Base {
 	}
 
 	public function get_script_depends(): array {
-		return array( 'scorpion-site' );
+		return array( 'scorpion-site', 'scorpion-motion' );
 	}
 
 	protected function register_controls(): void {
@@ -68,6 +68,7 @@ class Live_Sets extends Base {
 			)
 		);
 		$this->end_controls_section();
+		$this->motion_control();
 	}
 
 	private static function thumb( string $id, string $size = 'hqdefault' ): string {
@@ -220,6 +221,7 @@ class Dates extends Base {
 		);
 		$this->add_control( 'dates', array( 'label' => 'Datas', 'type' => Controls_Manager::REPEATER, 'fields' => $dates->get_controls(), 'title_field' => '{{{ date }}} · {{{ event }}}', 'default' => array() ) );
 		$this->end_controls_section();
+		$this->motion_control();
 	}
 
 	/** @return array<int,array<string,mixed>> */
@@ -344,6 +346,7 @@ class Merch extends Base {
 		$this->text_control( 'empty_label', 'Botão do aviso', 'Entrar na lista ↓' );
 		$this->url_control( 'empty_link', 'Link do botão do aviso', '#signal' );
 		$this->end_controls_section();
+		$this->motion_control();
 	}
 
 	/** @return array<int,\WC_Product> */
