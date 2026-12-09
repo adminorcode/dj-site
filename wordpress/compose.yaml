@@ -78,6 +78,8 @@ services:
             command: chown -R www-data:www-data /var/www/html/wp-content/plugins/scorpion-core
         - action: rebuild
           path: ./docker
+        - action: rebuild
+          path: ./seed
 
   cli:
     image: scorpion-wordpress:local
@@ -87,6 +89,33 @@ services:
     networks: [internal]
     entrypoint: []
     working_dir: /var/www/html
+
+  # Build de assets (esbuild) e testes de UI (Playwright). Dentro do contêiner,
+  # o Playwright acessa http://localhost:8889 por um proxy TCP para wordpress:80,
+  # assim o host bate com WORDPRESS_URL e o WordPress não redireciona.
+  node:
+    image: scorpion-node:local
+    profiles: [tools]
+    build:
+      context: .
+      dockerfile: docker/node/Dockerfile
+    depends_on:
+      wordpress:
+        condition: service_healthy
+    environment:
+      SCORPION_BASE_URL: ${WORDPRESS_URL}
+      SCORPION_UPSTREAM: wordpress:80
+      WORDPRESS_ADMIN_USER: ${WORDPRESS_ADMIN_USER}
+      WORDPRESS_ADMIN_PASSWORD: ${WORDPRESS_ADMIN_PASSWORD}
+    working_dir: /workspace
+    volumes:
+      - ./scripts:/workspace/scripts:ro
+      - ./src:/workspace/src:ro
+      - ./tests:/workspace/tests:ro
+      - ./playwright.config.mjs:/workspace/playwright.config.mjs:ro
+      - ./wp-content/plugins/scorpion-core:/workspace/wp-content/plugins/scorpion-core
+      - ./.local:/workspace/.local
+    networks: [internal]
 
   phpmyadmin:
     image: phpmyadmin:5.2.1-apache

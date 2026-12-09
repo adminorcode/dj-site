@@ -9,6 +9,20 @@
     "down": "docker compose down",
     "wp": "docker compose --profile tools run --rm --no-deps cli wp",
     "backup": "docker compose --profile migration run --rm backup",
-    "restore": "docker compose --profile migration run --rm restore"
+    "restore": "docker compose --profile migration run --rm restore",
+    "assets:build": "docker compose --profile tools run --rm --no-deps node npm run -s container:build",
+    "assets:watch": "docker compose --profile tools run --rm --no-deps node npm run -s container:watch",
+    "test:ui": "docker compose --profile tools run --rm node npm run -s container:test --",
+    "container:build": "node scripts/build-assets.mjs",
+    "container:watch": "node scripts/build-assets.mjs --watch",
+    "container:test": "playwright test"
+  },
+  "devDependencies": {
+    "@fontsource-variable/orbitron": "5.3.1",
+    "@fontsource-variable/space-grotesk": "5.3.1",
+    "@fontsource/share-tech-mono": "5.3.1",
+    "@playwright/test": "1.65.2",
+    "esbuild": "0.28.2",
+    "three": "0.185.1"
   }
 }

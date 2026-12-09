@@ -12,9 +12,10 @@ wordpress/                         # tudo do WordPress fica isolado aqui
 │   ├── wordpress/php/development.ini
 │   └── scripts/                   # init-wordpress, healthcheck, backup, restore, seed-content
 ├── seed/
-│   ├── pages/home.json            # _elementor_data da home
-│   ├── pages/presskit.json        # _elementor_data do press kit
-│   └── content.json               # textos, URLs de mídia, produto camiseta
+│   ├── seed.php                   # seed idempotente (kit, fixtures; páginas e loja nas etapas 4–5)
+│   └── pages/*.json               # _elementor_data da home e do press kit (etapa 4)
+├── src/                           # JS do hero (IIFE) e src/modules/ (ESM, Three.js)
+├── scripts/build-assets.mjs       # esbuild + cópia das fontes
 ├── wp-content/
 │   ├── plugins/scorpion-core/     # widget do hero, fontes, tokens, seed helpers
 │   └── themes/                    # nenhum tema próprio: Hello Elementor vem da imagem
@@ -49,8 +50,9 @@ Versões fixadas na etapa 1: WooCommerce 11.3.1, Elementor 4.4.3, Hello
 Elementor 3.5.2, WP-CLI 2.12.0, baixadas de `downloads.wordpress.org` no build.
 
 `develop.watch` sincroniza `scorpion-core` no container. Os assets do hero são
-compilados por esbuild: no build da imagem (estágio node) e, no desenvolvimento,
-em modo watch pelo serviço `node`.
+compilados por esbuild no serviço `node` (`npm run assets:build` /
+`assets:watch`) e a saída `assets/build/` é versionada no git, para o plugin
+funcionar em hospedagem sem Docker.
 
 ## Init e seed
 

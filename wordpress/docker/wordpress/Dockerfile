@@ -27,5 +27,6 @@ COPY docker/scripts/healthcheck-wordpress.sh /usr/local/bin/healthcheck-wordpres
 COPY docker/scripts/backup.sh /usr/local/bin/backup.sh
 COPY docker/scripts/restore.sh /usr/local/bin/restore.sh
 COPY wp-content/plugins/scorpion-core /opt/project-source/plugins/scorpion-core
+COPY seed /opt/project-source/seed
 
 RUN chmod +x /usr/local/bin/init-wordpress /usr/local/bin/healthcheck-wordpress /usr/local/bin/backup.sh /usr/local/bin/restore.sh

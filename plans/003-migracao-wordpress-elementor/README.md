@@ -122,10 +122,10 @@ Não bloqueiam este plano, que entrega o ambiente local. Bloqueiam a produção.
 
 ## Retomada
 
-**Último passo concluído:** etapa 1 (ambiente Docker), 2026-12-09.  
-**Revisão:** `a2da8cc` + alterações locais em `wordpress/`, `.gitignore`, `.gitattributes` (não commitadas).  
+**Último passo concluído:** etapa 2 (plugin e fundação visual), 2026-12-09.  
+**Revisão:** ver commits da branch; evidências em cada etapa.  
 **Bloqueio:** nenhum.  
-**Próxima ação:** etapa 2 — serviço `node`, estrutura do plugin, fontes e kit global do Elementor.
+**Próxima ação:** etapa 3 — porte completo do hero para o widget.
 
 ## Fora de escopo
 

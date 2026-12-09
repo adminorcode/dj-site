@@ -49,3 +49,19 @@ WP-CLI 2.12.0, MariaDB 11.4.14. Atualizar = mudar o ARG, rebuild e testar.
 
 O init roda a cada `up`: recopia core, plugins de terceiros e `scorpion-core`
 da imagem, mas só instala o WordPress se o banco estiver vazio.
+
+## Assets e testes
+
+Serviço `node` (profile `tools`, imagem Playwright) — nada de Node no host além dos atalhos.
+
+| Comando | Ação |
+|---|---|
+| `npm run assets:build` | esbuild de `src/` → `scorpion-core/assets/build/` e cópia das fontes |
+| `npm run assets:watch` | o mesmo em modo watch |
+| `npm run test:ui` | Playwright (desktop 1440×900 e mobile 390×844) contra o site local |
+| `npm run test:ui -- tests/editor.spec.mjs` | só um arquivo de teste |
+
+A saída de `assets/build/` é versionada: rode `assets:build` antes de commitar
+mudanças em `src/`. Resultados e capturas ficam em `.local/` (fora do git).
+
+A página `/scorpion-fixture-hero/` só existe no ambiente local e serve aos testes.

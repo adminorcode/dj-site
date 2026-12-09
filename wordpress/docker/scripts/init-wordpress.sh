@@ -51,16 +51,23 @@ $wp option update siteurl "$WORDPRESS_URL"
 $wp option update timezone_string 'America/Sao_Paulo'
 $wp option update permalink_structure '/%postname%/'
 $wp rewrite flush
-$wp language core install pt_BR --activate || true
-$wp language plugin install --all pt_BR || true
+# Extras do core que o site não usa; twentytwentyfive fica como tema de reserva.
+$wp plugin delete akismet hello >/dev/null 2>&1 || true
+$wp theme delete twentytwentythree twentytwentyfour ipsum >/dev/null 2>&1 || true
+
+$wp language core is-installed pt_BR || $wp language core install pt_BR
+$wp site switch-language pt_BR
+for plugin in woocommerce elementor; do
+  $wp language plugin install "$plugin" pt_BR || true
+done
 $wp language theme install hello-elementor pt_BR || true
 
-$wp theme activate hello-elementor
-$wp plugin activate woocommerce elementor scorpion-core
+$wp theme is-active hello-elementor || $wp theme activate hello-elementor
+for plugin in woocommerce elementor scorpion-core; do
+  $wp plugin is-active "$plugin" || $wp plugin activate "$plugin"
+done
 
-# Extras do core que o site não usa; twentytwentyfive fica como tema de reserva.
-$wp plugin delete akismet hello || true
-$wp theme delete twentytwentythree twentytwentyfour ipsum || true
+$wp eval-file /opt/project-source/seed/seed.php
 
 $wp core version > "$runtime/.scorpion-runtime-manifest"
 $wp plugin list --format=csv >> "$runtime/.scorpion-runtime-manifest"

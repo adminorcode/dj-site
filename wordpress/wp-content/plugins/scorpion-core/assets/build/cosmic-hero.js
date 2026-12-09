@@ -1,0 +1,1 @@
+(()=>{var e="scorpion-cosmic-hero",o=new WeakMap;function i(n){o.get(n)?.(),n.dataset.scorpionReady="true",o.set(n,()=>{delete n.dataset.scorpionReady})}function d(){let{elementorFrontend:n}=window;n?.hooks&&n.hooks.addAction(`frontend/element_ready/${e}.default`,t=>i(t[0]))}window.jQuery&&window.jQuery(window).on("elementor/frontend/init",d);})();
