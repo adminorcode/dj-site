@@ -25,7 +25,7 @@ cp -a /usr/src/wordpress/. "$runtime/"
 
 # Dependências de terceiros e plugin próprio vêm da imagem: o rebuild sempre
 # entrega as versões fixadas no Dockerfile e o código atual do scorpion-core.
-for plugin in woocommerce elementor; do
+for plugin in woocommerce elementor translatepress-multilingual; do
   rm -rf "$plugins/$plugin"
 done
 rm -rf "$themes/hello-elementor" "$plugins/scorpion-core"
@@ -57,13 +57,13 @@ $wp theme delete twentytwentythree twentytwentyfour ipsum >/dev/null 2>&1 || tru
 
 $wp language core is-installed pt_BR || $wp language core install pt_BR
 $wp site switch-language pt_BR
-for plugin in woocommerce elementor; do
+for plugin in woocommerce elementor translatepress-multilingual; do
   $wp language plugin install "$plugin" pt_BR || true
 done
 $wp language theme install hello-elementor pt_BR || true
 
 $wp theme is-active hello-elementor || $wp theme activate hello-elementor
-for plugin in woocommerce elementor scorpion-core; do
+for plugin in woocommerce elementor translatepress-multilingual scorpion-core; do
   $wp plugin is-active "$plugin" || $wp plugin activate "$plugin"
 done
 

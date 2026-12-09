@@ -1,0 +1,63 @@
+{
+  "schema_version": 2,
+  "summary": "Etapa 4 (home e press kit D2, live sets, lista de sinal). Revisão independente (specdev-reviewer) sem P1; 1 P2 e 5 P3 corrigidos e cobertos por teste: inscrição existente não é mais sobrescrita, texto de consentimento assinado, campos em lista não derrubam o handler, lixeira incluída em busca/exportação/apagador, WhatsApp guardado só com dígitos (sem apóstrofo no CSV), tamanho limitado, slide duplicado na galeria removido. Restam duas observações de implantação (P3).",
+  "verdict": "approve",
+  "scope": {
+    "base": "34e1cf9111211c25f4429f515c7db1361077aa97",
+    "head": "working tree sobre 34e1cf9 (alterações não commitadas da etapa 4, 2026-12-09)",
+    "files": [
+      "wordpress/wp-content/plugins/scorpion-core/includes/class-plugin.php",
+      "wordpress/wp-content/plugins/scorpion-core/includes/class-subscribers.php",
+      "wordpress/wp-content/plugins/scorpion-core/includes/widgets/class-base.php",
+      "wordpress/wp-content/plugins/scorpion-core/includes/widgets/class-section-widgets.php",
+      "wordpress/wp-content/plugins/scorpion-core/includes/widgets/class-feature-widgets.php",
+      "wordpress/wp-content/plugins/scorpion-core/assets/css/site.css",
+      "wordpress/wp-content/plugins/scorpion-core/assets/fonts/fonts.css",
+      "wordpress/src/site.js",
+      "wordpress/scripts/build-pages.mjs",
+      "wordpress/scripts/build-assets.mjs",
+      "wordpress/seed/seed.php",
+      "wordpress/seed/pages/home.json",
+      "wordpress/seed/pages/press-kit.json",
+      "wordpress/tests/home.spec.mjs",
+      "wordpress/tests/editor.spec.mjs",
+      "wordpress/package.json"
+    ]
+  },
+  "checks": [
+    {
+      "cwd": "wordpress",
+      "argv": ["docker", "run", "--rm", "scorpion-wordpress:local", "php", "-l", "includes/**/*.php"],
+      "status": "passed",
+      "evidence": "No syntax errors detected nos 6 arquivos PHP do plugin."
+    },
+    {
+      "cwd": "wordpress",
+      "argv": ["npm", "run", "-s", "test:ui"],
+      "status": "passed",
+      "evidence": "26 passed, 6 skipped (testes só de desktop ou só de mobile), projetos desktop 1440x900 e mobile 390x844, após docker compose up -d --build --wait."
+    }
+  ],
+  "limitations": [
+    "Código do Elementor e do WooCommerce não está no repositório; o comportamento deles foi avaliado por conhecimento das bibliotecas.",
+    "Ciclo down -v + up (AC-09) não executado nesta etapa: apaga o banco local; fica para a validação final.",
+    "Validações WordPress ainda não estão no perfil .specdev/project.json (pendência registrada no plano)."
+  ],
+  "blockers": [],
+  "findings": [
+    {
+      "severity": "P3",
+      "file": "wordpress/wp-content/plugins/scorpion-core/includes/class-subscribers.php",
+      "line": 106,
+      "title": "Nonce do formulário expira com cache de página longo",
+      "body": "Se a home for servida de um cache de página por mais de 24 h, o nonce embutido expira e todo envio volta com signal=error. Hoje não há cache de página; registrar na decisão de hospedagem (D-03)."
+    },
+    {
+      "severity": "P3",
+      "file": "wordpress/wp-content/plugins/scorpion-core/includes/class-subscribers.php",
+      "line": 154,
+      "title": "Limite de envios por REMOTE_ADDR atrás de proxy",
+      "body": "Atrás de um proxy reverso sem repassar o IP real, todos os visitantes dividem o mesmo limite de 20 envios a cada 10 minutos. Configurar o IP real na produção (D-03)."
+    }
+  ]
+}

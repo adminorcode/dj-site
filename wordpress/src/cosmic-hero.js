@@ -108,7 +108,8 @@ function menu(hero) {
   const set = (open) => {
     links.classList.toggle('isOpen', open);
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.textContent = open ? 'Fechar' : 'Menu';
+    // Rótulos vêm do PHP (gettext), no idioma da página.
+    toggle.textContent = open ? toggle.dataset.labelClose || 'Close' : toggle.dataset.labelOpen || 'Menu';
   };
   const onToggle = () => set(toggle.getAttribute('aria-expanded') !== 'true');
   const onKey = (event) => { if (event.key === 'Escape' && links.classList.contains('isOpen')) { set(false); toggle.focus(); } };

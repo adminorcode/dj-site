@@ -4,6 +4,7 @@ namespace Scorpion\Core\Widgets;
 use Elementor\Controls_Manager;
 use Elementor\Repeater;
 use Elementor\Widget_Base;
+use Scorpion\Core\I18n;
 use Scorpion\Core\Plugin;
 
 defined( 'ABSPATH' ) || exit;
@@ -99,7 +100,7 @@ class Cosmic_Hero extends Widget_Base {
 				'label'   => 'Texto',
 				'type'    => Controls_Manager::TEXTAREA,
 				'rows'    => 3,
-				'default' => 'Original music, rolling grooves and a good reason to stay on the dance floor.',
+				'default' => 'Música autoral, grooves envolventes e um bom motivo para ficar na pista.',
 			)
 		);
 		$this->add_control(
@@ -107,7 +108,7 @@ class Cosmic_Hero extends Widget_Base {
 			array(
 				'label'     => 'Botão principal',
 				'type'      => Controls_Manager::TEXT,
-				'default'   => 'Booking request ↗',
+				'default'   => 'Pedir booking',
 				'separator' => 'before',
 			)
 		);
@@ -124,7 +125,7 @@ class Cosmic_Hero extends Widget_Base {
 			array(
 				'label'   => 'Link secundário',
 				'type'    => Controls_Manager::TEXT,
-				'default' => 'Music ↓',
+				'default' => 'Músicas ↓',
 			)
 		);
 		$this->add_control(
@@ -140,7 +141,7 @@ class Cosmic_Hero extends Widget_Base {
 			array(
 				'label'   => 'Indicação de rolagem',
 				'type'    => Controls_Manager::TEXT,
-				'default' => 'Descend',
+				'default' => 'Descer',
 			)
 		);
 		$this->add_control(
@@ -156,7 +157,7 @@ class Cosmic_Hero extends Widget_Base {
 			array(
 				'label'     => 'Faixa rolante',
 				'type'      => Controls_Manager::TEXT,
-				'default'   => 'ORIGINAL MUSIC ✦ PROGRESSIVE TRANCE ✦ SCORPION ON THE LINE ✦',
+				'default'   => 'MÚSICA AUTORAL ✦ PROGRESSIVE TRANCE ✦ SCORPION NA LINHA ✦',
 				'separator' => 'before',
 			)
 		);
@@ -211,10 +212,10 @@ class Cosmic_Hero extends Widget_Base {
 				'title_field' => '{{{ label }}}',
 				'condition'   => array( 'show_nav' => 'yes' ),
 				'default'     => array(
-					array( 'label' => 'Music', 'link' => array( 'url' => '#music' ) ),
-					array( 'label' => 'About', 'link' => array( 'url' => '#about' ) ),
-					array( 'label' => 'Gallery', 'link' => array( 'url' => '#gallery' ) ),
-					array( 'label' => 'Contact', 'link' => array( 'url' => '#contact' ) ),
+					array( 'label' => 'Música', 'link' => array( 'url' => '#music' ) ),
+					array( 'label' => 'Sobre', 'link' => array( 'url' => '#about' ) ),
+					array( 'label' => 'Galeria', 'link' => array( 'url' => '#gallery' ) ),
+					array( 'label' => 'Contato', 'link' => array( 'url' => '#contact' ) ),
 					array( 'label' => 'Press kit ↗', 'link' => array( 'url' => '/press-kit/' ) ),
 				),
 			)
@@ -356,9 +357,9 @@ class Cosmic_Hero extends Widget_Base {
 		}
 		$menu = 'cosmic-menu-' . $id;
 		?>
-		<nav class="cosmicNav cosmicWrap" aria-label="Navegação principal">
+		<nav class="cosmicNav cosmicWrap" aria-label="<?php esc_attr_e( 'Main navigation', 'scorpion-core' ); ?>">
 			<a class="cosmicNavLogo" href="#top"><?php echo esc_html( $artist ); ?></a>
-			<button class="navToggle" type="button" aria-expanded="false" aria-controls="<?php echo esc_attr( $menu ); ?>" hidden>Menu</button>
+			<button class="navToggle" type="button" aria-expanded="false" aria-controls="<?php echo esc_attr( $menu ); ?>" data-label-open="<?php esc_attr_e( 'Menu', 'scorpion-core' ); ?>" data-label-close="<?php esc_attr_e( 'Close', 'scorpion-core' ); ?>" hidden><?php esc_html_e( 'Menu', 'scorpion-core' ); ?></button>
 			<div id="<?php echo esc_attr( $menu ); ?>" class="cosmicNavLinks">
 				<?php
 				foreach ( (array) ( $s['nav_links'] ?? array() ) as $index => $item ) {
@@ -368,6 +369,7 @@ class Cosmic_Hero extends Widget_Base {
 					}
 					printf( '<a %s>%s</a>', $this->get_render_attribute_string( $key ), esc_html( $item['label'] ?? '' ) );
 				}
+				echo I18n::switcher( 'cosmicLang' ); // phpcs:ignore WordPress.Security.EscapeOutput -- montado com esc_* em I18n::switcher().
 				?>
 			</div>
 		</nav>

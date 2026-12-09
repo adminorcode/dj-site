@@ -1,0 +1,104 @@
+{
+  "schema_version": 2,
+  "summary": "Camada de idiomas do plano 003 (TranslatePress, pt-BR padrão e inglês em /en/). A revisão independente achou 1 P2 (nome acessível do botão do merch em aria-label montado, sem tradução em /en/) e P3 de baixo custo (consentimento padrão em inglês, idioma da inscrição sem lista fechada, aviso de editor visível ao público, aria-current); todos corrigidos e retestados. Restam 3 P3 abertos.",
+  "verdict": "approve",
+  "scope": {
+    "base": "34e1cf9",
+    "head": "34e1cf9 + working tree local (etapa 4 + idiomas), 2026-12-09",
+    "files": [
+      "wordpress/compose.yaml",
+      "wordpress/docker/wordpress/Dockerfile",
+      "wordpress/docker/scripts/init-wordpress.sh",
+      "wordpress/scripts/build-pages.mjs",
+      "wordpress/seed/seed.php",
+      "wordpress/seed/pages/home.json",
+      "wordpress/seed/pages/press-kit.json",
+      "wordpress/seed/pages/pages.json",
+      "wordpress/seed/i18n/en_US.json",
+      "wordpress/src/site.js",
+      "wordpress/src/cosmic-hero.js",
+      "wordpress/wp-content/plugins/scorpion-core/includes/class-i18n.php",
+      "wordpress/wp-content/plugins/scorpion-core/includes/class-plugin.php",
+      "wordpress/wp-content/plugins/scorpion-core/includes/class-subscribers.php",
+      "wordpress/wp-content/plugins/scorpion-core/includes/widgets/class-cosmic-hero.php",
+      "wordpress/wp-content/plugins/scorpion-core/includes/widgets/class-section-widgets.php",
+      "wordpress/wp-content/plugins/scorpion-core/includes/widgets/class-feature-widgets.php",
+      "wordpress/wp-content/plugins/scorpion-core/languages/scorpion-core-pt_BR.l10n.php",
+      "wordpress/wp-content/plugins/scorpion-core/assets/css/site.css",
+      "wordpress/tests/i18n.spec.mjs",
+      "wordpress/tests/home.spec.mjs",
+      "wordpress/tests/hero.spec.mjs"
+    ]
+  },
+  "checks": [
+    {
+      "cwd": "wordpress",
+      "argv": [
+        "npm",
+        "run",
+        "test:ui"
+      ],
+      "status": "passed",
+      "evidence": "37 passaram, 7 pulados por viewport, após as correções da revisão (inclui tests/i18n.spec.mjs)."
+    },
+    {
+      "cwd": "wordpress",
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "scorpion-wordpress:local",
+        "php",
+        "-l",
+        "(todos os .php do scorpion-core)"
+      ],
+      "status": "passed",
+      "evidence": "Sem erros de sintaxe."
+    },
+    {
+      "cwd": "wordpress",
+      "argv": [
+        "docker",
+        "compose",
+        "--profile",
+        "tools",
+        "run",
+        "--rm",
+        "--no-deps",
+        "node",
+        "node",
+        ".local/check-wrap.mjs"
+      ],
+      "status": "passed",
+      "evidence": "/, /en/, /press-kit/, /en/press-kit/ em 360–1920 px: sem rolagem lateral nem palavra partida (hífen aceito)."
+    }
+  ],
+  "limitations": [
+    "Revisor não executou docker nem leu o código-fonte do TranslatePress 3.4.2; comportamento da API confirmado pela suíte verde.",
+    "Merch com produtos, linhas de agenda e galeria com mais de 3 fotos não são renderizados nos testes (seed sem esses dados)."
+  ],
+  "blockers": [],
+  "findings": [
+    {
+      "severity": "P3",
+      "file": "wordpress/seed/seed.php",
+      "line": 391,
+      "title": "Seed não atualiza traduções que ele mesmo gravou",
+      "body": "Linhas do seed ficam 'revisadas' e passam a ser preservadas como edições do painel; corrigir um inglês exige o editor do TranslatePress. Estado: aberto: aceito, conteúdo passa a ser mantido no painel."
+    },
+    {
+      "severity": "P3",
+      "file": "wordpress/wp-content/plugins/scorpion-core/includes/widgets/class-feature-widgets.php",
+      "line": 448,
+      "title": "Consentimento guardado é o original em português",
+      "body": "Registro de /en/ guarda texto pt + en_US, não a redação inglesa exibida. Estado: aberto: decisão documentada na etapa 4; reavaliar com LGPD antes da produção."
+    },
+    {
+      "severity": "P3",
+      "file": "wordpress/tests/i18n.spec.mjs",
+      "line": 37,
+      "title": "Lacunas de teste",
+      "body": "Português fora do dicionário passa em /en/; sem teste negativo de return/lang; URLs localhost fixas. Estado: aberto."
+    }
+  ]
+}

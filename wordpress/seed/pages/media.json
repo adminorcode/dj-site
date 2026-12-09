@@ -1,0 +1,50 @@
+{
+  "hero-background": {
+    "file": "hero-background.jpg",
+    "alt": "Scorpion de braços abertos para o público do Garden Music Festival"
+  },
+  "video-cover": {
+    "file": "video-cover.jpg",
+    "alt": "Palco do Garden Music Festival com o nome Scorpion no telão"
+  },
+  "release-cover": {
+    "file": "release-cover.jpg",
+    "alt": "Scorpion de punho erguido no palco do Garden Music Festival"
+  },
+  "gallery-1": {
+    "file": "gallery-1.jpg",
+    "alt": "Público de mãos para o alto diante do palco do Garden Music Festival"
+  },
+  "gallery-2": {
+    "file": "gallery-2.jpg",
+    "alt": "Scorpion de costas, braços erguidos, diante do público do Garden"
+  },
+  "gallery-3": {
+    "file": "gallery-3.jpg",
+    "alt": "Scorpion sorrindo no palco do Garden Music Festival"
+  },
+  "gallery-4": {
+    "file": "gallery-4.jpg",
+    "alt": "Scorpion de fones, tocando no Garden Music Festival"
+  },
+  "gallery-5": {
+    "file": "gallery-5.jpg",
+    "alt": "Magnavox e Scorpion tocando à noite no Atmosphere Festival"
+  },
+  "portrait": {
+    "file": "portrait.jpg",
+    "alt": "Scorpion de moletom verde-limão, agachado"
+  },
+  "press-portrait": {
+    "file": "press-portrait.jpg",
+    "alt": "Scorpion de óculos escuros e jaqueta branca com um escorpião dourado nas costas"
+  },
+  "booking-photo": {
+    "file": "booking-photo.jpg",
+    "alt": "Scorpion de óculos escuros apontando para a câmera"
+  },
+  "press-photo": {
+    "file": "press-photo.jpg",
+    "alt": "Scorpion de moletom verde-limão, agachado"
+  }
+}

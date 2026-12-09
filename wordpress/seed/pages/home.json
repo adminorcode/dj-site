@@ -1,0 +1,695 @@
+[
+  {
+    "id": "c00008",
+    "elType": "container",
+    "isInner": false,
+    "settings": {
+      "css_classes": "scorpion-hero-section",
+      "content_width": "full",
+      "padding": {
+        "unit": "px",
+        "top": "0",
+        "right": "0",
+        "bottom": "0",
+        "left": "0",
+        "isLinked": true
+      },
+      "flex_gap": {
+        "unit": "px",
+        "size": 0,
+        "column": "0",
+        "row": "0",
+        "isLinked": true
+      }
+    },
+    "elements": [
+      {
+        "id": "w00007",
+        "elType": "widget",
+        "widgetType": "scorpion-cosmic-hero",
+        "isInner": false,
+        "settings": {
+          "image": {
+            "id": "@media:hero-background",
+            "url": "@media-url:hero-background",
+            "alt": "",
+            "source": "library"
+          },
+          "artist_name": "Scorpion",
+          "kicker": "● Progressive trance · Live act",
+          "title": "SCORPION",
+          "tagline": "Progressive trance · Live act",
+          "intro": "Música autoral, grooves envolventes e um bom motivo para ficar na pista.",
+          "cta_label": "Pedir booking",
+          "cta_link": {
+            "url": "#contact",
+            "is_external": "",
+            "nofollow": ""
+          },
+          "secondary_label": "Músicas ↓",
+          "secondary_link": {
+            "url": "#music",
+            "is_external": "",
+            "nofollow": ""
+          },
+          "scroll_label": "Descer",
+          "scroll_link": {
+            "url": "#about",
+            "is_external": "",
+            "nofollow": ""
+          },
+          "ticker": "MÚSICA AUTORAL ✦ PROGRESSIVE TRANCE ✦ SCORPION NA LINHA ✦",
+          "nav_links": [
+            {
+              "_id": "r00001",
+              "label": "Música",
+              "link": {
+                "url": "#music",
+                "is_external": "",
+                "nofollow": ""
+              }
+            },
+            {
+              "_id": "r00002",
+              "label": "Sobre",
+              "link": {
+                "url": "#about",
+                "is_external": "",
+                "nofollow": ""
+              }
+            },
+            {
+              "_id": "r00003",
+              "label": "Galeria",
+              "link": {
+                "url": "#gallery",
+                "is_external": "",
+                "nofollow": ""
+              }
+            },
+            {
+              "_id": "r00004",
+              "label": "Contato",
+              "link": {
+                "url": "#contact",
+                "is_external": "",
+                "nofollow": ""
+              }
+            },
+            {
+              "_id": "r00005",
+              "label": "Loja",
+              "link": {
+                "url": "/loja/",
+                "is_external": "",
+                "nofollow": ""
+              }
+            },
+            {
+              "_id": "r00006",
+              "label": "Press kit ↗",
+              "link": {
+                "url": "/press-kit/",
+                "is_external": "",
+                "nofollow": ""
+              }
+            }
+          ],
+          "_css_classes": "",
+          "__globals__": {
+            "title_color": "",
+            "typography_typography": "",
+            "text_color": "",
+            "background_color": "",
+            "button_text_color": ""
+          }
+        },
+        "elements": []
+      }
+    ]
+  },
+  {
+    "id": "c000009",
+    "elType": "container",
+    "isInner": false,
+    "settings": {
+      "css_classes": "sc-sec sc-black sc-stars",
+      "content_width": "full",
+      "_element_id": "music"
+    },
+    "elements": [
+      {
+        "id": "w000001",
+        "elType": "widget",
+        "widgetType": "scorpion-section-header",
+        "isInner": false,
+        "settings": {
+          "eyebrow": "§01 · Ouça",
+          "title": "Feito para",
+          "highlight": "a pista.",
+          "meta": "Autorais e remixes · plays no YouTube",
+          "meta_link": {
+            "url": "https://www.youtube.com/@scorpion_live",
+            "is_external": "on",
+            "nofollow": ""
+          },
+          "movement": "I · Ouça",
+          "mark": "solid"
+        },
+        "elements": []
+      },
+      {
+        "id": "w000008",
+        "elType": "widget",
+        "widgetType": "scorpion-music",
+        "isInner": false,
+        "settings": {
+          "show_release": "yes",
+          "cover": {
+            "id": "@media:release-cover",
+            "url": "@media-url:release-cover",
+            "alt": "",
+            "source": "library"
+          },
+          "release_kicker": "Último lançamento · 2026",
+          "release_title": "Gasolina",
+          "release_links": [
+            {
+              "_id": "r000002",
+              "label": "YouTube ↗",
+              "link": {
+                "url": "https://www.youtube.com/watch?v=-10utxj3_-Y",
+                "is_external": "on",
+                "nofollow": ""
+              }
+            }
+          ],
+          "tracks": [
+            {
+              "_id": "r000003",
+              "title": "Pepas",
+              "version": "Farruko · Scorpion remix",
+              "plays": "705K",
+              "duration": "05:18",
+              "link": {
+                "url": "https://www.youtube.com/watch?v=IZHI5qpUQoY",
+                "is_external": "on",
+                "nofollow": ""
+              }
+            },
+            {
+              "_id": "r000004",
+              "title": "A Lua",
+              "version": "Original mix",
+              "plays": "27K",
+              "duration": "03:00",
+              "link": {
+                "url": "https://www.youtube.com/watch?v=ewvdYU-KK5I",
+                "is_external": "on",
+                "nofollow": ""
+              }
+            },
+            {
+              "_id": "r000005",
+              "title": "Don't Start Now",
+              "version": "Dua Lipa · Scorpion remix",
+              "plays": "9.7K",
+              "duration": "03:54",
+              "link": {
+                "url": "https://www.youtube.com/watch?v=4aZCpLg0Dds",
+                "is_external": "on",
+                "nofollow": ""
+              }
+            },
+            {
+              "_id": "r000006",
+              "title": "Freed From Desire",
+              "version": "Gala · Scorpion psytrance remix",
+              "plays": "3.3K",
+              "duration": "08:14",
+              "link": {
+                "url": "https://www.youtube.com/watch?v=aVVyxaf6wtg",
+                "is_external": "on",
+                "nofollow": ""
+              }
+            },
+            {
+              "_id": "r000007",
+              "title": "Gasolina",
+              "version": "Original mix",
+              "plays": "425",
+              "duration": "04:28",
+              "link": {
+                "url": "https://www.youtube.com/watch?v=-10utxj3_-Y",
+                "is_external": "on",
+                "nofollow": ""
+              }
+            }
+          ],
+          "more_label": "Todas as músicas no YouTube ↗",
+          "more_link": {
+            "url": "https://www.youtube.com/@scorpion_live",
+            "is_external": "on",
+            "nofollow": ""
+          }
+        },
+        "elements": []
+      }
+    ]
+  },
+  {
+    "id": "c00000e",
+    "elType": "container",
+    "isInner": false,
+    "settings": {
+      "css_classes": "sc-sec sc-flush",
+      "content_width": "full",
+      "_element_id": "live"
+    },
+    "elements": [
+      {
+        "id": "w00000d",
+        "elType": "widget",
+        "widgetType": "scorpion-live-sets",
+        "isInner": false,
+        "settings": {
+          "background": {
+            "id": "@media:video-cover",
+            "url": "@media-url:video-cover",
+            "alt": "",
+            "source": "library"
+          },
+          "eyebrow": "§02 · Live sets",
+          "title": "Live sets",
+          "highlight": "Na íntegra.",
+          "meta": "33 mil visualizações num set · 8 mil inscritos",
+          "play_label": "Ver set completo",
+          "channel_label": "Todos os sets no YouTube ↗",
+          "channel_link": {
+            "url": "https://www.youtube.com/@scorpion_live",
+            "is_external": "on",
+            "nofollow": ""
+          },
+          "sets": [
+            {
+              "_id": "r00000a",
+              "video": "__URk5iOISE",
+              "title": "Secret Festival",
+              "meta": "Set completo · 100% faixas autorais · 2025",
+              "duration": "1:01:50",
+              "views": "33K"
+            },
+            {
+              "_id": "r00000b",
+              "video": "I-rOCZJ_Ksg",
+              "title": "Garden Music Festival",
+              "meta": "Set completo · 2026",
+              "duration": "1:00:08",
+              "views": "5.4K"
+            },
+            {
+              "_id": "r00000c",
+              "video": "7asVid-RDps",
+              "title": "Complex Prog Attack",
+              "meta": "Set completo · 2021",
+              "duration": "1:14:19",
+              "views": "1.4K"
+            }
+          ]
+        },
+        "elements": []
+      }
+    ]
+  },
+  {
+    "id": "c000016",
+    "elType": "container",
+    "isInner": false,
+    "settings": {
+      "css_classes": "sc-sec sc-black sc-fade-to-paper",
+      "content_width": "full",
+      "_element_id": "about"
+    },
+    "elements": [
+      {
+        "id": "w000015",
+        "elType": "widget",
+        "widgetType": "scorpion-about",
+        "isInner": false,
+        "settings": {
+          "image": {
+            "id": "@media:portrait",
+            "url": "@media-url:portrait",
+            "alt": "",
+            "source": "library"
+          },
+          "caption": "Fabiano Aleixo · Scorpion",
+          "eyebrow": "§03 · Sobre",
+          "title": "Um som sério.",
+          "highlight": "Nem tanto.",
+          "text": "Scorpion é o projeto de progressive trance de Fabiano Aleixo, DJ e produtor musical. O live passa de duas horas e é feito de músicas autorais.\n\nCom mais de 2 milhões de plays nas plataformas digitais, já tocou em palcos como Agrabah, Deep Forest, Atmosphere, P.L.U.R., Secret e Planet, e dividiu line-up com Neelix, Vini Vici, Ranji, Menumas, Mandragora, Berg, All In One, Blazy, Aura Vortex, Phaxe, Ghost Rider, Henrique Camacho, Babalos e Trampsta, entre outros.",
+          "constellation": "yes",
+          "facts": [
+            {
+              "_id": "r00000f",
+              "label": "Gênero",
+              "value": "Progressive trance"
+            },
+            {
+              "_id": "r000010",
+              "label": "Formato",
+              "value": "Live autoral · 2 h+"
+            },
+            {
+              "_id": "r000011",
+              "label": "Plays",
+              "value": "2 milhões+"
+            },
+            {
+              "_id": "r000012",
+              "label": "Base",
+              "value": "Brasil"
+            },
+            {
+              "_id": "r000013",
+              "label": "YouTube",
+              "value": "8 mil inscritos"
+            },
+            {
+              "_id": "r000014",
+              "label": "Instagram",
+              "value": "10 mil+ seguidores"
+            }
+          ]
+        },
+        "elements": []
+      }
+    ]
+  },
+  {
+    "id": "c00001b",
+    "elType": "container",
+    "isInner": false,
+    "settings": {
+      "css_classes": "sc-sec sc-paper sc-fade-to-black",
+      "content_width": "full",
+      "_element_id": "dates"
+    },
+    "elements": [
+      {
+        "id": "w000017",
+        "elType": "widget",
+        "widgetType": "scorpion-dates",
+        "isInner": false,
+        "settings": {
+          "next_label": "Próximo show",
+          "eyebrow": "§04 · Na linha",
+          "title": "Agenda",
+          "highlight": "",
+          "movement": "II · Ao vivo",
+          "empty_message": "Nenhuma data pública anunciada agora.\nBooking aberto para 2027.",
+          "foot": "Horários locais · line-up sujeito a mudanças",
+          "cta_label": "Leve o Scorpion para sua cidade ↗",
+          "cta_link": {
+            "url": "#contact",
+            "is_external": "",
+            "nofollow": ""
+          },
+          "dates": []
+        },
+        "elements": []
+      },
+      {
+        "id": "w000018",
+        "elType": "widget",
+        "widgetType": "scorpion-gallery",
+        "isInner": false,
+        "settings": {
+          "eyebrow": "Direto da pista",
+          "photos": [
+            {
+              "id": "@media:gallery-1",
+              "url": "@media-url:gallery-1",
+              "alt": "",
+              "source": "library"
+            },
+            {
+              "id": "@media:gallery-2",
+              "url": "@media-url:gallery-2",
+              "alt": "",
+              "source": "library"
+            },
+            {
+              "id": "@media:gallery-3",
+              "url": "@media-url:gallery-3",
+              "alt": "",
+              "source": "library"
+            },
+            {
+              "id": "@media:gallery-4",
+              "url": "@media-url:gallery-4",
+              "alt": "",
+              "source": "library"
+            },
+            {
+              "id": "@media:gallery-5",
+              "url": "@media-url:gallery-5",
+              "alt": "",
+              "source": "library"
+            }
+          ],
+          "more_label": "+{n} fotos · abrir galeria →",
+          "_element_id": "gallery"
+        },
+        "elements": []
+      },
+      {
+        "id": "w000019",
+        "elType": "widget",
+        "widgetType": "scorpion-section-header",
+        "isInner": false,
+        "settings": {
+          "eyebrow": "§05 · Merch",
+          "title": "Vista",
+          "highlight": "o sinal.",
+          "meta": "Envio para todo o Brasil",
+          "mark": "outline"
+        },
+        "elements": []
+      },
+      {
+        "id": "w00001a",
+        "elType": "widget",
+        "widgetType": "scorpion-merch",
+        "isInner": false,
+        "settings": {
+          "limit": 3,
+          "button_label": "Ver ↗",
+          "empty_message": "O primeiro drop está a caminho.\nEntre na lista de sinal para saber antes.",
+          "empty_label": "Entrar na lista ↓",
+          "empty_link": {
+            "url": "#signal",
+            "is_external": "",
+            "nofollow": ""
+          }
+        },
+        "elements": []
+      }
+    ]
+  },
+  {
+    "id": "c00001d",
+    "elType": "container",
+    "isInner": false,
+    "settings": {
+      "css_classes": "sc-sec sc-black",
+      "content_width": "full",
+      "_element_id": "signal"
+    },
+    "elements": [
+      {
+        "id": "w00001c",
+        "elType": "widget",
+        "widgetType": "scorpion-signal-form",
+        "isInner": false,
+        "settings": {
+          "eyebrow": "§06 · Lista de sinal",
+          "title": "Saiba",
+          "highlight": "antes.",
+          "text": "Faixas novas, datas perto de você e o primeiro drop de merch. Poucos e-mails por ano, sem spam.",
+          "consent": "Aceito receber novidades do Scorpion por e-mail ou WhatsApp. Posso sair quando quiser.",
+          "button": "Entrar na lista →",
+          "success": "Você está na lista. Nos vemos na pista."
+        },
+        "elements": []
+      }
+    ]
+  },
+  {
+    "id": "c000022",
+    "elType": "container",
+    "isInner": false,
+    "settings": {
+      "css_classes": "sc-sec sc-flush",
+      "content_width": "full",
+      "_element_id": "contact"
+    },
+    "elements": [
+      {
+        "id": "w000021",
+        "elType": "widget",
+        "widgetType": "scorpion-booking",
+        "isInner": false,
+        "settings": {
+          "image": {
+            "id": "@media:booking-photo",
+            "url": "@media-url:booking-photo",
+            "alt": "",
+            "source": "library"
+          },
+          "eyebrow": "III · Booking",
+          "title": "Leve o",
+          "highlight": "Scorpion",
+          "contacts": [
+            {
+              "_id": "r00001e",
+              "for": "Shows",
+              "who": "Sgt Bookings · WhatsApp",
+              "label": "(51) 99656-2564",
+              "link": {
+                "url": "https://wa.me/5551996562564",
+                "is_external": "on",
+                "nofollow": ""
+              }
+            },
+            {
+              "_id": "r00001f",
+              "for": "Agência",
+              "who": "Instagram",
+              "label": "@sgtbookings",
+              "link": {
+                "url": "https://www.instagram.com/sgtbookings/",
+                "is_external": "on",
+                "nofollow": ""
+              }
+            },
+            {
+              "_id": "r000020",
+              "for": "Direto",
+              "who": "Instagram",
+              "label": "@scorpion_live",
+              "link": {
+                "url": "https://www.instagram.com/scorpion_live/",
+                "is_external": "on",
+                "nofollow": ""
+              }
+            }
+          ],
+          "note": "Representação artística: Sgt Bookings · rider técnico e hospitalidade sob consulta",
+          "kit_label": "Press kit · 2026",
+          "kit_title": "Tudo o que a produção pede",
+          "kit_items": "Fotos em alta, sem fundo\nBiografia oficial\nLogos e kit em ZIP",
+          "kit_button": "Abrir press kit →",
+          "kit_link": {
+            "url": "/press-kit/",
+            "is_external": "",
+            "nofollow": ""
+          }
+        },
+        "elements": []
+      }
+    ]
+  },
+  {
+    "id": "c00002b",
+    "elType": "container",
+    "isInner": false,
+    "settings": {
+      "css_classes": "sc-sec sc-flush",
+      "content_width": "full"
+    },
+    "elements": [
+      {
+        "id": "w00002a",
+        "elType": "widget",
+        "widgetType": "scorpion-footer",
+        "isInner": false,
+        "settings": {
+          "brand": "Scorpion © {year}",
+          "tagline": "Progressive trance · Brasil",
+          "links": [
+            {
+              "_id": "r000027",
+              "label": "Instagram",
+              "link": {
+                "url": "https://www.instagram.com/scorpion_live/",
+                "is_external": "on",
+                "nofollow": ""
+              }
+            },
+            {
+              "_id": "r000028",
+              "label": "YouTube",
+              "link": {
+                "url": "https://www.youtube.com/@scorpion_live",
+                "is_external": "on",
+                "nofollow": ""
+              }
+            },
+            {
+              "_id": "r000029",
+              "label": "Press kit",
+              "link": {
+                "url": "/press-kit/",
+                "is_external": "",
+                "nofollow": ""
+              }
+            }
+          ]
+        },
+        "elements": []
+      },
+      {
+        "id": "w000026",
+        "elType": "widget",
+        "widgetType": "scorpion-quick-bar",
+        "isInner": false,
+        "settings": {
+          "links": [
+            {
+              "_id": "r000023",
+              "label": "Ouça",
+              "link": {
+                "url": "#music",
+                "is_external": "",
+                "nofollow": ""
+              },
+              "primary": ""
+            },
+            {
+              "_id": "r000024",
+              "label": "Agenda",
+              "link": {
+                "url": "#dates",
+                "is_external": "",
+                "nofollow": ""
+              },
+              "primary": ""
+            },
+            {
+              "_id": "r000025",
+              "label": "Booking",
+              "link": {
+                "url": "#contact",
+                "is_external": "",
+                "nofollow": ""
+              },
+              "primary": "yes"
+            }
+          ]
+        },
+        "elements": []
+      }
+    ]
+  }
+]

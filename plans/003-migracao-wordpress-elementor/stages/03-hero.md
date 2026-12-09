@@ -1,6 +1,6 @@
 # Etapa 3 — Widget do hero — obrigatório
 
-**Status:** Implementada em 2026-12-09 — aguardando revisão do usuário  
+**Status:** Concluída em 2026-12-09 — hero aprovado pelo usuário  
 **Dependência:** etapa 2  
 **Critérios:** AC-02, AC-03, AC-04, AC-05
 

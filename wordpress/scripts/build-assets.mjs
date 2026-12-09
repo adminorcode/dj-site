@@ -16,6 +16,8 @@ const fonts = [
   ['@fontsource-variable/orbitron', 'orbitron-latin-wght-normal.woff2', 'orbitron'],
   ['@fontsource-variable/space-grotesk', 'space-grotesk-latin-wght-normal.woff2', 'space-grotesk'],
   ['@fontsource/share-tech-mono', 'share-tech-mono-latin-400-normal.woff2', 'share-tech-mono'],
+  ['@fontsource-variable/archivo', 'archivo-latin-standard-normal.woff2', 'archivo'],
+  ['@fontsource-variable/jetbrains-mono', 'jetbrains-mono-latin-wght-normal.woff2', 'jetbrains-mono'],
 ];
 
 async function copyFonts() {

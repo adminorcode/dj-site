@@ -23,3 +23,21 @@
   font-display: swap;
   src: url('share-tech-mono-latin-400-normal.woff2') format('woff2');
 }
+
+/* Seções do site (direção D2): Archivo com eixos de peso e largura, JetBrains Mono nos rótulos. */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url('archivo-latin-standard-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url('jetbrains-mono-latin-wght-normal.woff2') format('woff2');
+}

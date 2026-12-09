@@ -21,7 +21,7 @@ test('conteúdo, links e camadas do hero', async ({ page }, testInfo) => {
   await expect(page.getByRole('heading', { level: 1, name: 'SCORPION' })).toBeVisible();
   await expect(hero(page).locator('.cosmicKicker')).toHaveText('● Progressive trance · Live act');
   await expect(hero(page).locator('.cosmicTagline')).toHaveText('Progressive trance · Live act');
-  await expect(hero(page).locator('.cosmicIntro')).toContainText('rolling grooves');
+  await expect(hero(page).locator('.cosmicIntro')).toContainText('grooves envolventes');
   await expect(hero(page).locator('a.cosmicButton')).toHaveAttribute('href', '#contact');
   await expect(hero(page).locator('a.cosmicSecondary')).toHaveAttribute('href', '#music');
   await expect(hero(page).locator('a.cosmicScroll')).toHaveAttribute('href', '#about');
@@ -75,7 +75,7 @@ test('sem JavaScript: conteúdo, CTA e links do menu acessíveis', async ({ brow
   await expect(page.getByRole('heading', { level: 1, name: 'SCORPION' })).toBeVisible();
   await expect(hero(page).locator('a.cosmicButton')).toBeVisible();
   await expect(hero(page).locator('.navToggle')).toBeHidden();
-  await expect(hero(page).locator('.cosmicNavLinks a', { hasText: 'Gallery' })).toBeVisible();
+  await expect(hero(page).locator('.cosmicNavLinks a', { hasText: 'Galeria' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
   await page.waitForTimeout(1500); // fim da animação de entrada (CSS), que roda mesmo sem JS
   await page.screenshot({ path: `.local/evidence/hero-wp-nojs-${testInfo.project.name}.png` });
@@ -138,7 +138,7 @@ test('menu móvel abre, fecha com Esc e ao escolher um link', async ({ page, isM
   await expect(toggle).toBeFocused();
 
   await toggle.click();
-  await links.locator('a', { hasText: 'Gallery' }).click();
+  await links.locator('a', { hasText: 'Galeria' }).click();
   await expect(links).toBeHidden();
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
 });

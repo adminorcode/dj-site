@@ -3,6 +3,7 @@ FROM wordpress:7.2.0-php8.4-apache@sha256:9e466815ccce52582af902d0d3807555b50f3c
 ARG WOOCOMMERCE_VERSION=11.3.1
 ARG ELEMENTOR_VERSION=4.4.3
 ARG HELLO_ELEMENTOR_VERSION=3.5.2
+ARG TRANSLATEPRESS_VERSION=3.4.2
 ARG WP_CLI_VERSION=2.12.0
 
 RUN set -eux; \
@@ -14,10 +15,12 @@ RUN set -eux; \
     mkdir -p /opt/dependencies/plugins /opt/dependencies/themes /opt/project-source/plugins; \
     curl -fsSL -o /tmp/woocommerce.zip "https://downloads.wordpress.org/plugin/woocommerce.${WOOCOMMERCE_VERSION}.zip"; \
     curl -fsSL -o /tmp/elementor.zip "https://downloads.wordpress.org/plugin/elementor.${ELEMENTOR_VERSION}.zip"; \
+    curl -fsSL -o /tmp/translatepress.zip "https://downloads.wordpress.org/plugin/translatepress-multilingual.${TRANSLATEPRESS_VERSION}.zip"; \
     curl -fsSL -o /tmp/hello-elementor.zip "https://downloads.wordpress.org/theme/hello-elementor.${HELLO_ELEMENTOR_VERSION}.zip"; \
-    for zip in /tmp/woocommerce.zip /tmp/elementor.zip /tmp/hello-elementor.zip; do unzip -tq "$zip"; done; \
+    for zip in /tmp/woocommerce.zip /tmp/elementor.zip /tmp/translatepress.zip /tmp/hello-elementor.zip; do unzip -tq "$zip"; done; \
     unzip -q /tmp/woocommerce.zip -d /opt/dependencies/plugins; \
     unzip -q /tmp/elementor.zip -d /opt/dependencies/plugins; \
+    unzip -q /tmp/translatepress.zip -d /opt/dependencies/plugins; \
     unzip -q /tmp/hello-elementor.zip -d /opt/dependencies/themes; \
     rm -f /tmp/*.zip
 

@@ -111,12 +111,18 @@ de `app/globals.css`, com prefixo do widget para não colidir com o Elementor.
 
 ## Fundação visual
 
-- Fontes Orbitron, Space Grotesk e Share Tech Mono em `scorpion-core/assets/fonts/`
-  (woff2, subset latin), com `font-display: swap` e preload só das usadas acima
-  da dobra. Licenças OFL registradas.
-- Kit global do Elementor com a paleta do site: hero `#020609`, `#00e5ff`,
-  `#aaff00`, `#e8f4f8`; seções `--ink #11120f`, `--paper #f1efe5`,
-  `--acid #caff37`, `--purple #9d80ff`.
+- Fontes Orbitron, Space Grotesk e Share Tech Mono (hero), Archivo e JetBrains
+  Mono (seções) em `scorpion-core/assets/fonts/` (woff2, subset latin), com
+  `font-display: swap` e preload só da usada acima da dobra. Licenças OFL
+  registradas.
+- Kit global do Elementor (seed v2) com a paleta da D2: fundo `#020609`, papel
+  `#e8f4f8`, ciano `#00e5ff`, limão `#aaff00` (único acento de ação), texto
+  suave `#c4d6da`, apagado `#6b7f88`, petróleo `#0a282f`, UV `#2a0c8a`.
+- Seções em `assets/css/site.css`: tokens `--sc-*`, grade de 12 colunas,
+  respiro 128/128/64 px (72/36/20 no celular), títulos 112/176/48 px.
+  Contêineres recebem `sc-sec` + `sc-black`, `sc-paper`, `sc-flush` e os
+  degradês `sc-fade-to-paper`/`sc-fade-to-black`; a linha lateral é uma camada
+  de fundo de 1 px do contêiner (ou `.sc-rail` nas seções de foto).
 - Hello Elementor com header/footer mínimos: a navegação fica como seção do
   Elementor na própria página, sobre o hero, como no Next.
 
@@ -124,16 +130,33 @@ de `app/globals.css`, com prefixo do widget para não colidir com o Elementor.
 
 | Strapi | WordPress |
 |---|---|
-| `site-setting` (nome, tagline, e-mail, redes) | Controles do widget do hero + widgets nativos no rodapé |
+| `site-setting` (nome, tagline, e-mail, redes) | Controles do hero + Scorpion Rodapé |
 | `homepage.hero*`, `tickerText`, `bookingCtaLabel` | Controles do Scorpion Cosmic Hero |
-| `homepage.music*` + `track[]` | Seção com Heading + Icon List (título, versão, duração, link) |
-| `homepage.about*`, `portrait`, `stats[]` | Image + Heading + Text Editor + Counter |
-| `homepage.video*` | Widget Video (YouTube) |
-| `gallery-item[]` | Widget Basic Gallery com lightbox |
-| `homepage.booking*` | Heading + Button `mailto:` |
-| `press-kit` + `fact[]` | Página Press kit: Heading, Text Editor, Icon List |
-| `press-asset[]`, `downloadAll` | Arquivos na biblioteca de mídia + Button/Icon List com link |
+| `homepage.music*` + `track[]` | Scorpion Título de seção + Scorpion Música |
+| `homepage.video*` | Scorpion Live sets (vários sets, player sob demanda) |
+| `homepage.about*`, `portrait`, `stats[]` | Scorpion Sobre (ficha no lugar dos contadores) |
+| — (novo) | Scorpion Agenda, Scorpion Merch, Scorpion Lista de inscrição |
+| `gallery-item[]` | Scorpion Galeria com o lightbox do Elementor |
+| `homepage.booking*` | Scorpion Booking (contatos `mailto:` e caixa do press kit) |
+| `press-kit` + `fact[]` | Página Press kit: Barra superior, Título de seção (h1), Sobre |
+| `press-asset[]`, `downloadAll` | Arquivos na biblioteca de mídia + Scorpion Downloads |
 | `seo` | Título e descrição por página (sem plugin de SEO no início) |
+
+As páginas iniciais saem de `scripts/build-pages.mjs` (`npm run pages:build`)
+para `seed/pages/*.json`; o seed troca os marcadores de mídia pelos IDs e URLs
+da biblioteca. Depois de publicadas, são editadas só no Elementor.
+
+**Live sets:** a miniatura vem de `i.ytimg.com` (ou de uma capa própria da
+biblioteca) e o player de `youtube-nocookie.com`, criado só no clique por
+`assets/build/site.js`. Sem JavaScript, os links levam ao YouTube.
+
+**Lista de sinal:** `includes/class-subscribers.php`. O formulário envia para
+`admin-post.php`; a inscrição vira um post privado `scorpion_subscriber`
+(e-mail, WhatsApp, data e texto do consentimento, página de origem), visível
+só para administradores em "Lista de sinal", com exportação CSV (células que
+começam com `=`, `+`, `-` ou `@` são neutralizadas) e integração a Ferramentas →
+Exportar/Apagar dados pessoais. Proteções: nonce, campo-armadilha e 20 envios a
+cada 10 minutos por endereço (guardado só como hash).
 
 Draft mode, webhook e preview do Strapi deixam de existir: o Elementor tem
 rascunho e pré-visualização próprios.

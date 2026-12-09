@@ -112,6 +112,7 @@ services:
       - ./scripts:/workspace/scripts:ro
       - ./src:/workspace/src:ro
       - ./tests:/workspace/tests:ro
+      - ./seed/i18n:/workspace/seed/i18n:ro
       - ./playwright.config.mjs:/workspace/playwright.config.mjs:ro
       - ./wp-content/plugins/scorpion-core:/workspace/wp-content/plugins/scorpion-core
       - ./.local:/workspace/.local

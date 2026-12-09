@@ -8,8 +8,8 @@ test.describe.configure({ mode: 'serial' });
 
 const FIXTURE = '/scorpion-fixture-hero/';
 
-async function openEditor(page) {
-  await page.goto(FIXTURE);
+async function openEditor(page, path = FIXTURE) {
+  await page.goto(path);
   const pageId = await page.evaluate(() => document.body.className.match(/page-id-(\d+)/)?.[1]);
   expect(pageId).toBeTruthy();
 
@@ -49,6 +49,19 @@ test('widget Scorpion Cosmic Hero aparece no painel do editor', async ({ page })
   await expect(page.locator('#elementor-panel-elements .elementor-element', { hasText: 'Scorpion Cosmic Hero' })).toBeVisible();
   await expect(frame.locator('.elementor-widget-scorpion-cosmic-hero[data-scorpion-ready="true"]')).toHaveCount(1);
   await page.screenshot({ path: '.local/evidence/003-etapa2-editor-painel.png' });
+});
+
+test('home abre no editor com os widgets da D2 no painel e no preview', async ({ page }) => {
+  test.setTimeout(90_000);
+  const frame = await openEditor(page, '/');
+  await page.locator('#elementor-panel-elements-search-input').fill('Scorpion');
+  for (const name of ['Scorpion Live sets', 'Scorpion Música', 'Scorpion Agenda', 'Scorpion Lista de inscrição', 'Scorpion Booking']) {
+    await expect(page.locator('#elementor-panel-elements .elementor-element', { hasText: name })).toBeVisible();
+  }
+  for (const selector of ['.sc-music', '.sc-live', '.sc-about', '.sc-dates-block', '.sc-signal', '.sc-booking', '.sc-quickbar']) {
+    await expect(frame.locator(selector), selector).toHaveCount(1);
+  }
+  await page.screenshot({ path: '.local/evidence/003-etapa4-editor-home.png' });
 });
 
 test('editar o hero no Elementor atualiza preview e página sem acumular WebGL', async ({ page }) => {

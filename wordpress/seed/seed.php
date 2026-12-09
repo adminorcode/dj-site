@@ -36,11 +36,12 @@ $scorpion_seed(
 	}
 );
 
-// Kit global: paleta do hero cósmico e das seções claras; Arial nas seções,
-// como no site Next, e as fontes do hero como tipografias de destaque.
+// Kit global (direção D2): paleta do hero cósmico, papel claro e limão como
+// único acento de ação; Archivo nos títulos e textos, JetBrains Mono nos
+// rótulos, as fontes do hero como tipografias de destaque.
 $scorpion_seed(
 	'elementor-kit',
-	1,
+	2,
 	static function (): void {
 		$kit_id = (int) get_option( 'elementor_active_kit' );
 		if ( ! $kit_id || 'elementor_library' !== get_post_type( $kit_id ) ) {
@@ -64,25 +65,25 @@ $scorpion_seed(
 		$settings = is_array( $settings ) ? $settings : array();
 
 		$settings['system_colors'] = array(
-			$color( 'primary', 'Primária', '#00E5FF' ),
-			$color( 'secondary', 'Secundária', '#AAFF00' ),
-			$color( 'text', 'Texto', '#11120F' ),
-			$color( 'accent', 'Destaque', '#9D80FF' ),
+			$color( 'primary', 'Primária (ciano)', '#00E5FF' ),
+			$color( 'secondary', 'Secundária (limão)', '#AAFF00' ),
+			$color( 'text', 'Texto', '#E8F4F8' ),
+			$color( 'accent', 'Destaque (limão)', '#AAFF00' ),
 		);
 		$settings['custom_colors'] = array(
-			$color( 'scorpion_abyss', 'Abismo (hero)', '#020609' ),
-			$color( 'scorpion_space', 'Espaço (hero)', '#050A0E' ),
-			$color( 'scorpion_starlight', 'Luz estelar', '#E8F4F8' ),
-			$color( 'scorpion_paper', 'Papel', '#F1EFE5' ),
-			$color( 'scorpion_acid', 'Ácido (about)', '#CAFF37' ),
-			$color( 'scorpion_purple', 'Roxo (booking)', '#9D80FF' ),
-			$color( 'scorpion_muted', 'Texto suave', '#5C5D57' ),
+			$color( 'scorpion_abyss', 'Abismo (fundo)', '#020609' ),
+			$color( 'scorpion_space', 'Espaço', '#050A0E' ),
+			$color( 'scorpion_starlight', 'Papel / luz estelar', '#E8F4F8' ),
+			$color( 'scorpion_muted', 'Texto suave', '#C4D6DA' ),
+			$color( 'scorpion_dim', 'Texto apagado', '#6B7F88' ),
+			$color( 'scorpion_deep', 'Petróleo', '#0A282F' ),
+			$color( 'scorpion_uv', 'UV (fotos)', '#2A0C8A' ),
 		);
 		$settings['system_typography'] = array(
-			$type( 'primary', 'Títulos', 'Arial', '900' ),
-			$type( 'secondary', 'Subtítulos', 'Arial', '700' ),
-			$type( 'text', 'Texto', 'Arial', '400' ),
-			$type( 'accent', 'Destaque', 'Share Tech Mono', '400' ),
+			$type( 'primary', 'Títulos', 'Archivo', '900' ),
+			$type( 'secondary', 'Subtítulos', 'Archivo', '800' ),
+			$type( 'text', 'Texto', 'Archivo', '400' ),
+			$type( 'accent', 'Rótulos', 'JetBrains Mono', '400' ),
 		);
 		$settings['custom_typography'] = array(
 			$type( 'scorpion_display', 'Display (Orbitron)', 'Orbitron', '900' ),
@@ -94,7 +95,7 @@ $scorpion_seed(
 			'sizes' => array(),
 		);
 		$settings['body_background_background'] = 'classic';
-		$settings['body_background_color']      = '#F1EFE5';
+		$settings['body_background_color']      = '#020609';
 
 		update_post_meta( $kit_id, '_elementor_page_settings', $settings );
 		if ( class_exists( '\Elementor\Plugin' ) ) {
@@ -103,14 +104,14 @@ $scorpion_seed(
 	}
 );
 
-// Página de teste (só no ambiente local): hero com os textos padrão (os
-// mesmos do Next) num contêiner de largura total, modelo Elementor Tela, e um
+// Página de teste (só no ambiente local): hero com os textos padrão do widget
+// (em português desde a v3) num contêiner de largura total, modelo Elementor Tela, e um
 // título em Orbitron. Usada pelos testes Playwright independentemente da home.
 // Pertence aos testes: subir a versão sobrescreve a página.
 if ( 'local' === wp_get_environment_type() ) {
 	$scorpion_seed(
 		'fixture-hero',
-		2,
+		3,
 		static function (): void {
 			$existing = get_page_by_path( 'scorpion-fixture-hero', OBJECT, 'page' );
 			$page_id  = $existing ? $existing->ID : wp_insert_post(
@@ -166,3 +167,234 @@ if ( 'local' === wp_get_environment_type() ) {
 		}
 	);
 }
+
+// Mídias do artista (fotos do press kit e quadros dos vídeos de festival) e os
+// arquivos do press kit: biografia em TXT e ZIP com foto, biografia e logos.
+// Lista e textos alternativos em seed/pages/media.json (`npm run pages:build`).
+// IDs em `scorpion_seed_media`; o hash do arquivo de origem em
+// `scorpion_seed_media_hash` faz trocar só a mídia cujo arquivo mudou e apaga
+// as que saíram da lista (como as fotos provisórias do Unsplash).
+$scorpion_seed(
+	'media',
+	3,
+	static function (): void {
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+		require_once ABSPATH . 'wp-admin/includes/media.php';
+		require_once ABSPATH . 'wp-admin/includes/image.php';
+
+		$dir      = __DIR__ . '/media';
+		$manifest = json_decode( (string) file_get_contents( __DIR__ . '/pages/media.json' ), true );
+		if ( ! is_array( $manifest ) ) {
+			WP_CLI::error( 'seed/pages/media.json inválido' );
+		}
+		$media  = get_option( 'scorpion_seed_media', array() );
+		$hashes = get_option( 'scorpion_seed_media_hash', array() );
+		$tmp    = get_temp_dir() . 'scorpion-seed/';
+		wp_mkdir_p( $tmp );
+
+		$logos = glob( $dir . '/logos/*.svg' ) ?: array();
+		$zip   = new ZipArchive();
+		$zip->open( $tmp . 'scorpion-press-kit.zip', ZipArchive::CREATE | ZipArchive::OVERWRITE );
+		$zip->addFile( $dir . '/press-photo.jpg', 'scorpion-press-photo.jpg' );
+		$zip->addFile( $dir . '/biography.txt', 'scorpion-biography.txt' );
+		foreach ( $logos as $logo ) {
+			$zip->addFile( $logo, 'logos/scorpion-' . basename( $logo ) );
+		}
+		$zip->close();
+
+		$files = array();
+		foreach ( $manifest as $key => $item ) {
+			$files[ $key ] = array( $dir . '/' . $item['file'], 'scorpion-' . $item['file'], (string) $item['alt'], md5_file( $dir . '/' . $item['file'] ) );
+		}
+		$files['biography']     = array( $dir . '/biography.txt', 'scorpion-biography.txt', '', md5_file( $dir . '/biography.txt' ) );
+		$kit_hash               = md5( implode( '', array_map( 'md5_file', array_merge( array( $dir . '/press-photo.jpg', $dir . '/biography.txt' ), $logos ) ) ) );
+		$files['press-kit-zip'] = array( $tmp . 'scorpion-press-kit.zip', 'scorpion-press-kit.zip', '', $kit_hash );
+
+		foreach ( array_diff( array_keys( $media ), array_keys( $files ) ) as $key ) {
+			wp_delete_attachment( (int) $media[ $key ], true );
+			unset( $media[ $key ], $hashes[ $key ] );
+			WP_CLI::log( "mídia removida: {$key}" );
+		}
+
+		foreach ( $files as $key => [ $source, $name, $alt, $hash ] ) {
+			$id = (int) ( $media[ $key ] ?? 0 );
+			if ( $id && get_post( $id ) && ( $hashes[ $key ] ?? '' ) === $hash ) {
+				if ( '' !== $alt ) {
+					update_post_meta( $id, '_wp_attachment_image_alt', $alt );
+				}
+				continue;
+			}
+			if ( $id ) {
+				wp_delete_attachment( $id, true );
+			}
+			$copy = $tmp . 'upload-' . $name;
+			copy( $source, $copy );
+			$id = media_handle_sideload( array( 'name' => $name, 'tmp_name' => $copy ), 0 );
+			if ( is_wp_error( $id ) ) {
+				WP_CLI::error( "{$name}: " . $id->get_error_message() );
+			}
+			if ( '' !== $alt ) {
+				update_post_meta( $id, '_wp_attachment_image_alt', $alt );
+			}
+			$media[ $key ]  = $id;
+			$hashes[ $key ] = $hash;
+		}
+		update_option( 'scorpion_seed_media', $media, false );
+		update_option( 'scorpion_seed_media_hash', $hashes, false );
+	}
+);
+
+// Home e press kit a partir de seed/pages/*.json (gerados por
+// `npm run pages:build`, scripts/build-pages.mjs). Marcadores @media:chave, @media-url:chave e
+// @media-meta:chave viram ID, URL e "arquivo · FORMATO · tamanho" da mídia.
+// Uma página editada no Elementor não é sobrescrita: só é atualizada se o
+// conteúdo ainda for o que o seed gravou (hash em `_scorpion_seed_hash`).
+$scorpion_seed(
+	'pages',
+	5,
+	static function (): void {
+		$media   = get_option( 'scorpion_seed_media', array() );
+		$resolve = static function ( $value ) use ( &$resolve, $media ) {
+			if ( is_array( $value ) ) {
+				return array_map( $resolve, $value );
+			}
+			if ( ! is_string( $value ) || ! preg_match( '/^@media(-url|-meta)?:([a-z0-9-]+)$/', $value, $match ) ) {
+				return $value;
+			}
+			$id = (int) ( $media[ $match[2] ] ?? 0 );
+			if ( ! $id ) {
+				WP_CLI::error( "Mídia do seed não encontrada: {$match[2]}" );
+			}
+			if ( '' === $match[1] ) {
+				return $id;
+			}
+			$url = wp_get_attachment_url( $id );
+			if ( '-url' === $match[1] ) {
+				return $url;
+			}
+			$file = get_attached_file( $id );
+			return sprintf( '%s · %s · %s KB', basename( $file ), strtoupper( pathinfo( $file, PATHINFO_EXTENSION ) ), number_format( filesize( $file ) / 1024, 1, '.', '' ) );
+		};
+
+		// Título e descrição em português (idioma padrão); o inglês vem do bloco "translations".
+		$pages = json_decode( (string) file_get_contents( __DIR__ . '/pages/pages.json' ), true );
+		if ( ! is_array( $pages ) ) {
+			WP_CLI::error( 'seed/pages/pages.json inválido' );
+		}
+		foreach ( $pages as $slug => $meta ) {
+			$title       = (string) $meta['title'];
+			$description = (string) $meta['description'];
+			$data = json_decode( (string) file_get_contents( __DIR__ . "/pages/{$slug}.json" ), true );
+			if ( ! is_array( $data ) ) {
+				WP_CLI::error( "seed/pages/{$slug}.json inválido" );
+			}
+			$json = wp_json_encode( $resolve( $data ) );
+			$hash = md5( $json );
+
+			$page = get_page_by_path( $slug, OBJECT, 'page' );
+			if ( $page ) {
+				$current = (string) get_post_meta( $page->ID, '_elementor_data', true );
+				if ( md5( $current ) !== get_post_meta( $page->ID, '_scorpion_seed_hash', true ) ) {
+					WP_CLI::warning( "Página {$slug} editada no Elementor: mantida como está." );
+					continue;
+				}
+				$page_id = $page->ID;
+			} else {
+				$page_id = wp_insert_post(
+					array(
+						'post_type'   => 'page',
+						'post_status' => 'publish',
+						'post_title'  => $title,
+						'post_name'   => $slug,
+					),
+					true
+				);
+				if ( is_wp_error( $page_id ) ) {
+					WP_CLI::error( $page_id->get_error_message() );
+				}
+			}
+			update_post_meta( $page_id, '_wp_page_template', 'elementor_canvas' );
+			update_post_meta( $page_id, '_elementor_edit_mode', 'builder' );
+			update_post_meta( $page_id, '_elementor_template_type', 'wp-page' );
+			update_post_meta( $page_id, '_elementor_version', ELEMENTOR_VERSION );
+			update_post_meta( $page_id, '_elementor_data', wp_slash( $json ) );
+			update_post_meta( $page_id, '_scorpion_seed_hash', $hash );
+			update_post_meta( $page_id, '_scorpion_description', $description );
+			if ( 'home' === $slug ) {
+				update_option( 'show_on_front', 'page' );
+				update_option( 'page_on_front', $page_id );
+			}
+		}
+		\Elementor\Plugin::$instance->files_manager->clear_cache();
+	}
+);
+
+// Idiomas: português padrão (sem prefixo na URL) e inglês em /en/, pelo
+// TranslatePress. O dicionário pt → en (seed/i18n/en_US.json, gerado por
+// `npm run pages:build`) entra como tradução revisada; uma tradução já editada
+// no painel do TranslatePress (status diferente de "não traduzido") é mantida.
+$scorpion_seed(
+	'translations',
+	3,
+	static function (): void {
+		if ( ! class_exists( 'TRP_Translate_Press' ) ) {
+			WP_CLI::error( 'TranslatePress inativo: idiomas não configurados.' );
+		}
+		require_once ABSPATH . 'wp-admin/includes/translation-install.php';
+		$trp      = TRP_Translate_Press::get_trp_instance();
+		$current  = get_option( 'trp_settings', array() );
+		$settings = array_merge(
+			is_array( $current ) ? $current : array(),
+			array(
+				'default-language'                     => 'pt_BR',
+				'translation-languages'                => array( 'pt_BR', 'en_US' ),
+				'publish-languages'                    => array( 'pt_BR', 'en_US' ),
+				'url-slugs'                            => array( 'pt_BR' => 'pt', 'en_US' => 'en' ),
+				'add-subdirectory-to-default-language' => 'no',
+				'force-language-to-custom-links'       => 'yes',
+				'native_or_english_name'               => 'native_name',
+				'trp-ls-floater'                       => 'no',
+			)
+		);
+		// sanitize_settings() também cria as tabelas do dicionário de cada idioma.
+		update_option( 'trp_settings', $trp->get_component( 'settings' )->sanitize_settings( $settings ) );
+
+		// O seletor flutuante do TranslatePress fica desligado: o site usa o seletor PT · EN dos widgets.
+		$switcher = get_option( 'trp_language_switcher_settings', array() );
+		if ( is_array( $switcher ) ) {
+			$switcher['floater']['enabled'] = false;
+			update_option( 'trp_language_switcher_settings', $switcher );
+		}
+
+		$pairs = json_decode( (string) file_get_contents( __DIR__ . '/i18n/en_US.json' ), true );
+		if ( ! is_array( $pairs ) ) {
+			WP_CLI::error( 'seed/i18n/en_US.json inválido' );
+		}
+		// O TranslatePress guarda o texto original como aparece no HTML (escapado).
+		$wanted = array();
+		foreach ( $pairs as $pt => $en ) {
+			$wanted[ esc_html( (string) $pt ) ] = (string) $en;
+		}
+		$query = $trp->get_component( 'query' );
+		$known = $query->get_string_ids( array_keys( $wanted ), 'en_US' );
+		$query->insert_strings( array_values( array_diff( array_keys( $wanted ), array_keys( $known ) ) ), 'en_US' );
+
+		global $wpdb;
+		$table   = $query->get_table_name( 'en_US' );
+		$pending = $wpdb->get_results( "SELECT id, original, status FROM `{$table}`", OBJECT_K ); // phpcs:ignore WordPress.DB
+		$rows    = array();
+		foreach ( $pending as $row ) {
+			if ( isset( $wanted[ $row->original ] ) && (int) $row->status === (int) $query->get_constant_not_translated() ) {
+				$rows[] = array(
+					'id'         => (int) $row->id,
+					'original'   => $row->original,
+					'translated' => $wanted[ $row->original ],
+					'status'     => $query->get_constant_human_reviewed(),
+					'block_type' => $query->get_constant_block_type_regular_string(),
+				);
+			}
+		}
+		$query->update_strings( $rows, 'en_US', array( 'id', 'original', 'translated', 'status', 'block_type' ) );
+		WP_CLI::log( sprintf( 'TranslatePress: %d de %d textos traduzidos para en_US.', count( $rows ), count( $wanted ) ) );
+	}
+);

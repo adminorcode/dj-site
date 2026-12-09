@@ -1,0 +1,276 @@
+[
+  {
+    "id": "c000030",
+    "elType": "container",
+    "isInner": false,
+    "settings": {
+      "css_classes": "sc-sec sc-flush",
+      "content_width": "full"
+    },
+    "elements": [
+      {
+        "id": "w00002f",
+        "elType": "widget",
+        "widgetType": "scorpion-topbar",
+        "isInner": false,
+        "settings": {
+          "logo": "Scorpion",
+          "logo_link": {
+            "url": "/",
+            "is_external": "",
+            "nofollow": ""
+          },
+          "links": [
+            {
+              "_id": "r00002c",
+              "label": "Música",
+              "link": {
+                "url": "/#music",
+                "is_external": "",
+                "nofollow": ""
+              }
+            },
+            {
+              "_id": "r00002d",
+              "label": "Live sets",
+              "link": {
+                "url": "/#live",
+                "is_external": "",
+                "nofollow": ""
+              }
+            },
+            {
+              "_id": "r00002e",
+              "label": "Downloads",
+              "link": {
+                "url": "#downloads",
+                "is_external": "",
+                "nofollow": ""
+              }
+            }
+          ],
+          "cta_label": "Booking ↗",
+          "cta_link": {
+            "url": "/#contact",
+            "is_external": "",
+            "nofollow": ""
+          }
+        },
+        "elements": []
+      }
+    ]
+  },
+  {
+    "id": "c000039",
+    "elType": "container",
+    "isInner": false,
+    "settings": {
+      "css_classes": "sc-sec sc-black sc-stars sc-fade-to-paper",
+      "content_width": "full"
+    },
+    "elements": [
+      {
+        "id": "w000031",
+        "elType": "widget",
+        "widgetType": "scorpion-section-header",
+        "isInner": false,
+        "settings": {
+          "eyebrow": "Press kit oficial · 2026",
+          "title": "Scorpion",
+          "highlight": "Press kit.",
+          "tag": "h1",
+          "meta": "Baixar tudo · ZIP ↓",
+          "meta_link": {
+            "url": "@media-url:press-kit-zip",
+            "is_external": "",
+            "nofollow": ""
+          },
+          "movement": "Press kit",
+          "mark": "solid"
+        },
+        "elements": []
+      },
+      {
+        "id": "w000038",
+        "elType": "widget",
+        "widgetType": "scorpion-about",
+        "isInner": false,
+        "settings": {
+          "image": {
+            "id": "@media:press-portrait",
+            "url": "@media-url:press-portrait",
+            "alt": "",
+            "source": "library"
+          },
+          "caption": "Fabiano Aleixo · Scorpion",
+          "eyebrow": "Biografia",
+          "title": "Conheça",
+          "highlight": "Scorpion.",
+          "text": "Scorpion é o projeto de progressive trance de Fabiano Aleixo, DJ e produtor musical. O live passa de duas horas e é feito de músicas autorais.\n\nO som tem groove marcante e efeitos que conversam entre si, com elementos novos a todo momento: variações de groove, agressividade e algumas faixas mais aceleradas deixam a pista dinâmica, energética e hipnótica.\n\nCom mais de 2 milhões de plays nas plataformas digitais, já tocou em palcos como Agrabah, Deep Forest, Atmosphere, P.L.U.R., Secret e Planet, e dividiu line-up com Neelix, Vini Vici, Ranji, Menumas, Mandragora, Berg, All In One, Blazy, Aura Vortex, Phaxe, Ghost Rider, Henrique Camacho, Babalos e Trampsta, entre outros.\n\nPor aqui, cada música é uma história única e você nunca sabe o que esperar. 🦂",
+          "constellation": "",
+          "facts": [
+            {
+              "_id": "r000032",
+              "label": "Gênero",
+              "value": "Progressive trance"
+            },
+            {
+              "_id": "r000033",
+              "label": "Formato",
+              "value": "Live autoral · 2 h+"
+            },
+            {
+              "_id": "r000034",
+              "label": "Plays",
+              "value": "2 milhões+"
+            },
+            {
+              "_id": "r000035",
+              "label": "Base",
+              "value": "Brasil"
+            },
+            {
+              "_id": "r000036",
+              "label": "Palcos",
+              "value": "Agrabah · Deep Forest · Atmosphere · P.L.U.R. · Secret · Planet"
+            },
+            {
+              "_id": "r000037",
+              "label": "Booking",
+              "value": "Sgt Bookings · (51) 99656-2564"
+            }
+          ]
+        },
+        "elements": []
+      }
+    ]
+  },
+  {
+    "id": "c000040",
+    "elType": "container",
+    "isInner": false,
+    "settings": {
+      "css_classes": "sc-sec sc-paper sc-fade-to-black",
+      "content_width": "full",
+      "_element_id": "downloads"
+    },
+    "elements": [
+      {
+        "id": "w00003a",
+        "elType": "widget",
+        "widgetType": "scorpion-section-header",
+        "isInner": false,
+        "settings": {
+          "eyebrow": "Material de imprensa",
+          "title": "Pronto",
+          "highlight": "para usar.",
+          "mark": "solid"
+        },
+        "elements": []
+      },
+      {
+        "id": "w00003f",
+        "elType": "widget",
+        "widgetType": "scorpion-download-list",
+        "isInner": false,
+        "settings": {
+          "items": [
+            {
+              "_id": "r00003b",
+              "title": "Foto de divulgação · JPG",
+              "meta": "@media-meta:press-photo",
+              "link": {
+                "url": "@media-url:press-photo",
+                "is_external": "",
+                "nofollow": ""
+              }
+            },
+            {
+              "_id": "r00003c",
+              "title": "Fotos em alta · PNG sem fundo",
+              "meta": "10 fotos · Google Drive ↗",
+              "link": {
+                "url": "https://drive.google.com/drive/folders/1UhnnBzWmLEUFAI6h_c8Ee63nb9gWErD-",
+                "is_external": "on",
+                "nofollow": ""
+              }
+            },
+            {
+              "_id": "r00003d",
+              "title": "Biografia oficial · TXT",
+              "meta": "@media-meta:biography",
+              "link": {
+                "url": "@media-url:biography",
+                "is_external": "",
+                "nofollow": ""
+              }
+            },
+            {
+              "_id": "r00003e",
+              "title": "Kit completo · ZIP",
+              "meta": "@media-meta:press-kit-zip",
+              "link": {
+                "url": "@media-url:press-kit-zip",
+                "is_external": "",
+                "nofollow": ""
+              }
+            }
+          ],
+          "empty_message": "Nenhum material publicado ainda."
+        },
+        "elements": []
+      }
+    ]
+  },
+  {
+    "id": "c000045",
+    "elType": "container",
+    "isInner": false,
+    "settings": {
+      "css_classes": "sc-sec sc-flush",
+      "content_width": "full"
+    },
+    "elements": [
+      {
+        "id": "w000044",
+        "elType": "widget",
+        "widgetType": "scorpion-footer",
+        "isInner": false,
+        "settings": {
+          "brand": "Scorpion © {year}",
+          "tagline": "Progressive trance · Brasil",
+          "links": [
+            {
+              "_id": "r000041",
+              "label": "Instagram",
+              "link": {
+                "url": "https://www.instagram.com/scorpion_live/",
+                "is_external": "on",
+                "nofollow": ""
+              }
+            },
+            {
+              "_id": "r000042",
+              "label": "YouTube",
+              "link": {
+                "url": "https://www.youtube.com/@scorpion_live",
+                "is_external": "on",
+                "nofollow": ""
+              }
+            },
+            {
+              "_id": "r000043",
+              "label": "Voltar ao site",
+              "link": {
+                "url": "/",
+                "is_external": "",
+                "nofollow": ""
+              }
+            }
+          ]
+        },
+        "elements": []
+      }
+    ]
+  }
+]
