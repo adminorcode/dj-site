@@ -25,7 +25,7 @@ test('página com o widget usa fontes locais e inicializa o handler', async ({ p
   expect(await page.evaluate(async () => { await document.fonts.ready; return document.fonts.check('900 32px Orbitron'); })).toBe(true);
 
   await expect(page.locator('.elementor-widget-scorpion-cosmic-hero[data-scorpion-ready="true"]')).toHaveCount(1);
-  await expect(page.getByRole('heading', { level: 1, name: 'SCORPION FIXTURE' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'SCORPION' })).toBeVisible();
   expect(errors).toEqual([]);
 });
 

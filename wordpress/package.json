@@ -15,7 +15,8 @@
     "test:ui": "docker compose --profile tools run --rm node npm run -s container:test --",
     "container:build": "node scripts/build-assets.mjs",
     "container:watch": "node scripts/build-assets.mjs --watch",
-    "container:test": "playwright test"
+    "container:test": "playwright test",
+    "perf:hero": "node scripts/hero-performance.mjs"
   },
   "devDependencies": {
     "@fontsource-variable/orbitron": "5.3.1",

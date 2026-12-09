@@ -34,6 +34,7 @@ final class Plugin {
 
 	public static function register_assets(): void {
 		wp_register_style( 'scorpion-fonts', self::asset_url( 'fonts/fonts.css' ), array(), self::asset_version( 'fonts/fonts.css' ) );
+		wp_register_style( 'scorpion-cosmic-hero', self::asset_url( 'css/cosmic-hero.css' ), array( 'scorpion-fonts' ), self::asset_version( 'css/cosmic-hero.css' ) );
 		wp_register_script(
 			'scorpion-cosmic-hero',
 			self::asset_url( 'build/cosmic-hero.js' ),

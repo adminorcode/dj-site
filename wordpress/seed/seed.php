@@ -103,12 +103,14 @@ $scorpion_seed(
 	}
 );
 
-// Página de teste (só no ambiente local): widget do hero e um título em
-// Orbitron, usada pelos testes Playwright independentemente da home.
+// Página de teste (só no ambiente local): hero com os textos padrão (os
+// mesmos do Next) num contêiner de largura total, modelo Elementor Tela, e um
+// título em Orbitron. Usada pelos testes Playwright independentemente da home.
+// Pertence aos testes: subir a versão sobrescreve a página.
 if ( 'local' === wp_get_environment_type() ) {
 	$scorpion_seed(
 		'fixture-hero',
-		1,
+		2,
 		static function (): void {
 			$existing = get_page_by_path( 'scorpion-fixture-hero', OBJECT, 'page' );
 			$page_id  = $existing ? $existing->ID : wp_insert_post(
@@ -127,13 +129,17 @@ if ( 'local' === wp_get_environment_type() ) {
 				array(
 					'id'       => 'fx00001',
 					'elType'   => 'container',
-					'settings' => array(),
+					'settings' => array(
+						'content_width' => 'full',
+						'padding'       => array( 'unit' => 'px', 'top' => '0', 'right' => '0', 'bottom' => '0', 'left' => '0', 'isLinked' => true ),
+						'flex_gap'      => array( 'unit' => 'px', 'size' => 0, 'column' => '0', 'row' => '0', 'isLinked' => true ),
+					),
 					'elements' => array(
 						array(
 							'id'         => 'fx00002',
 							'elType'     => 'widget',
 							'widgetType' => 'scorpion-cosmic-hero',
-							'settings'   => array( 'title' => 'SCORPION FIXTURE' ),
+							'settings'   => array(),
 							'elements'   => array(),
 						),
 						array(
@@ -151,6 +157,7 @@ if ( 'local' === wp_get_environment_type() ) {
 					),
 				),
 			);
+			update_post_meta( $page_id, '_wp_page_template', 'elementor_canvas' );
 			update_post_meta( $page_id, '_elementor_edit_mode', 'builder' );
 			update_post_meta( $page_id, '_elementor_template_type', 'wp-page' );
 			update_post_meta( $page_id, '_elementor_version', ELEMENTOR_VERSION );

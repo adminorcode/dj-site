@@ -11,7 +11,8 @@ automaticamente a partir de JSON versionado.
 
 ## Tarefas
 
-- [ ] Navegação sobre o hero (logo, âncoras, press kit, loja) com menu móvel.
+- [ ] Navegação: já está no widget do hero (etapa 3); configurar os links
+  (âncoras, press kit, loja) e desligar o cabeçalho do Hello Elementor.
 - [ ] Seções música, about, vídeo, galeria, booking e rodapé conforme o
   mapeamento de ARCHITECTURE.md, mantendo a paleta clara, verde e roxa.
 - [ ] Página press kit com biografias, fatos e downloads.

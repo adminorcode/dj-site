@@ -1,0 +1,70 @@
+[
+ {
+  "name": "mobile",
+  "width": 390,
+  "height": 844,
+  "cpu": 4,
+  "tasks": [
+   {
+    "start": 641,
+    "duration": 137
+   },
+   {
+    "start": 1407,
+    "duration": 97
+   },
+   {
+    "start": 1505,
+    "duration": 71
+   },
+   {
+    "start": 1588,
+    "duration": 94
+   },
+   {
+    "start": 1796,
+    "duration": 87
+   },
+   {
+    "start": 1930,
+    "duration": 51
+   },
+   {
+    "start": 1984,
+    "duration": 58
+   },
+   {
+    "start": 2114,
+    "duration": 56
+   },
+   {
+    "start": 2179,
+    "duration": 159
+   },
+   {
+    "start": 2338,
+    "duration": 160
+   }
+  ],
+  "canvas": 1,
+  "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+ },
+ {
+  "name": "desktop",
+  "width": 1440,
+  "height": 900,
+  "cpu": 1,
+  "tasks": [
+   {
+    "start": 526,
+    "duration": 51
+   },
+   {
+    "start": 577,
+    "duration": 92
+   }
+  ],
+  "canvas": 1,
+  "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+ }
+]

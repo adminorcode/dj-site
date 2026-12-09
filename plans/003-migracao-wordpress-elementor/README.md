@@ -44,7 +44,7 @@ Verificações de UI: [PLAYWRIGHT.md](./PLAYWRIGHT.md).
   o site em `http://localhost:8889` só com Docker no host. WordPress em pt_BR,
   WooCommerce, Elementor e Hello Elementor ativos em versões fixadas. Roda
   junto com o `ecommerce-petshop` (8888) sem conflito de porta, rede ou volume.
-- [ ] **AC-02** — O widget **Scorpion Cosmic Hero** aparece no painel do
+- [x] **AC-02** — O widget **Scorpion Cosmic Hero** aparece no painel do
   Elementor. Kicker, título (h1), tagline, texto, rótulo e destino do CTA,
   ação secundária, ticker e imagem de fundo são editáveis; a mudança aparece
   no preview do editor e na página publicada.
@@ -57,7 +57,7 @@ Verificações de UI: [PLAYWRIGHT.md](./PLAYWRIGHT.md).
   legível e navegável com o fundo estático. Loops pausam com a aba oculta.
   Editar o widget várias vezes no Elementor não acumula contextos WebGL.
   Sem erros no console; um único h1 na home.
-- [ ] **AC-05** — Scripts do hero e Three.js carregam só em páginas com o
+- [x] **AC-05** — Scripts do hero e Three.js carregam só em páginas com o
   widget, sem bloquear a renderização. Fontes servidas pelo próprio site, sem
   requisições a `fonts.googleapis.com`/`fonts.gstatic.com`. Trace móvel (CPU 4x)
   sem tarefas longas recorrentes acima de 50 ms após a inicialização.
@@ -81,10 +81,10 @@ Verificações de UI: [PLAYWRIGHT.md](./PLAYWRIGHT.md).
 | Critério | Implementação/teste | Evidência esperada | Estado |
 |---|---|---|---|
 | AC-01 | `wordpress/compose.yaml`, `docker/wordpress/Dockerfile`, `init-wordpress.sh` | `up --build --wait` exit 0 (2×), manifesto com versões fixadas, 8889 e 8888 respondendo 200 juntos — [etapa 1](./stages/01-ambiente-docker.md#evidências) | Passou |
-| AC-02 | `scorpion-core/includes/widgets/class-cosmic-hero.php` | Captura do painel e da página após edição; teste Playwright no front | Pendente |
-| AC-03 | `scorpion-core/assets/` (hero, cosmic, CSS) | Capturas lado a lado Next × WP nas duas resoluções | Pendente |
-| AC-04 | Handler do widget, fallback CSS | Playwright com reduced motion, JS desligado, WebGL bloqueado; contagem de contextos após 10 edições | Pendente |
-| AC-05 | Enfileiramento condicional, fontes em `assets/fonts/` | Lista de requests de página sem widget e com widget; trace móvel | Pendente |
+| AC-02 | `scorpion-core/includes/widgets/class-cosmic-hero.php` | Painel, 10 edições no editor refletidas no preview e publicadas — [etapa 3](./stages/03-hero.md#evidências) | Passou |
+| AC-03 | `scorpion-core/assets/` (hero, cosmic, CSS) | Capturas WP 1440×900 e 390×844 ao lado das do Next — [etapa 3](./stages/03-hero.md#evidências) | Aguardando revisão do usuário |
+| AC-04 | Handler do widget, fallback CSS | Reduced motion, sem JS, sem WebGL, aba oculta; 1 contexto ativo após 10 edições — [etapa 3](./stages/03-hero.md#evidências) | Passou no hero; h1 único da home na etapa 4 |
+| AC-05 | Enfileiramento condicional, fontes em `assets/fonts/` | `/loja/` sem scripts do hero; sem Google Fonts; 0 tarefas longas após a carga (CPU 4x) — [etapa 3](./stages/03-hero.md#evidências) | Passou |
 | AC-06 | Template JSON da home | Playwright de âncoras, links e overflow nas 4 larguras | Pendente |
 | AC-07 | Template JSON do press kit, mídias seedadas | Playwright verificando downloads com status 200 | Pendente |
 | AC-08 | Seed de produto e configuração WooCommerce | Playwright do fluxo de compra e pedido no admin | Pendente |
@@ -122,10 +122,10 @@ Não bloqueiam este plano, que entrega o ambiente local. Bloqueiam a produção.
 
 ## Retomada
 
-**Último passo concluído:** etapa 2 (plugin e fundação visual), 2026-12-09.  
+**Último passo concluído:** etapa 3 (widget do hero), 2026-12-09.  
 **Revisão:** ver commits da branch; evidências em cada etapa.  
 **Bloqueio:** nenhum.  
-**Próxima ação:** etapa 3 — porte completo do hero para o widget.
+**Próxima ação:** revisão do hero pelo usuário; depois etapa 4 (home e press kit).
 
 ## Fora de escopo
 

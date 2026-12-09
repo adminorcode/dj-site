@@ -14,7 +14,7 @@
 |---|---|---|
 | 003.1 | [Checkpoint e ambiente Docker](./003-migracao-wordpress-elementor/stages/01-ambiente-docker.md) | Concluída |
 | 003.2 | [Plugin e fundação visual](./003-migracao-wordpress-elementor/stages/02-fundacao.md) | Concluída |
-| 003.3 | [Widget do hero — obrigatório](./003-migracao-wordpress-elementor/stages/03-hero.md) | Não iniciada |
+| 003.3 | [Widget do hero — obrigatório](./003-migracao-wordpress-elementor/stages/03-hero.md) | Implementada — aguardando revisão |
 | 003.4 | [Home e press kit no Elementor](./003-migracao-wordpress-elementor/stages/04-home-presskit.md) | Não iniciada |
 | 003.5 | [Loja de camisetas](./003-migracao-wordpress-elementor/stages/05-loja.md) | Não iniciada |
 | 003.6 | [Validação final e handoff](./003-migracao-wordpress-elementor/stages/06-validacao.md) | Não iniciada |
