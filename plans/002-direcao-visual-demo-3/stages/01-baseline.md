@@ -1,6 +1,6 @@
 # Etapa 1 — Baseline e inventário
 
-**Status:** Não iniciada  
+**Status:** Concluída — limitação de imagem registrada  
 **Dependência:** Nenhuma; primeira etapa.  
 **Plano:** [002 — Direção visual do demo 3](../README.md)
 
@@ -10,13 +10,13 @@ Capturas e inventário comparáveis antes da migração.
 
 ## Tarefas
 
-- [ ] Registrar capturas da home e do press kit atuais em 1440×900 e 390×844.
-- [ ] Registrar o demo 3 nas mesmas dimensões: entrada do hero, estado final, navegação e seções.
-- [ ] Inventariar SVGs, fontes, shaders e estilos usados; registrar caminhos e versões das dependências.
-- [ ] Mapear âncoras, links reais e conteúdo do CMS a preservar.
-- [ ] Registrar testes de contrato, smokes existentes e tamanho dos bundles; distinguir falhas preexistentes.
-- [ ] Revisar ignores e criar checkpoint Git do estado funcional, excluindo segredos, bancos, logs e builds.
-- [ ] Encerrar os servidores temporários de captura ao concluir, mantendo a preferência atual por ambientes desligados.
+- [x] Registrar capturas da home e do press kit atuais em 1440×900 e 390×844.
+- [x] Registrar o demo 3 nas mesmas dimensões: entrada do hero, estado final, navegação e seções.
+- [x] Inventariar SVGs, fontes, shaders e estilos usados; registrar caminhos e versões das dependências.
+- [x] Mapear âncoras, links reais e conteúdo do CMS a preservar.
+- [x] Registrar testes de contrato, smokes existentes e tamanho dos bundles; distinguir falhas preexistentes.
+- [x] Revisar ignores e criar checkpoint Git do estado funcional, excluindo segredos, bancos, logs e builds.
+- [x] Encerrar os servidores temporários de captura ao concluir, mantendo a preferência atual por ambientes desligados.
 
 ## Áreas envolvidas
 
@@ -28,5 +28,5 @@ Capturas, inventário e evidências registrados em EXECUTION.md; checkpoint recu
 
 ## Evidências
 
-Preencher ao executar: arquivos alterados, capturas, comandos/resultados e limitações.
+Resultados parciais e bloqueio registrados em [EXECUTION.md](../EXECUTION.md).
 

@@ -1,10 +1,18 @@
 # 002 — Incorporar a direção visual do demo 3
 
-**Status:** Pronto para implementação  
+**Status:** Cancelado em 2026-12-09 — substituído pelo
+[plano 003](../003-migracao-wordpress-elementor/README.md); o hero implementado
+é a referência visual da migração. Ver [execução](./EXECUTION.md)  
 **Data:** 2026-10-29  
 **Referência visual oficial:** `references/scorpion-cosmic-dj-website (3)`  
 **Base funcional:** site atual em `app/` e integração em `lib/strapi/`  
 **Tracker externo:** N/A
+
+**Correção de direção em 2026-10-29:** o usuário esclareceu que não queria o
+site inteiro preto. Manter o hero cósmico e restaurar a aparência clara e
+colorida anterior das demais seções e do press kit. A nova orientação prevalece
+sobre as instruções abaixo que exigem superfícies escuras globalmente; a
+harmonização dessas áreas precisa respeitar as cores existentes.
 
 ## Objetivo e decisão do usuário
 

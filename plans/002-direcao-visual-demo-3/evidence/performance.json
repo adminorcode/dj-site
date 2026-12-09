@@ -1,0 +1,74 @@
+[
+  {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "cpu": 4,
+    "tasks": [
+      {
+        "start": 3634.600000023842,
+        "duration": 63
+      },
+      {
+        "start": 6922.600000023842,
+        "duration": 91
+      },
+      {
+        "start": 7154,
+        "duration": 52
+      },
+      {
+        "start": 7877.5,
+        "duration": 1751
+      },
+      {
+        "start": 9729.799999952316,
+        "duration": 109
+      },
+      {
+        "start": 9932.100000023842,
+        "duration": 136
+      },
+      {
+        "start": 10417.799999952316,
+        "duration": 51
+      },
+      {
+        "start": 10492.299999952316,
+        "duration": 681
+      },
+      {
+        "start": 11188.299999952316,
+        "duration": 93
+      },
+      {
+        "start": 11346.200000047684,
+        "duration": 324
+      },
+      {
+        "start": 11671.299999952316,
+        "duration": 391
+      }
+    ]
+  },
+  {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900,
+    "cpu": 1,
+    "tasks": [
+      {
+        "start": 881.7000000476837,
+        "duration": 104
+      },
+      {
+        "start": 1206.3000000715256,
+        "duration": 53
+      },
+      {
+        "start": 1259.7000000476837,
+        "duration": 163
+      }
+    ]
+  }
+]

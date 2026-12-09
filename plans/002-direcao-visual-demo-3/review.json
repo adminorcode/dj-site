@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "summary": "Revisão independente das mudanças locais e correções dos achados, com verificação pontual posterior do foco. O plano permanece em andamento.",
+  "verdict": "approve",
+  "scope": {
+    "base": "8a9151f8c0f7bc4d334c8ce805fdf20564e61c1d",
+    "head": "8a9151f8c0f7bc4d334c8ce805fdf20564e61c1d + working-tree sha256:6f1e2ddd62b15a8760602d30b0eec304d7437acfd9b368dfb2d2217f9065319f",
+    "files": [
+      ".gitignore",
+      "app/globals.css",
+      "app/layout.tsx",
+      "app/page.tsx",
+      "package.json",
+      "package-lock.json",
+      "scripts/cosmic-performance.mjs",
+      "tests/cosmic-ui.spec.mjs",
+      "tests/cms-unavailable-ui.spec.mjs",
+      "app/components/brand/ScorpionIcon.tsx",
+      "app/components/cosmic/CosmicEffects.tsx",
+      "app/components/cosmic/shaders.ts",
+      "app/components/cosmic/StarField.tsx",
+      "app/components/hero/CosmicHero.tsx",
+      "app/components/hero/Wordmark.tsx",
+      "app/components/navigation/Navigation.tsx"
+    ]
+  },
+  "checks": [
+    {
+      "cwd": ".",
+      "argv": [
+        "npm",
+        "run",
+        "test:unit"
+      ],
+      "status": "passed",
+      "evidence": "9 testes passaram"
+    },
+    {
+      "cwd": ".",
+      "argv": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "status": "passed",
+      "evidence": "build e artefato Sites passaram"
+    },
+    {
+      "cwd": ".",
+      "argv": [
+        "npm",
+        "run",
+        "test:rendered"
+      ],
+      "status": "passed",
+      "evidence": "4 testes passaram"
+    },
+    {
+      "cwd": ".",
+      "argv": [
+        "npm",
+        "run",
+        "lint"
+      ],
+      "status": "passed",
+      "evidence": "passou; references excluídas com autorização"
+    },
+    {
+      "cwd": ".",
+      "argv": [
+        "npm",
+        "run",
+        "test:ui",
+        "--",
+        "--reporter=line"
+      ],
+      "status": "passed",
+      "evidence": "12 testes passaram"
+    },
+    {
+      "cwd": ".",
+      "argv": [
+        "npx",
+        "playwright",
+        "test",
+        "tests/cms-unavailable-ui.spec.mjs",
+        "--workers=1",
+        "--reporter=line"
+      ],
+      "status": "passed",
+      "evidence": "1 teste passou com markup simulado"
+    }
+  ],
+  "limitations": [
+    "Conteúdo e indisponibilidade reais do CMS editorial não foram alterados para teste; usou-se CMS simulado e markup simulado.",
+    "Perfis medem Chrome local headless; startup móvel registrou tarefas longas.",
+    "Esta revisão cobre o conjunto de arquivos listado, não declara o plano completo."
+  ],
+  "blockers": [],
+  "findings": []
+}

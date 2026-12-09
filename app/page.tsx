@@ -5,6 +5,8 @@ import { draftMode } from 'next/headers';
 import { CmsUnavailable } from './cms-unavailable';
 import { loadHomeContent } from '../lib/strapi/content';
 import type { StrapiMedia } from '../lib/strapi/types';
+import { CosmicHero } from './components/hero/CosmicHero';
+import { Navigation } from './components/navigation/Navigation';
 
 function SampleImage({ media, className = '' }: { media: StrapiMedia; className?: string }) {
   return (
@@ -62,27 +64,9 @@ export default async function Home() {
 
   return (
     <main data-content-source={result.source}>
-      <nav className="nav wrap">
-        <a className="logo" href="#top">{settings.artistName.toUpperCase()}<b>✦</b></a>
-        <div className="navLinks">
-          <a href="#music">Music</a><a href="#about">About</a><a href="#gallery">Gallery</a>
-        </div>
-        <a className="button small" href="/presskit">Press kit ↗</a>
-      </nav>
-
-      <header className="hero" id="top">
-        <div className="heroCopy wrap">
-          <p className="kicker">{page.heroKicker}</p>
-          <h1>{page.heroTitle}</h1>
-          <div className="heroIntro">
-            <p>{page.heroIntro}</p>
-            <a href="#music" aria-label="Ouvir músicas">▶</a>
-          </div>
-        </div>
-        <SampleImage media={page.heroImage} className="heroMedia" />
-        <div className="rings" />
-        <div className="ticker">{page.tickerText} {page.tickerText} {page.tickerText}</div>
-      </header>
+      <Navigation artist={settings.artistName} />
+      <noscript><nav className="noScriptNav" aria-label="Navegação"><a href="#music">Music</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a><a href="/presskit">Press kit</a></nav></noscript>
+      <CosmicHero artist={settings.artistName} kicker={page.heroKicker} title={page.heroTitle} tagline={settings.tagline} intro={page.heroIntro} booking={page.bookingCtaLabel} ticker={page.tickerText} image={page.heroImage.url} />
 
       <section className="music wrap" id="music">
         <div className="sectionTitle">
@@ -149,7 +133,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="booking">
+      <section className="booking" id="contact">
         <div className="wrap">
           <p className="kicker">{page.bookingKicker}</p>
           <h2><Heading text={page.bookingHeading} emphasizeLast /></h2>

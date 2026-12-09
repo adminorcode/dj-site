@@ -1,0 +1,42 @@
+[
+  {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "cpu": 4,
+    "tasks": [
+      {
+        "start": 2040.6999999284744,
+        "duration": 213
+      },
+      {
+        "start": 2469.1999999284744,
+        "duration": 141
+      },
+      {
+        "start": 2737.6999999284744,
+        "duration": 248
+      },
+      {
+        "start": 2986.5,
+        "duration": 332
+      }
+    ]
+  },
+  {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900,
+    "cpu": 1,
+    "tasks": [
+      {
+        "start": 877.5,
+        "duration": 150
+      },
+      {
+        "start": 1027.6000000238419,
+        "duration": 213
+      }
+    ]
+  }
+]

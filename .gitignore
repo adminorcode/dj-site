@@ -40,6 +40,8 @@ next-env.d.ts
 **/dist/
 *.log
 /.vinext/
+/.playwright-mcp/
+/test-results/
 /.wrangler/
 /.sites-runtime/
 /outputs/
@@ -54,3 +56,4 @@ next-env.d.ts
 /cms/node_modules/
 /cms/public/uploads/*
 !/cms/public/uploads/.gitkeep
+/plans/**/evidence/*.zip
