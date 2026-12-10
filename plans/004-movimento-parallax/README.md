@@ -112,7 +112,7 @@ Verificações de UI: [PLAYWRIGHT.md](./PLAYWRIGHT.md).
   Cada elemento anima uma vez e no máximo por 700 ms, e nada que já está na tela
   no carregamento fica escondido. Em uma rolagem completa da página, todos os
   elementos com `data-sc-reveal` terminam com opacidade 1.
-- [ ] **AC-09** — **Microinterações.**
+- [x] **AC-09** — **Microinterações.**
   - **Forma de onda:** varre da esquerda para a direita no hover ou no foco da
     linha da faixa.
   - **Troca de set:** ao escolher outro set na lista, a legenda e o player
@@ -122,7 +122,7 @@ Verificações de UI: [PLAYWRIGHT.md](./PLAYWRIGHT.md).
     quando aparece.
   - **Próximo show:** o cartão pulsa no máximo 3 vezes ao aparecer.
   - **Testes do 003:** o Live sets continua passando no `home.spec.mjs`.
-- [ ] **AC-10** — **Pausa do ticker.**
+- [x] **AC-10** — **Pausa do ticker.**
   - O hero tem um botão alcançável pelo teclado que pausa e retoma o ticker,
     com `aria-pressed` e rótulo traduzido em pt-BR e EN.
   - O ticker também pausa enquanto o ponteiro ou o foco estão nele.
@@ -167,8 +167,8 @@ e deixar a suíte completa para a validação final.
 | AC-06 | `motion.css` (Sobre e galeria), moldura `.sc-about__frame` | `motion.spec.mjs`: translação em 1440, `none` em 390; hover ainda aplica `scale` | Pendente |
 | AC-07 | `motion.css` (`.cosmicContent`) | `motion.spec.mjs`: opacidade 1 no topo, < 0,1 com o hero quase fora | Pendente |
 | AC-08 | `data-sc-reveal` nos widgets, `motion.js`, `motion.css` | `motion.spec.mjs`: `.is-in` após rolar; todos com opacidade 1 ao fim; nada escondido na primeira dobra | Passou na etapa 4 ([evidências](./stages/04-entradas.md#evidências)) |
-| AC-09 | `Base::waveform()`, `site.js` (`switchTo`), `motion.css` | `motion.spec.mjs` + `home.spec.mjs` (live sets) verdes | Pendente |
-| AC-10 | `class-cosmic-hero.php`, `src/cosmic-hero.js`, `cosmic-hero.css`, `languages/` | `hero.spec.mjs`: botão, `aria-pressed`, `animation-play-state`, teclado, rótulo em `/en/` | Pendente |
+| AC-09 | `Base::waveform()`, `site.js` (`switchTo`), `motion.css` | `motion.spec.mjs` + `home.spec.mjs` (live sets) verdes | Passou na etapa 5 ([evidências](./stages/05-microinteracoes.md#evidências)) |
+| AC-10 | `class-cosmic-hero.php`, `src/cosmic-hero.js`, `cosmic-hero.css`, `languages/` | `hero.spec.mjs`: botão, `aria-pressed`, `animation-play-state`, teclado, rótulo em `/en/` | Passou na etapa 5 ([evidências](./stages/05-microinteracoes.md#evidências)) |
 | AC-11 | `scripts/motion-performance.mjs` | JSON em `evidence/` com tarefas longas e CLS; `home.spec.mjs`, `i18n.spec.mjs` e `foundation.spec.mjs` verdes | Pendente |
 | AC-12 | `@supports` em `motion.css` | `motion.spec.mjs` no projeto `firefox` | Pendente |
 | AC-13 | Guardas de editor em `motion.js` | `editor.spec.mjs`: preview sem `sc-motion`, 1 `.sc-signal-line` por seção após 5 edições | Preview sem `sc-motion` passou na etapa 1; camadas na etapa 2 |
@@ -208,7 +208,7 @@ aprovar a intensidade do parallax antes das entradas.
 
 ## Retomada
 
-**Último passo concluído:** etapa 4 (entradas), 2026-12-10. A intensidade do
+**Último passo concluído:** etapa 5 (microinterações e pausa do ticker), 2026-12-10. A intensidade do
 parallax foi aprovada em 2026-12-09 após dois aumentos. Worktree
 `.claude/worktrees/004-movimento-parallax`, com a stack própria `scorpion-004`
 em `http://192.168.0.241:8890` (rede local). As sugestões de D-01 a D-03
@@ -216,9 +216,10 @@ valem até revisão.
 **Revisão:** etapa 1 em `a0fb907`; etapa 2 revisada em
 [`evidence/etapa2-review.json`](./evidence/etapa2-review.json); etapa 3 em
 [`evidence/etapa3-review.json`](./evidence/etapa3-review.json); etapa 4 em
-[`evidence/etapa4-review.json`](./evidence/etapa4-review.json).  
+[`evidence/etapa4-review.json`](./evidence/etapa4-review.json); etapa 5 em
+[`evidence/etapa5-review.json`](./evidence/etapa5-review.json).  
 **Bloqueio:** nenhum.  
-**Próxima ação:** etapa 5 (microinterações e pausa do ticker). Na etapa 6, medir no AC-11 a
+**Próxima ação:** etapa 6 (validação e desempenho). Nela, medir no AC-11 a
 nebulosa do hero, que agora redesenha a cada quadro durante a rolagem.
 
 ## Sugestões de melhoria

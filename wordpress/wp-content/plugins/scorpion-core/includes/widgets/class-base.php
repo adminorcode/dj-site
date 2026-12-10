@@ -142,7 +142,11 @@ abstract class Base extends Widget_Base {
 		return '';
 	}
 
-	/** Forma de onda decorativa e estável (derivada do título), em SVG. */
+	/**
+	 * Forma de onda decorativa e estável (derivada do título), em SVG. Uma
+	 * segunda camada com todas as barras acesas fica por cima, recortada; o
+	 * hover e o foco da linha a varrem da esquerda para a direita (plano 004).
+	 */
 	protected static function waveform( string $seed, float $played = 0.0 ): string {
 		$state = crc32( $seed ) ?: 1;
 		$bars  = array();
@@ -154,11 +158,13 @@ abstract class Base extends Widget_Base {
 			$bars[]   = sprintf( 'M%d %dV%d', $x, 16 - $height, 16 + $height );
 		}
 		$on  = (int) round( 64 * max( 0.0, min( 1.0, $played ) ) );
-		$svg = '<svg class="sc-track__wave" viewBox="0 0 256 32" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="' . implode( '', $bars ) . '"/>';
+		$open = '<svg class="sc-track__wave%s" viewBox="0 0 256 32" preserveAspectRatio="none" aria-hidden="true" focusable="false">';
+		$svg  = '<span class="sc-wave">' . sprintf( $open, '' ) . '<path d="' . implode( '', $bars ) . '"/>';
 		if ( $on > 0 ) {
 			$svg .= '<path class="sc-wave-on" d="' . implode( '', array_slice( $bars, 0, $on ) ) . '"/>';
 		}
-		return $svg . '</svg>';
+		$svg .= '</svg>' . sprintf( $open, ' sc-track__wave--sweep' ) . '<path class="sc-wave-on" d="' . implode( '', $bars ) . '"/></svg>';
+		return $svg . '</span>';
 	}
 
 	/** URL de uma imagem de um controle MEDIA, ou do tamanho pedido do anexo. */

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { offlineYouTube } from './support/youtube.mjs';
 
 // Etapa 3 do plano 003 — widget Scorpion Cosmic Hero (AC-02 a AC-05).
 const FIXTURE = '/scorpion-fixture-hero/';
@@ -63,6 +64,7 @@ test('reduced motion: sem WebGL nem animação, texto legível', async ({ browse
   await expect(hero(page).locator('.cosmicFallback')).toBeVisible();
   await expect(page.getByRole('heading', { level: 1, name: 'SCORPION' })).toBeVisible();
   await expect(hero(page).locator('.cosmicTicker span[aria-hidden="true"]')).toBeHidden();
+  await expect(hero(page).locator('.tickerToggle')).toBeHidden();
   expect(await hero(page).locator('.markLetter').first().evaluate((element) => getComputedStyle(element).animationName)).toBe('none');
   expect(errors).toEqual([]);
   await context.close();
@@ -141,4 +143,47 @@ test('menu móvel abre, fecha com Esc e ao escolher um link', async ({ page, isM
   await links.locator('a', { hasText: 'Galeria' }).click();
   await expect(links).toBeHidden();
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+});
+
+// Plano 004, AC-10: pausa do letreiro.
+test('ticker pausa pelo botão, pelo teclado e no hover', async ({ page }) => {
+  await offlineYouTube(page);
+  const errors = collectErrors(page);
+  await page.goto('/', { waitUntil: 'networkidle' });
+  const ticker = hero(page).locator('.cosmicTicker');
+  const track = ticker.locator('.tickerTrack');
+  const button = ticker.locator('.tickerToggle');
+  const state = () => track.evaluate((element) => getComputedStyle(element).animationPlayState);
+  await expect(button).toBeVisible();
+  await expect(button).toHaveAttribute('aria-pressed', 'false');
+  await expect(button).toHaveAttribute('aria-label', 'Pausar letreiro');
+  const size = await button.boundingBox();
+  expect(Math.round(size.width)).toBe(32);
+  expect(Math.round(size.height)).toBe(32);
+
+  await page.mouse.move(0, 0);
+  expect(await state()).toBe('running');
+  await ticker.hover({ position: { x: 20, y: 10 } });
+  expect(await state()).toBe('paused');
+  await page.mouse.move(0, 0);
+  expect(await state()).toBe('running');
+
+  await button.click();
+  await expect(button).toHaveAttribute('aria-pressed', 'true');
+  await expect(button).toHaveAttribute('aria-label', 'Retomar letreiro');
+  await page.mouse.move(0, 0);
+  await page.locator('body').focus();
+  await page.evaluate(() => document.activeElement?.blur());
+  expect(await state()).toBe('paused');
+
+  // Teclado: Espaço no botão retoma.
+  await button.focus();
+  await page.keyboard.press('Space');
+  await expect(button).toHaveAttribute('aria-pressed', 'false');
+  await page.evaluate(() => document.activeElement?.blur());
+  expect(await state()).toBe('running');
+
+  await page.goto('/en/', { waitUntil: 'networkidle' });
+  await expect(hero(page).locator('.tickerToggle')).toHaveAttribute('aria-label', 'Pause ticker');
+  expect(errors.filter((message) => !/WebGL/i.test(message))).toEqual([]);
 });

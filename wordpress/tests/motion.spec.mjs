@@ -351,6 +351,78 @@ test('linhas das tabelas entram sem mudar a largura das colunas', async ({ page 
   expect(await widths()).toEqual(before);
 });
 
+// ---------- Etapa 5: microinterações (AC-09) ----------
+
+test('varredura da forma de onda no hover e no foco', async ({ page }) => {
+  const { errors, mobile } = await openHome(page);
+  test.skip(mobile, 'a coluna da forma de onda some no celular');
+  const rows = page.locator('.sc-tracks tbody tr');
+  const sweep = (row) => row.locator('.sc-track__wave--sweep').evaluate((element) => getComputedStyle(element).clipPath);
+  await rows.first().scrollIntoViewIfNeeded();
+  // Espera as linhas terminarem de entrar: o hover no meio da entrada erra a linha.
+  for (const row of [rows.first(), rows.nth(1)]) {
+    await expect.poll(() => row.evaluate((element) => `${getComputedStyle(element).opacity} ${getComputedStyle(element).translate}`)).toBe('1 none');
+  }
+  expect(await sweep(rows.nth(1))).toBe('inset(0px 100% 0px 0px)');
+
+  await rows.first().hover();
+  await expect.poll(() => sweep(rows.first())).toBe('inset(0px)');
+
+  await page.mouse.move(0, 0);
+  await rows.nth(1).locator('a').focus();
+  await expect.poll(() => sweep(rows.nth(1))).toBe('inset(0px)');
+  expect(errors.filter((message) => !/WebGL/i.test(message))).toEqual([]);
+});
+
+test('troca de set com transição', async ({ page }) => {
+  const { errors } = await openHome(page);
+  const live = page.locator('.sc-live');
+  await live.scrollIntoViewIfNeeded();
+  const supported = await page.evaluate(() => typeof document.startViewTransition === 'function');
+  // Conta as transições iniciadas, sem mudar o comportamento.
+  await page.evaluate(() => {
+    window.__transitions = [];
+    const original = document.startViewTransition?.bind(document);
+    if (!original) return;
+    document.startViewTransition = (update) => {
+      const names = [...document.querySelectorAll('.sc-live__featured, .sc-live__caption')].map((element) => element.style.viewTransitionName);
+      const transition = original(update);
+      window.__transitions.push({ names, finished: transition.finished });
+      return transition;
+    };
+  });
+  await live.locator('[data-sc-yt-switch="I-rOCZJ_Ksg"]').click();
+  await expect(live.locator('.sc-yt iframe')).toHaveAttribute('src', /embed\/I-rOCZJ_Ksg/);
+  await expect(live.locator('[data-sc-yt-caption]')).toHaveText('Garden Music Festival');
+  await expect(live.locator('[data-sc-yt-switch="I-rOCZJ_Ksg"]')).toHaveAttribute('aria-current', 'true');
+
+  const started = await page.evaluate(async () => {
+    await Promise.all(window.__transitions.map((item) => item.finished.catch(() => {})));
+    return window.__transitions.map((item) => item.names);
+  });
+  if (supported) expect(started).toEqual([['sc-live-player', 'sc-live-caption']]);
+  else expect(started).toEqual([]);
+  // Depois da troca, nenhum nome fica para trás.
+  expect(await page.evaluate(() => [...document.querySelectorAll('*')].filter((element) => element.style?.viewTransitionName).length)).toBe(0);
+  expect(errors.filter((message) => !/WebGL/i.test(message))).toEqual([]);
+});
+
+test('anel no play e pulso do próximo show ao entrar', async ({ page }) => {
+  await openHome(page);
+  for (const [selector, name, count] of [['.sc-live__featured .sc-yt__button', 'sc-ring', '1'], ['.sc-next', 'sc-pulse', '3']]) {
+    const element = page.locator(selector).first();
+    // Sem datas futuras no seed, a agenda mostra só a mensagem de vazio: o
+    // cartão entra pela mesma marcação do PHP, para conferir o CSS.
+    if (selector === '.sc-next' && !(await element.count())) {
+      await page.locator('.sc-dates-block').evaluate((block) => block.insertAdjacentHTML('afterbegin', '<article class="sc-next is-in" data-sc-reveal></article>'));
+      await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 600)));
+    }
+    await element.scrollIntoViewIfNeeded();
+    await expect.poll(() => element.evaluate((node) => getComputedStyle(node, '::after').animationName)).toBe(name);
+    expect(await element.evaluate((node) => getComputedStyle(node, '::after').animationIterationCount)).toBe(count);
+  }
+});
+
 test('navegador sem scroll-driven animations fica com a linha de sempre', async ({ page }) => {
   // Chromium e Firefox da imagem suportam; simula um navegador que não suporta.
   await page.addInitScript(() => {

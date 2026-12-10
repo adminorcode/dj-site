@@ -7,7 +7,7 @@
 | 001 | [Portar conteúdo para Strapi](./001-strapi-cms/README.md) | Concluído | Ambiente local integrado validado | N/A |
 | 002 | [Incorporar direção visual do demo 3](./002-direcao-visual-demo-3/README.md) | Cancelado — substituído pelo 003 | Hero implementado no Next vira referência visual do 003 | N/A |
 | 003 | [Migração para WordPress com Elementor](./003-migracao-wordpress-elementor/README.md) | Em andamento | Aprovação da etapa 4 e dos idiomas pt-BR/EN; depois etapa 5: loja | N/A |
-| 004 | [Parallax e movimento nas seções D2](./004-movimento-parallax/README.md) | Em andamento | Etapas 1 a 4 concluídas; próxima: etapa 5 (microinterações) | N/A |
+| 004 | [Parallax e movimento nas seções D2](./004-movimento-parallax/README.md) | Em andamento | Etapas 1 a 5 concluídas; próxima: etapa 6 (validação e desempenho) | N/A |
 
 ## Etapas do plano 003
 

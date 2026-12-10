@@ -127,6 +127,29 @@ function menu(hero) {
   };
 }
 
+// Pausa do letreiro: o botão só aparece sem reduced motion (com ele, o
+// letreiro já fica parado). Os rótulos vêm do PHP, no idioma da página.
+function ticker(hero) {
+  const box = hero.querySelector('.cosmicTicker');
+  const button = box?.querySelector('.tickerToggle');
+  if (!box || !button) return () => {};
+  const label = () => {
+    const paused = box.classList.contains('isPaused');
+    button.setAttribute('aria-pressed', String(paused));
+    button.setAttribute('aria-label', (paused ? button.dataset.labelPlay : button.dataset.labelPause) || '');
+  };
+  const sync = () => { button.hidden = reducedMotion.matches; };
+  const onClick = () => { box.classList.toggle('isPaused'); label(); };
+  sync();
+  label();
+  button.addEventListener('click', onClick);
+  reducedMotion.addEventListener('change', sync);
+  return () => {
+    button.removeEventListener('click', onClick);
+    reducedMotion.removeEventListener('change', sync);
+  };
+}
+
 function sweep() {
   for (const [element, dispose] of instances) {
     if (!element.isConnected) { dispose(); instances.delete(element); }
@@ -138,7 +161,7 @@ function mount(element) {
   instances.get(element)?.();
   const hero = element.querySelector('.cosmicHero');
   if (!hero) { instances.delete(element); return; }
-  const parts = [menu(hero), nebula(hero)];
+  const parts = [menu(hero), nebula(hero), ticker(hero)];
   const canvas = hero.querySelector('.starCanvas');
   if (canvas) parts.push(starField(canvas));
   element.dataset.scorpionReady = 'true';

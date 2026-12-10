@@ -166,6 +166,87 @@ html:not(.sc-motion) .sc-signal-line {
 	display: none;
 }
 
+/* ---------- Microinterações (etapa 5) ---------- */
+
+/* Forma de onda: a camada acesa varre a linha no hover e no foco (site.css
+   cuida do recorte). Com reduced motion, preenche na hora. */
+@media (prefers-reduced-motion: no-preference) {
+	.sc-track__wave--sweep {
+		transition: clip-path 600ms var(--sc-ease-out);
+	}
+}
+
+/* Anel no play do set em destaque, uma vez, quando ele entra. */
+@keyframes sc-ring {
+	from {
+		opacity: 0.8;
+		scale: 0.8;
+	}
+
+	to {
+		opacity: 0;
+		scale: 1.4;
+	}
+}
+
+.sc-motion .sc-motion-on .sc-live__featured.is-in .sc-yt__button {
+	position: relative;
+}
+
+.sc-motion .sc-motion-on .sc-live__featured.is-in .sc-yt__button::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border: 2px solid var(--sc-lime);
+	opacity: 0;
+	animation: sc-ring 1.2s ease-out 500ms;
+	pointer-events: none;
+}
+
+/* Próximo show: anel limão que pulsa três vezes ao entrar. */
+@keyframes sc-pulse {
+	from {
+		opacity: 0.9;
+		scale: 1;
+	}
+
+	to {
+		opacity: 0;
+		scale: 1.06 1.3;
+	}
+}
+
+.sc-motion .sc-motion-on .sc-next.is-in::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border: 2px solid var(--sc-lime);
+	opacity: 0;
+	animation: sc-pulse 1.4s ease-out 600ms 3;
+	pointer-events: none;
+}
+
+/* Troca de set: o player e a legenda passam de um set ao outro (View
+   Transitions; os nomes só existem durante a troca, em site.js). */
+::view-transition-group(sc-live-player),
+::view-transition-group(sc-live-caption),
+::view-transition-old(sc-live-player),
+::view-transition-new(sc-live-player),
+::view-transition-old(sc-live-caption),
+::view-transition-new(sc-live-caption),
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: 250ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	::view-transition-group(*),
+	::view-transition-old(*),
+	::view-transition-new(*) {
+		animation: none !important;
+	}
+}
+
 /* ---------- Parallax (etapa 3) ----------
  * Tudo ligado à rolagem por scroll-driven animations; sem suporte, nada se
  * move e o layout é o de sempre. Usa as propriedades individuais translate e

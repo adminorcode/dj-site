@@ -26,23 +26,52 @@ function switchTo(link) {
   const { scYtSwitch: id, title = '', views = '' } = link.dataset;
   // A descrição vem de um elemento oculto (e não de data-*) para sair traduzida em /en/.
   const meta = link.querySelector('[data-sc-meta]')?.textContent ?? '';
-  root.querySelectorAll('[data-sc-yt-switch]').forEach((item) => item.setAttribute('aria-current', String(item === link)));
-  const set = (selector, text) => {
-    const node = root.querySelector(selector);
-    if (node) node.textContent = text;
+  const update = () => {
+    root.querySelectorAll('[data-sc-yt-switch]').forEach((item) => item.setAttribute('aria-current', String(item === link)));
+    const set = (selector, text) => {
+      const node = root.querySelector(selector);
+      if (node) node.textContent = text;
+    };
+    set('[data-sc-yt-caption]', title);
+    set('[data-sc-yt-meta]', meta);
+    const viewsNode = root.querySelector('[data-sc-yt-views]');
+    if (viewsNode) {
+      viewsNode.hidden = !views;
+      const strong = viewsNode.querySelector('strong');
+      if (strong) strong.textContent = views;
+    }
+    box.dataset.scYtTitle = title;
+    play(box, id, title);
   };
-  set('[data-sc-yt-caption]', title);
-  set('[data-sc-yt-meta]', meta);
-  const viewsNode = root.querySelector('[data-sc-yt-views]');
-  if (viewsNode) {
-    viewsNode.hidden = !views;
-    const strong = viewsNode.querySelector('strong');
-    if (strong) strong.textContent = views;
-  }
-  box.dataset.scYtTitle = title;
-  play(box, id, title);
+  transition(root, update);
   if (box.getBoundingClientRect().top < 0) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
   return true;
+}
+
+// Troca com View Transitions quando há suporte e a chave de movimento está
+// ligada (plano 004). Os nomes valem só durante a troca, para não colidirem se
+// houver dois widgets de Live sets na página.
+function transition(root, update) {
+  const featured = root.querySelector('.sc-live__featured');
+  const caption = root.querySelector('.sc-live__caption');
+  const animate = document.startViewTransition && document.documentElement.classList.contains('sc-motion')
+    && root.closest('.sc-motion-on') && featured && caption;
+  if (!animate) {
+    update();
+    return;
+  }
+  featured.style.viewTransitionName = 'sc-live-player';
+  caption.style.viewTransitionName = 'sc-live-caption';
+  const clear = () => {
+    featured.style.viewTransitionName = '';
+    caption.style.viewTransitionName = '';
+  };
+  try {
+    document.startViewTransition(update).finished.finally(clear);
+  } catch {
+    clear();
+    update();
+  }
 }
 
 document.addEventListener('click', (event) => {

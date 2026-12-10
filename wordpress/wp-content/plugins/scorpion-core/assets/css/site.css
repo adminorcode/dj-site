@@ -587,6 +587,25 @@ body.elementor-template-canvas {
 	opacity: 1;
 }
 
+/* Varredura: camada acesa por cima, recortada até o hover ou o foco da linha.
+   A transição fica em motion.css, só sem reduced motion. */
+.sc-wave {
+	position: relative;
+	display: block;
+}
+
+.sc-track__wave--sweep {
+	position: absolute;
+	inset: 0;
+	clip-path: inset(0 100% 0 0);
+	pointer-events: none;
+}
+
+.sc-tracks tr:hover .sc-track__wave--sweep,
+.sc-tracks tr:focus-within .sc-track__wave--sweep {
+	clip-path: inset(0);
+}
+
 .sc-track__play {
 	width: 48px;
 	padding: 0;
