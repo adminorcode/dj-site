@@ -313,6 +313,7 @@ function pressKit() {
           { label: t('Música', 'Music'), link: link('/#music') },
           { label: 'Live sets', link: link('/#live') },
           { label: 'Downloads', link: link('#downloads') },
+          { label: t('Loja', 'Shop'), link: link('/loja/') },
         ]),
         cta_label: 'Booking ↗',
         cta_link: link('/#contact'),
@@ -420,6 +421,28 @@ const biography = [
   `Booking: Sgt Bookings · +55 51 99656-2564 · @sgtbookings`,
   '',
 ].join('\n');
+
+// Catálogo da loja (seed/shop/products.json, gravado pelo bloco "shop" do
+// seed): nomes, descrições, categorias, atributos e o texto alternativo das
+// fotos entram no dicionário. O alt segue a mesma regra do seed.php.
+const catalog = JSON.parse(await readFile(path.join(root, 'seed/shop/products.json'), 'utf8'));
+for (const attribute of Object.values(catalog.attributes)) {
+  t(attribute.name, attribute.en.name);
+  for (const [slug, name] of Object.entries(attribute.terms)) t(name, attribute.en.terms[slug]);
+}
+for (const category of Object.values(catalog.categories)) t(category.name, category.en);
+const prints = catalog.attributes.estampa;
+for (const product of catalog.products) {
+  t(product.name, product.en.name);
+  t(product.description, product.en.description);
+  for (const key of product.images) {
+    const view = key.includes('costas') ? ['costas', 'back'] : key.includes('foto') ? ['foto', 'photo'] : ['frente', 'front'];
+    const print = key.match(/-(escuro|claro)$/)?.[1];
+    const pt = print ? `${view[0]}, estampa ${prints.terms[print].toLowerCase()}` : view[0];
+    const en = print ? `${view[1]}, ${prints.en.terms[print].toLowerCase()} print` : view[1];
+    t(`${product.name} — ${pt}`, `${product.en.name} — ${en}`);
+  }
+}
 
 const write = (file, data) => writeFile(path.join(root, file), `${JSON.stringify(data, null, 2)}\n`);
 await write('seed/pages/home.json', await home());

@@ -1,6 +1,6 @@
 [
   {
-    "id": "c000030",
+    "id": "c000031",
     "elType": "container",
     "isInner": false,
     "settings": {
@@ -9,7 +9,7 @@
     },
     "elements": [
       {
-        "id": "w00002f",
+        "id": "w000030",
         "elType": "widget",
         "widgetType": "scorpion-topbar",
         "isInner": false,
@@ -47,6 +47,15 @@
                 "is_external": "",
                 "nofollow": ""
               }
+            },
+            {
+              "_id": "r00002f",
+              "label": "Loja",
+              "link": {
+                "url": "/loja/",
+                "is_external": "",
+                "nofollow": ""
+              }
             }
           ],
           "cta_label": "Booking ↗",
@@ -61,7 +70,7 @@
     ]
   },
   {
-    "id": "c000039",
+    "id": "c00003a",
     "elType": "container",
     "isInner": false,
     "settings": {
@@ -70,7 +79,7 @@
     },
     "elements": [
       {
-        "id": "w000031",
+        "id": "w000032",
         "elType": "widget",
         "widgetType": "scorpion-section-header",
         "isInner": false,
@@ -91,7 +100,7 @@
         "elements": []
       },
       {
-        "id": "w000038",
+        "id": "w000039",
         "elType": "widget",
         "widgetType": "scorpion-about",
         "isInner": false,
@@ -110,32 +119,32 @@
           "constellation": "",
           "facts": [
             {
-              "_id": "r000032",
+              "_id": "r000033",
               "label": "Gênero",
               "value": "Progressive trance"
             },
             {
-              "_id": "r000033",
+              "_id": "r000034",
               "label": "Formato",
               "value": "Live autoral · 2 h+"
             },
             {
-              "_id": "r000034",
+              "_id": "r000035",
               "label": "Plays",
               "value": "2 milhões+"
             },
             {
-              "_id": "r000035",
+              "_id": "r000036",
               "label": "Base",
               "value": "Brasil"
             },
             {
-              "_id": "r000036",
+              "_id": "r000037",
               "label": "Palcos",
               "value": "Agrabah · Deep Forest · Atmosphere · P.L.U.R. · Secret · Planet"
             },
             {
-              "_id": "r000037",
+              "_id": "r000038",
               "label": "Booking",
               "value": "Sgt Bookings · (51) 99656-2564"
             }
@@ -146,7 +155,7 @@
     ]
   },
   {
-    "id": "c000040",
+    "id": "c000041",
     "elType": "container",
     "isInner": false,
     "settings": {
@@ -156,7 +165,7 @@
     },
     "elements": [
       {
-        "id": "w00003a",
+        "id": "w00003b",
         "elType": "widget",
         "widgetType": "scorpion-section-header",
         "isInner": false,
@@ -169,14 +178,14 @@
         "elements": []
       },
       {
-        "id": "w00003f",
+        "id": "w000040",
         "elType": "widget",
         "widgetType": "scorpion-download-list",
         "isInner": false,
         "settings": {
           "items": [
             {
-              "_id": "r00003b",
+              "_id": "r00003c",
               "title": "Foto de divulgação · JPG",
               "meta": "@media-meta:press-photo",
               "link": {
@@ -186,7 +195,7 @@
               }
             },
             {
-              "_id": "r00003c",
+              "_id": "r00003d",
               "title": "Fotos em alta · PNG sem fundo",
               "meta": "10 fotos · Google Drive ↗",
               "link": {
@@ -196,7 +205,7 @@
               }
             },
             {
-              "_id": "r00003d",
+              "_id": "r00003e",
               "title": "Biografia oficial · TXT",
               "meta": "@media-meta:biography",
               "link": {
@@ -206,7 +215,7 @@
               }
             },
             {
-              "_id": "r00003e",
+              "_id": "r00003f",
               "title": "Kit completo · ZIP",
               "meta": "@media-meta:press-kit-zip",
               "link": {
@@ -223,7 +232,7 @@
     ]
   },
   {
-    "id": "c000045",
+    "id": "c000046",
     "elType": "container",
     "isInner": false,
     "settings": {
@@ -232,7 +241,7 @@
     },
     "elements": [
       {
-        "id": "w000044",
+        "id": "w000045",
         "elType": "widget",
         "widgetType": "scorpion-footer",
         "isInner": false,
@@ -241,7 +250,7 @@
           "tagline": "Progressive trance · Brasil",
           "links": [
             {
-              "_id": "r000041",
+              "_id": "r000042",
               "label": "Instagram",
               "link": {
                 "url": "https://www.instagram.com/scorpion_live/",
@@ -250,7 +259,7 @@
               }
             },
             {
-              "_id": "r000042",
+              "_id": "r000043",
               "label": "YouTube",
               "link": {
                 "url": "https://www.youtube.com/@scorpion_live",
@@ -259,7 +268,7 @@
               }
             },
             {
-              "_id": "r000043",
+              "_id": "r000044",
               "label": "Voltar ao site",
               "link": {
                 "url": "/",

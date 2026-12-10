@@ -1830,13 +1830,17 @@ body.elementor-template-canvas {
 /* ---------- Seções fora da tela ----------
    O navegador pula estilo, layout e pintura das seções longe da tela; no
    celular isso tirou as tarefas longas da rolagem (plano 004, etapa 6).
-   "auto 900px" guarda a altura real depois da primeira vez. A seção com a
-   barra rápida fica de fora: a contenção prenderia o position: fixed. Os
-   filhos que passam da seção (estrelas, foto do live) já são recortados
-   por um pai com overflow: hidden. */
+   "auto" guarda a altura real desde a primeira pintura; o motion.js só põe
+   sc-lazy depois da carga, para a âncora (/#live) não ser posicionada com
+   alturas estimadas. A seção com a barra rápida fica de fora: a contenção
+   prenderia o position: fixed. Os filhos que passam da seção (estrelas,
+   foto do live) já são recortados por um pai com overflow: hidden. */
 .e-con.sc-sec:not(:has(.sc-quickbar)) {
-	content-visibility: auto;
 	contain-intrinsic-size: auto 900px;
+}
+
+.sc-lazy .e-con.sc-sec:not(:has(.sc-quickbar)) {
+	content-visibility: auto;
 }
 
 /* ---------- Barra superior (press kit) ---------- */

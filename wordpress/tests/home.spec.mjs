@@ -37,10 +37,15 @@ test('home segue a ordem da D2, com âncoras, um h1 e sem rolagem lateral', asyn
   expect(requests.filter((url) => /youtube(-nocookie)?\.com\/embed/.test(url))).toEqual([]);
   expect(await page.evaluate(() => document.fonts.check('900 40px Archivo') && document.fonts.check('12px "JetBrains Mono"'))).toBe(true);
 
-  // Conteúdo real e estados vazios (sem datas nem produtos publicados).
+  // Conteúdo real e estado vazio da agenda (sem datas publicadas).
   await expect(page.locator('.sc-tracks tbody tr')).toHaveCount(5);
   await expect(page.locator('.sc-dates__empty')).toBeVisible();
-  await expect(page.locator('.sc-merch__empty')).toBeVisible();
+  // Merch: três produtos do catálogo da loja (seed "shop"), com preço e link para o produto.
+  await expect(page.locator('.sc-merch__card')).toHaveCount(3);
+  for (const card of await page.locator('.sc-merch__card').all()) {
+    await expect(card).toContainText('R$');
+    await expect(card.locator('a.sc-merch__name')).toHaveAttribute('href', /\/produto\//);
+  }
   expect(errors).toEqual([]);
   // Na captura de página inteira, imagens com loading="lazy" fora da tela ficam vazias: carrega todas antes.
   await page.evaluate(async () => {

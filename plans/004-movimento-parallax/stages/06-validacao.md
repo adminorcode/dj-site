@@ -54,7 +54,10 @@ hero animando fora da tela.
    cada 40 ms em qualquer ponto da página.
 3. **`content-visibility: auto` nas seções:** o navegador pula estilo,
    layout e pintura das seções longe da tela (`contain-intrinsic-size: auto
-   900px`). Fica de fora a seção com a barra rápida, porque a contenção
+   900px`), ligado só depois da carga (classe `sc-lazy`, posta pelo
+   `motion.js` junto com o fim da janela de chegada): ligado desde o início,
+   a âncora `/#live` às vezes parava no lugar errado, porque o navegador a
+   posicionava com as alturas estimadas. Fica de fora a seção com a barra rápida, porque a contenção
    prenderia o `position: fixed`. Os filhos que passam da seção (estrelas,
    foto do live) já eram recortados por um pai com `overflow: hidden`.
 4. **Barra rápida sem `backdrop-filter`:** com fundo a 92 % o desfoque
@@ -75,6 +78,15 @@ tela.
 `npm run perf:hero` (AC-05 do 003), na mesma máquina: master (`:8889`) e 004
 (`:8890`) têm tarefas longas só durante a carga (até ~4,6 s) e nenhuma
 depois, nos dois perfis.
+
+## Merge com o `master`
+
+O `master` recebeu a loja do 003 (`c667aa7`) depois que o 004 saiu dele. Os
+conflitos eram acréscimos dos dois lados (tradução, README, STATUS) e
+ficaram os dois. A suíte completa depois do merge (97 passed, 1 failed)
+achou um defeito da junção: no celular, a grade de produtos é um carrossel
+horizontal, e o terceiro cartão, fora da tela na horizontal, nunca entrava.
+Agora, num carrossel, os cartões entram juntos com o primeiro que aparece.
 
 ## Tarefas
 

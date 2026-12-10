@@ -16,8 +16,10 @@ final class Plugin {
 	public static function boot(): void {
 		require_once SCORPION_CORE_DIR . 'includes/class-i18n.php';
 		require_once SCORPION_CORE_DIR . 'includes/class-subscribers.php';
+		require_once SCORPION_CORE_DIR . 'includes/class-shop.php';
 		I18n::boot();
 		Subscribers::boot();
+		Shop::boot();
 		add_action( 'init', array( self::class, 'register_assets' ) );
 		add_action( 'wp_enqueue_scripts', array( self::class, 'enqueue_fonts' ) );
 		add_action( 'wp_head', array( self::class, 'preload_fonts' ), 1 );

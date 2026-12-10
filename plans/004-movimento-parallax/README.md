@@ -220,7 +220,7 @@ valem até revisão.
 [`evidence/etapa5-review.json`](./evidence/etapa5-review.json); etapa 6 em
 [`evidence/etapa6-review.json`](./evidence/etapa6-review.json).  
 **Bloqueio:** nenhum.  
-**Próxima ação:** levar a branch ao `master` quando o usuário pedir.
+**Próxima ação:** nenhuma; o plano está no `master` (merge com a loja do 003).
 
 ## Sugestões de melhoria
 

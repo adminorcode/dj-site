@@ -110,9 +110,10 @@ Verificações de UI: [PLAYWRIGHT.md](./PLAYWRIGHT.md).
   página. A lista de sinal volta para a página no idioma do envio e guarda o
   idioma. Sem rolagem lateral nem palavras partidas de 360 a 1920 px nos dois
   idiomas.
-- [ ] **AC-08** — Loja local: camiseta variável (tamanhos) com estoque; carrinho
+- [x] **AC-08** — Loja local: camiseta variável (tamanhos) com estoque; carrinho
   e checkout concluem um pedido com pagamento offline de teste e frete local
-  configurado; o pedido aparece no admin.
+  configurado; o pedido aparece no admin. Estoque revisto em 2026-12-09: as
+  peças são sob encomenda, sem controle de quantidade; prazo a definir.
 - [ ] **AC-09** — Em volumes limpos (`docker compose down -v` e novo `up`), a
   home e o press kit são recriados a partir de JSON versionado, com o hero e as
   seções presentes, sem montagem manual.
@@ -133,7 +134,7 @@ Verificações de UI: [PLAYWRIGHT.md](./PLAYWRIGHT.md).
 | AC-11 | Widget Live sets, `src/site.js` | `home.spec.mjs`: sem embed antes do clique, embed após o clique, troca pela lista — [etapa 4](./stages/04-home-presskit.md#evidências) | Passou |
 | AC-12 | `includes/class-subscribers.php`, widget Lista de inscrição | `home.spec.mjs`: envio sem consentimento bloqueado, inscrição no painel, CSV — [etapa 4](./stages/04-home-presskit.md#evidências) | Passou |
 | AC-13 | TranslatePress fixado no Dockerfile, `includes/class-i18n.php`, `languages/`, seed `translations`, `seed/i18n/en_US.json` | `i18n.spec.mjs` (dicionário, hreflang, seletor, menu do celular, inscrição em `/en/`) em 1440 e 390; varredura de quebras em 360–1920 — [etapa 4](./stages/04-home-presskit.md#idiomas) | Passou |
-| AC-08 | Seed de produto e configuração WooCommerce | Playwright do fluxo de compra e pedido no admin | Pendente |
+| AC-08 | Seed de produto e configuração WooCommerce | Playwright do fluxo de compra e pedido no admin | Atendido (`tests/shop.spec.mjs`); peças sob encomenda, sem estoque |
 | AC-09 | `seed-content` no init | Log do ciclo `down -v` + `up`, capturas | Pendente |
 | AC-10 | Profiles `migration`, `backup.sh`, `restore.sh` | Ciclo backup → `down -v` → `up` → restore devolveu página e mídia marcadoras — [etapa 1](./stages/01-ambiente-docker.md#evidências) | Passou |
 

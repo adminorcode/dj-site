@@ -6,8 +6,8 @@
 |---|---|---|---|---|
 | 001 | [Portar conteúdo para Strapi](./001-strapi-cms/README.md) | Concluído | Ambiente local integrado validado | N/A |
 | 002 | [Incorporar direção visual do demo 3](./002-direcao-visual-demo-3/README.md) | Cancelado — substituído pelo 003 | Hero implementado no Next vira referência visual do 003 | N/A |
-| 003 | [Migração para WordPress com Elementor](./003-migracao-wordpress-elementor/README.md) | Em andamento | Aprovação da etapa 4 e dos idiomas pt-BR/EN; depois etapa 5: loja | N/A |
-| 004 | [Parallax e movimento nas seções D2](./004-movimento-parallax/README.md) | Concluído | Etapas 1 a 6 concluídas; aguarda merge no `master` | N/A |
+| 003 | [Migração para WordPress com Elementor](./003-migracao-wordpress-elementor/README.md) | Em andamento | Aprovação da etapa 4 e dos idiomas pt-BR/EN; depois etapa 6: validação final | N/A |
+| 004 | [Parallax e movimento nas seções D2](./004-movimento-parallax/README.md) | Concluído | Etapas 1 a 6 concluídas e no `master` | N/A |
 
 ## Etapas do plano 003
 
@@ -17,7 +17,7 @@
 | 003.2 | [Plugin e fundação visual](./003-migracao-wordpress-elementor/stages/02-fundacao.md) | Concluída |
 | 003.3 | [Widget do hero — obrigatório](./003-migracao-wordpress-elementor/stages/03-hero.md) | Concluída |
 | 003.4 | [Home e press kit no Elementor](./003-migracao-wordpress-elementor/stages/04-home-presskit.md) | Concluída, aguardando aprovação |
-| 003.5 | [Loja de camisetas](./003-migracao-wordpress-elementor/stages/05-loja.md) | Não iniciada |
+| 003.5 | [Loja de camisetas](./003-migracao-wordpress-elementor/stages/05-loja.md) | Concluída (peças sob encomenda; prazo a definir) |
 | 003.6 | [Validação final e handoff](./003-migracao-wordpress-elementor/stages/06-validacao.md) | Não iniciada |
 
 Sequência: 003.1 → 003.2 → **003.3 (hero obrigatório)** → 003.4 → 003.6.

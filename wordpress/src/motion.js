@@ -20,8 +20,10 @@ let observer = null;
 // Até pouco depois da carga, quem aparece (âncora, rolagem restaurada na
 // recarga, que o navegador refaz no load) entra sem transição: nada anima
 // sozinho na chegada.
+// No mesmo momento liga o content-visibility das seções (sc-lazy, em
+// site.css): antes disso a âncora seria posicionada com alturas estimadas.
 let settled = false;
-const settle = () => setTimeout(() => { settled = true; }, 500);
+const settle = () => setTimeout(() => { settled = true; document.documentElement.classList.add('sc-lazy'); }, 500);
 if (document.readyState === 'complete') settle();
 else window.addEventListener('load', settle, { once: true });
 
@@ -86,8 +88,16 @@ function start() {
   observer = new IntersectionObserver((records) => {
     records.forEach((record) => {
       if (!record.isIntersecting) return;
-      (settled ? show : showNow)(record.target);
-      observer.unobserve(record.target);
+      // Num carrossel horizontal (produtos no celular), os cartões fora da
+      // tela na horizontal nunca cruzam a viewport: entram junto com o grupo.
+      const parent = record.target.parentElement;
+      const group = parent && parent.scrollWidth > parent.clientWidth + 1
+        ? [...parent.children].filter((child) => child.matches(REVEAL))
+        : [record.target];
+      group.forEach((element) => {
+        (settled ? show : showNow)(element);
+        observer.unobserve(element);
+      });
     });
   }, { threshold: 0.2, rootMargin: '0px 0px -10% 0px' });
   pending.forEach((element) => observer.observe(element));
