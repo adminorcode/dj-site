@@ -1,0 +1,70 @@
+{
+  "schema_version": 2,
+  "summary": "Etapa 6 do plano 004: validação final. Mudanças: cor própria no botão do play (contraste), nebulosa lendo a rolagem no próprio loop e parando fora da tela (sem listener de scroll), script perf:motion, documentação do movimento no README do wordpress/. Suíte completa e varredura de 360 a 1920 px verdes; desktop sem tarefas longas; no celular a 4x, 2 a 4 tarefas de 55 a 95 ms na entrada de seções, acima do limite de 50 ms do AC-11.",
+  "verdict": "approve",
+  "findings": [
+    {
+      "severity": "P3",
+      "file": "wordpress/wp-content/plugins/scorpion-core/assets/css/motion.css",
+      "line": 1,
+      "title": "AC-11: tarefas longas no celular a 4x na entrada de seções",
+      "body": "perf:motion no perfil 390×844 com CPU 4x registra 2 a 4 tarefas de 55 a 95 ms, uma por entrada de seção (Música, Live sets, Sobre), de cálculo de estilo. Sem motion.css ou com reduced motion não há nenhuma; neutralizar separadamente animações, transições, entradas, estrelas, linha de sinal, WebGL ou hover não as elimina. Não é trepidação contínua, mas o limite de 50 ms do AC-11 não é cumprido; a decisão (aceitar, aliviar no celular ou investigar) fica com o usuário."
+    },
+    {
+      "severity": "P3",
+      "file": "wordpress/scripts/motion-performance.mjs",
+      "line": 1,
+      "title": "perf:motion depende de Node e node_modules no host",
+      "body": "Como o perf:hero, o script usa o Chrome do host para ter GPU real. A worktree não tem node_modules próprio; a medição usou uma junção para o node_modules do checkout principal (fora do Git)."
+    }
+  ],
+  "scope": {
+    "base": "534d180 (etapa 5)",
+    "head": "534d180 + working tree (codex/004-movimento-parallax): git diff HEAD -- wordpress sha256 c92eac23f67d3763d16579ae6786c3e635099be913626942541914a11216f816, mais scripts/motion-performance.mjs (novo)",
+    "files": [
+      "wordpress/src/modules/cosmic-webgl.js",
+      "wordpress/wp-content/plugins/scorpion-core/assets/build/cosmic-webgl.js",
+      "wordpress/wp-content/plugins/scorpion-core/assets/css/site.css",
+      "wordpress/scripts/motion-performance.mjs",
+      "wordpress/package.json",
+      "wordpress/README.md"
+    ]
+  },
+  "checks": [
+    {
+      "cwd": "wordpress",
+      "argv": ["npm", "run", "test:ui"],
+      "status": "passed",
+      "evidence": "92 passed, 9 skipped (desktop, mobile e firefox para motion.spec), 6,9 min."
+    },
+    {
+      "cwd": "wordpress",
+      "argv": ["docker", "compose", "--profile", "tools", "run", "--rm", "node", "npx", "playwright", "test", "-c", ".local/debug/debug.config.mjs", "--project", "desktop"],
+      "status": "passed",
+      "evidence": "Varredura de 360, 390, 768, 1024, 1440 e 1920 px em / e /en/, rolando a página inteira: sem rolagem lateral e sem título vazando da caixa."
+    },
+    {
+      "cwd": "wordpress",
+      "argv": ["node", "scripts/motion-performance.mjs", "http://192.168.0.241:8890/"],
+      "status": "passed",
+      "evidence": "Executado; desktop: 0 tarefas longas, CLS 0, 0 listeners. Celular 4x: maior tarefa 70 ms, CLS 0, 0 listeners (limite de tarefas não cumprido, ver P3). Saída em evidence/performance.json."
+    },
+    {
+      "cwd": "wordpress",
+      "argv": ["node", "scripts/hero-performance.mjs", "URL"],
+      "status": "passed",
+      "evidence": "Master (localhost:8889/) e 004 (:8890/): tarefas longas só durante a carga, até ~4,6 s, e nenhuma depois, nos dois perfis."
+    },
+    {
+      "cwd": "wordpress",
+      "argv": ["sh", "-c", "gzip -c wp-content/plugins/scorpion-core/assets/build/motion.js | wc -c"],
+      "status": "passed",
+      "evidence": "1076 bytes (limite 3 KB)."
+    }
+  ],
+  "limitations": [
+    "Sem vídeo final: o usuário aprovou conferindo o site na rede local.",
+    "Os experimentos de desempenho usaram uma cópia do script em .local/debug, fora do Git."
+  ],
+  "blockers": []
+}

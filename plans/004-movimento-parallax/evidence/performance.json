@@ -1,0 +1,64 @@
+{
+  "url": "http://192.168.0.241:8890/",
+  "date": "2026-12-10T03:59:24.271Z",
+  "limits": {
+    "longTaskMs": 50,
+    "cls": 0.01,
+    "scrollListeners": 0
+  },
+  "profiles": [
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "cpu": 4,
+      "mobile": true,
+      "tasks": [
+        {
+          "start": 6364,
+          "duration": 70
+        },
+        {
+          "start": 6969,
+          "duration": 59
+        },
+        {
+          "start": 7037,
+          "duration": 63
+        },
+        {
+          "start": 8052,
+          "duration": 59
+        }
+      ],
+      "cls": 0,
+      "motion": true,
+      "nebula": 1,
+      "longestTaskMs": 70,
+      "scrollListeners": {
+        "plugin": 0,
+        "other": 0,
+        "details": []
+      },
+      "pass": false
+    },
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "cpu": 1,
+      "mobile": false,
+      "tasks": [],
+      "cls": 0,
+      "motion": true,
+      "nebula": 1,
+      "longestTaskMs": 0,
+      "scrollListeners": {
+        "plugin": 0,
+        "other": 0,
+        "details": []
+      },
+      "pass": true
+    }
+  ]
+}

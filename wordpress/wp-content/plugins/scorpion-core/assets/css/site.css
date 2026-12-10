@@ -788,6 +788,9 @@ body.elementor-template-canvas {
 	min-height: 72px;
 	padding: 0 32px;
 	background: var(--sc-lime);
+	/* Cor própria: o .sc-sec a { color: inherit } vence a do link e deixava o
+	   texto claro sobre o limão. */
+	color: var(--sc-abyss);
 	font-family: var(--sc-mono);
 	font-size: 14px;
 	letter-spacing: 0.08em;

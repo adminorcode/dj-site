@@ -138,7 +138,7 @@ Verificações de UI: [PLAYWRIGHT.md](./PLAYWRIGHT.md).
   - **Código:** sem `scroll` listener e sem erros no console.
   - **Layout:** sem rolagem lateral nem palavra partida de 360 a 1920 px nos
     dois idiomas.
-- [ ] **AC-12** — **Navegador sem *scroll-driven animations*.** Nos navegadores
+- [x] **AC-12** — **Navegador sem *scroll-driven animations*.** Nos navegadores
   que não suportam `animation-timeline: view()`:
   - o parallax, a linha de sinal e a saída do hero ficam estáticos;
   - as entradas (AC-08) e as microinterações (AC-09) continuam funcionando;
@@ -169,8 +169,8 @@ e deixar a suíte completa para a validação final.
 | AC-08 | `data-sc-reveal` nos widgets, `motion.js`, `motion.css` | `motion.spec.mjs`: `.is-in` após rolar; todos com opacidade 1 ao fim; nada escondido na primeira dobra | Passou na etapa 4 ([evidências](./stages/04-entradas.md#evidências)) |
 | AC-09 | `Base::waveform()`, `site.js` (`switchTo`), `motion.css` | `motion.spec.mjs` + `home.spec.mjs` (live sets) verdes | Passou na etapa 5 ([evidências](./stages/05-microinteracoes.md#evidências)) |
 | AC-10 | `class-cosmic-hero.php`, `src/cosmic-hero.js`, `cosmic-hero.css`, `languages/` | `hero.spec.mjs`: botão, `aria-pressed`, `animation-play-state`, teclado, rótulo em `/en/` | Passou na etapa 5 ([evidências](./stages/05-microinteracoes.md#evidências)) |
-| AC-11 | `scripts/motion-performance.mjs` | JSON em `evidence/` com tarefas longas e CLS; `home.spec.mjs`, `i18n.spec.mjs` e `foundation.spec.mjs` verdes | Pendente |
-| AC-12 | `@supports` em `motion.css` | `motion.spec.mjs` no projeto `firefox` | Pendente |
+| AC-11 | `scripts/motion-performance.mjs` | JSON em `evidence/` com tarefas longas e CLS; `home.spec.mjs`, `i18n.spec.mjs` e `foundation.spec.mjs` verdes | Parcial: desktop, CLS, listeners, peso e suíte passam; celular a 4x tem tarefas de 55–95 ms na entrada de seções ([etapa 6](./stages/06-validacao.md#desempenho)) |
+| AC-12 | `@supports` em `motion.css` | `motion.spec.mjs` no projeto `firefox` | Passou (suíte completa da [etapa 6](./stages/06-validacao.md#evidências)) |
 | AC-13 | Guardas de editor em `motion.js` | `editor.spec.mjs`: preview sem `sc-motion`, 1 `.sc-signal-line` por seção após 5 edições | Preview sem `sc-motion` passou na etapa 1; camadas na etapa 2 |
 
 Validações do perfil `.specdev/project.json` cobrem o Next/Strapi e não se
@@ -208,7 +208,7 @@ aprovar a intensidade do parallax antes das entradas.
 
 ## Retomada
 
-**Último passo concluído:** etapa 5 (microinterações e pausa do ticker), 2026-12-10. A intensidade do
+**Último passo concluído:** etapa 6 (validação), 2026-12-10; o usuário aprovou as etapas 4 e 5 no site. A intensidade do
 parallax foi aprovada em 2026-12-09 após dois aumentos. Worktree
 `.claude/worktrees/004-movimento-parallax`, com a stack própria `scorpion-004`
 em `http://192.168.0.241:8890` (rede local). As sugestões de D-01 a D-03
@@ -217,10 +217,12 @@ valem até revisão.
 [`evidence/etapa2-review.json`](./evidence/etapa2-review.json); etapa 3 em
 [`evidence/etapa3-review.json`](./evidence/etapa3-review.json); etapa 4 em
 [`evidence/etapa4-review.json`](./evidence/etapa4-review.json); etapa 5 em
-[`evidence/etapa5-review.json`](./evidence/etapa5-review.json).  
+[`evidence/etapa5-review.json`](./evidence/etapa5-review.json); etapa 6 em
+[`evidence/etapa6-review.json`](./evidence/etapa6-review.json).  
 **Bloqueio:** nenhum.  
-**Próxima ação:** etapa 6 (validação e desempenho). Nela, medir no AC-11 a
-nebulosa do hero, que agora redesenha a cada quadro durante a rolagem.
+**Próxima ação:** decisão do usuário sobre o AC-11 no celular (aceitar as
+tarefas de 55–95 ms na entrada de seções a CPU 4x, aliviar efeitos no celular
+ou investigar mais). Depois, levar a branch ao `master`.
 
 ## Sugestões de melhoria
 

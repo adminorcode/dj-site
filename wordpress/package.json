@@ -17,7 +17,8 @@
     "container:watch": "node scripts/build-assets.mjs --watch",
     "container:test": "playwright test",
     "pages:build": "node scripts/build-pages.mjs",
-    "perf:hero": "node scripts/hero-performance.mjs"
+    "perf:hero": "node scripts/hero-performance.mjs",
+    "perf:motion": "node scripts/motion-performance.mjs"
   },
   "devDependencies": {
     "@fontsource-variable/archivo": "5.3.1",
