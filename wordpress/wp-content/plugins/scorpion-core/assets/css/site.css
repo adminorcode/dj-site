@@ -1795,9 +1795,9 @@ body.elementor-template-canvas {
 		display: grid;
 		grid-auto-flow: column;
 		grid-auto-columns: 1fr;
-		background: rgba(2, 6, 9, 0.92);
-		-webkit-backdrop-filter: blur(10px);
-		backdrop-filter: blur(10px);
+		/* Sem backdrop-filter: com 92 % de opacidade o desfoque quase não
+		   aparecia, e a barra fixa o recalculava a cada quadro da rolagem. */
+		background: rgba(2, 6, 9, 0.94);
 		border: 1px solid rgba(0, 229, 255, 0.35);
 		transition: transform 0.3s ease, opacity 0.3s ease;
 	}
@@ -1825,6 +1825,18 @@ body.elementor-template-canvas {
 		position: static;
 		margin: 0;
 	}
+}
+
+/* ---------- Seções fora da tela ----------
+   O navegador pula estilo, layout e pintura das seções longe da tela; no
+   celular isso tirou as tarefas longas da rolagem (plano 004, etapa 6).
+   "auto 900px" guarda a altura real depois da primeira vez. A seção com a
+   barra rápida fica de fora: a contenção prenderia o position: fixed. Os
+   filhos que passam da seção (estrelas, foto do live) já são recortados
+   por um pai com overflow: hidden. */
+.e-con.sc-sec:not(:has(.sc-quickbar)) {
+	content-visibility: auto;
+	contain-intrinsic-size: auto 900px;
 }
 
 /* ---------- Barra superior (press kit) ---------- */

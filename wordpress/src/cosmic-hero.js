@@ -15,6 +15,7 @@ function starField(canvas) {
   let frame = 0;
   let last = 0;
   let stars = [];
+  let onscreen = true;
   const pointer = { x: 0, y: 0 };
 
   const resize = () => {
@@ -28,7 +29,7 @@ function starField(canvas) {
     stars = Array.from({ length: count }, () => ({ x: Math.random() * width, y: Math.random() * height, depth: 0.3 + Math.random() * 0.7, phase: Math.random() * 6.28 }));
   };
   const draw = (time) => {
-    if (document.hidden || reducedMotion.matches) return;
+    if (document.hidden || reducedMotion.matches || !onscreen) return;
     if (!canvas.isConnected) { dispose(); return; }
     if (time - last > 40) {
       context.clearRect(0, 0, width, height);
@@ -47,12 +48,17 @@ function starField(canvas) {
   const update = () => {
     cancelAnimationFrame(frame);
     context.clearRect(0, 0, width, height);
-    if (!reducedMotion.matches && !document.hidden) frame = requestAnimationFrame(draw);
+    if (!reducedMotion.matches && !document.hidden && onscreen) frame = requestAnimationFrame(draw);
   };
+  // Fora da tela não desenha: o loop parava só com a aba oculta.
+  const observer = 'IntersectionObserver' in window
+    ? new IntersectionObserver(([entry]) => { onscreen = entry.isIntersecting; update(); })
+    : null;
   const move = (event) => { pointer.x = (event.clientX / window.innerWidth) * 2 - 1; pointer.y = (event.clientY / window.innerHeight) * 2 - 1; };
 
   resize();
   update();
+  observer?.observe(canvas);
   window.addEventListener('resize', resize);
   window.addEventListener('mousemove', move, { passive: true });
   document.addEventListener('visibilitychange', update);
@@ -60,6 +66,7 @@ function starField(canvas) {
 
   function dispose() {
     cancelAnimationFrame(frame);
+    observer?.disconnect();
     window.removeEventListener('resize', resize);
     window.removeEventListener('mousemove', move);
     document.removeEventListener('visibilitychange', update);
@@ -150,6 +157,16 @@ function ticker(hero) {
   };
 }
 
+// Hero fora da tela: a classe isOffscreen pausa as animações infinitas em
+// CSS (onda do botão e letreiro), que recalculavam estilo a cada quadro
+// durante a rolagem do resto da página.
+function offscreen(hero) {
+  if (!('IntersectionObserver' in window)) return () => {};
+  const observer = new IntersectionObserver(([entry]) => hero.classList.toggle('isOffscreen', !entry.isIntersecting));
+  observer.observe(hero);
+  return () => { observer.disconnect(); hero.classList.remove('isOffscreen'); };
+}
+
 function sweep() {
   for (const [element, dispose] of instances) {
     if (!element.isConnected) { dispose(); instances.delete(element); }
@@ -161,7 +178,7 @@ function mount(element) {
   instances.get(element)?.();
   const hero = element.querySelector('.cosmicHero');
   if (!hero) { instances.delete(element); return; }
-  const parts = [menu(hero), nebula(hero), ticker(hero)];
+  const parts = [menu(hero), nebula(hero), ticker(hero), offscreen(hero)];
   const canvas = hero.querySelector('.starCanvas');
   if (canvas) parts.push(starField(canvas));
   element.dataset.scorpionReady = 'true';

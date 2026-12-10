@@ -1,7 +1,7 @@
 # 004 — Parallax e movimento nas seções D2
 
 **Branch:** `codex/004-movimento-parallax`, a partir de `master`, em worktree  
-**Status:** Em andamento  
+**Status:** Concluído  
 **Prioridade:** não definida  
 **Dependências:** plano 003, etapas 1 a 4 (plugin `scorpion-core`, widgets D2,
 seed da home e do press kit, testes Playwright contra a porta 8889)  
@@ -127,7 +127,7 @@ Verificações de UI: [PLAYWRIGHT.md](./PLAYWRIGHT.md).
     com `aria-pressed` e rótulo traduzido em pt-BR e EN.
   - O ticker também pausa enquanto o ponteiro ou o foco estão nele.
   - Com reduced motion, o ticker continua parado e o botão fica oculto.
-- [ ] **AC-11** — **Desempenho e estabilidade.**
+- [x] **AC-11** — **Desempenho e estabilidade.**
   - **Rolagem da home de ponta a ponta** (Chrome do host, CPU 4x, 390×844):
     nenhuma tarefa longa acima de 50 ms depois da inicialização e
     deslocamento acumulado de layout (CLS) abaixo de 0,01.
@@ -169,7 +169,7 @@ e deixar a suíte completa para a validação final.
 | AC-08 | `data-sc-reveal` nos widgets, `motion.js`, `motion.css` | `motion.spec.mjs`: `.is-in` após rolar; todos com opacidade 1 ao fim; nada escondido na primeira dobra | Passou na etapa 4 ([evidências](./stages/04-entradas.md#evidências)) |
 | AC-09 | `Base::waveform()`, `site.js` (`switchTo`), `motion.css` | `motion.spec.mjs` + `home.spec.mjs` (live sets) verdes | Passou na etapa 5 ([evidências](./stages/05-microinteracoes.md#evidências)) |
 | AC-10 | `class-cosmic-hero.php`, `src/cosmic-hero.js`, `cosmic-hero.css`, `languages/` | `hero.spec.mjs`: botão, `aria-pressed`, `animation-play-state`, teclado, rótulo em `/en/` | Passou na etapa 5 ([evidências](./stages/05-microinteracoes.md#evidências)) |
-| AC-11 | `scripts/motion-performance.mjs` | JSON em `evidence/` com tarefas longas e CLS; `home.spec.mjs`, `i18n.spec.mjs` e `foundation.spec.mjs` verdes | Parcial: desktop, CLS, listeners, peso e suíte passam; celular a 4x tem tarefas de 55–95 ms na entrada de seções ([etapa 6](./stages/06-validacao.md#desempenho)) |
+| AC-11 | `scripts/motion-performance.mjs` | JSON em `evidence/` com tarefas longas e CLS; `home.spec.mjs`, `i18n.spec.mjs` e `foundation.spec.mjs` verdes | Passou: 0 tarefas longas no desktop e no celular a 4x, CLS 0, 0 listeners ([etapa 6](./stages/06-validacao.md#desempenho)) |
 | AC-12 | `@supports` em `motion.css` | `motion.spec.mjs` no projeto `firefox` | Passou (suíte completa da [etapa 6](./stages/06-validacao.md#evidências)) |
 | AC-13 | Guardas de editor em `motion.js` | `editor.spec.mjs`: preview sem `sc-motion`, 1 `.sc-signal-line` por seção após 5 edições | Preview sem `sc-motion` passou na etapa 1; camadas na etapa 2 |
 
@@ -220,9 +220,7 @@ valem até revisão.
 [`evidence/etapa5-review.json`](./evidence/etapa5-review.json); etapa 6 em
 [`evidence/etapa6-review.json`](./evidence/etapa6-review.json).  
 **Bloqueio:** nenhum.  
-**Próxima ação:** decisão do usuário sobre o AC-11 no celular (aceitar as
-tarefas de 55–95 ms na entrada de seções a CPU 4x, aliviar efeitos no celular
-ou investigar mais). Depois, levar a branch ao `master`.
+**Próxima ação:** levar a branch ao `master` quando o usuário pedir.
 
 ## Sugestões de melhoria
 

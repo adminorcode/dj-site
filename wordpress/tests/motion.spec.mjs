@@ -328,7 +328,12 @@ test('entradas acontecem uma vez e terminam visíveis', async ({ page }) => {
   // Uma vez só: voltar ao topo não esconde de novo.
   await scrollTo(page, 0);
   expect(await waiting.count()).toBe(0);
-  await expect.poll(async () => (await revealOpacities(page)).every((opacity) => opacity === '1')).toBe(true);
+  // Seções longe da tela ficam com content-visibility: auto e congelam a
+  // transição até voltarem; por isso a conferência é seção a seção, na tela.
+  for (let y = 0; y < height; y += viewport * 0.6) {
+    await scrollTo(page, y);
+    await expect.poll(async () => (await revealOpacities(page, true)).every((opacity) => opacity === '1'), `y=${y}`).toBe(true);
+  }
 
   // Cabeçalhos: marcador aceso, título sem máscara e rótulo inteiro.
   const head = page.locator('.sc-head[data-sc-reveal]').first();

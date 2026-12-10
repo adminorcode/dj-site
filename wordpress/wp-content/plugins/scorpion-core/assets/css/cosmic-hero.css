@@ -175,7 +175,9 @@
 .tickerTrack span { display: inline-block; }
 .cosmicTicker.isPaused .tickerTrack,
 .cosmicTicker:hover .tickerTrack,
-.cosmicTicker:focus-within .tickerTrack { animation-play-state: paused; }
+.cosmicTicker:focus-within .tickerTrack,
+.isOffscreen .tickerTrack,
+.isOffscreen .cosmicButton::after { animation-play-state: paused; }
 
 /* Pausa do letreiro: 32 × 32 px, à direita, sobre a faixa. */
 .tickerToggle {
