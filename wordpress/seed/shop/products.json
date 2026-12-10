@@ -1,0 +1,385 @@
+{
+  "price": "80",
+  "attributes": {
+    "tamanho": {
+      "name": "Tamanho",
+      "terms": {
+        "p": "P",
+        "m": "M",
+        "g": "G",
+        "gg": "GG"
+      },
+      "en": {
+        "name": "Size",
+        "terms": {
+          "p": "S",
+          "m": "M",
+          "g": "L",
+          "gg": "XL"
+        }
+      }
+    },
+    "estampa": {
+      "name": "Estampa",
+      "terms": {
+        "escuro": "Escorpião escuro",
+        "claro": "Escorpião claro"
+      },
+      "en": {
+        "name": "Print",
+        "terms": {
+          "escuro": "Dark scorpion",
+          "claro": "Light scorpion"
+        }
+      }
+    }
+  },
+  "categories": {
+    "unissex": {
+      "name": "Unissex",
+      "en": "Unisex"
+    },
+    "masculina": {
+      "name": "Masculina",
+      "en": "Men"
+    },
+    "feminina": {
+      "name": "Feminina",
+      "en": "Women"
+    },
+    "unissex-camiseta-oversized": {
+      "name": "Camiseta Oversized",
+      "parent": "unissex",
+      "en": "Oversized T-shirt"
+    },
+    "masculina-camiseta": {
+      "name": "Camiseta",
+      "parent": "masculina",
+      "en": "T-shirt"
+    },
+    "masculina-regata-oversized": {
+      "name": "Regata Oversized",
+      "parent": "masculina",
+      "en": "Oversized tank"
+    },
+    "masculina-regata": {
+      "name": "Regata",
+      "parent": "masculina",
+      "en": "Tank top"
+    },
+    "feminina-cropped": {
+      "name": "Cropped",
+      "parent": "feminina",
+      "en": "Crop top"
+    },
+    "feminina-cropped-regata": {
+      "name": "Cropped Regata",
+      "parent": "feminina",
+      "en": "Cropped tank"
+    },
+    "feminina-cropped-alcinha": {
+      "name": "Cropped Alcinha",
+      "parent": "feminina",
+      "en": "Cropped cami"
+    },
+    "bandeiras": {
+      "name": "Bandeiras",
+      "en": "Flags"
+    },
+    "bags": {
+      "name": "Bags",
+      "en": "Bags"
+    }
+  },
+  "products": [
+    {
+      "sku": "SCP-CAM-OVS-PRETA",
+      "name": "Camiseta Oversized Preta Scorpion",
+      "category": "unissex-camiseta-oversized",
+      "description": "Camiseta oversized unissex preta, logo Scorpion na frente e escorpião nas costas.",
+      "images": [
+        "camiseta-oversized-preta-frente",
+        "camiseta-oversized-preta-frente-2",
+        "camiseta-oversized-preta-costas-escuro",
+        "camiseta-oversized-preta-costas-claro"
+      ],
+      "prints": {
+        "escuro": "camiseta-oversized-preta-costas-escuro",
+        "claro": "camiseta-oversized-preta-costas-claro"
+      },
+      "en": {
+        "name": "Scorpion Black Oversized T-shirt",
+        "description": "Black unisex oversized T-shirt with the Scorpion logo on the front and the scorpion on the back."
+      }
+    },
+    {
+      "sku": "SCP-CAM-OVS-BRANCA",
+      "name": "Camiseta Oversized Branca Scorpion",
+      "category": "unissex-camiseta-oversized",
+      "description": "Camiseta oversized unissex branca, logo Scorpion na frente e escorpião nas costas.",
+      "images": [
+        "camiseta-oversized-branca-frente",
+        "camiseta-oversized-branca-frente-2",
+        "camiseta-oversized-branca-costas-escuro",
+        "camiseta-oversized-branca-costas-claro"
+      ],
+      "prints": {
+        "escuro": "camiseta-oversized-branca-costas-escuro",
+        "claro": "camiseta-oversized-branca-costas-claro"
+      },
+      "en": {
+        "name": "Scorpion White Oversized T-shirt",
+        "description": "White unisex oversized T-shirt with the Scorpion logo on the front and the scorpion on the back."
+      }
+    },
+    {
+      "sku": "SCP-CAM-M-PRETA",
+      "name": "Camiseta Masculina Preta Scorpion",
+      "category": "masculina-camiseta",
+      "description": "Camiseta masculina preta, logo Scorpion na frente e escorpião nas costas.",
+      "images": [
+        "camiseta-preta-frente",
+        "camiseta-preta-costas-escuro",
+        "camiseta-preta-costas-claro"
+      ],
+      "prints": {
+        "escuro": "camiseta-preta-costas-escuro",
+        "claro": "camiseta-preta-costas-claro"
+      },
+      "en": {
+        "name": "Scorpion Men's Black T-shirt",
+        "description": "Men's black T-shirt with the Scorpion logo on the front and the scorpion on the back."
+      }
+    },
+    {
+      "sku": "SCP-CAM-M-BRANCA",
+      "name": "Camiseta Masculina Branca Scorpion",
+      "category": "masculina-camiseta",
+      "description": "Camiseta masculina branca, logo Scorpion na frente e escorpião nas costas.",
+      "images": [
+        "camiseta-branca-frente",
+        "camiseta-branca-costas-escuro",
+        "camiseta-branca-costas-claro"
+      ],
+      "prints": {
+        "escuro": "camiseta-branca-costas-escuro",
+        "claro": "camiseta-branca-costas-claro"
+      },
+      "en": {
+        "name": "Scorpion Men's White T-shirt",
+        "description": "Men's white T-shirt with the Scorpion logo on the front and the scorpion on the back."
+      }
+    },
+    {
+      "sku": "SCP-REG-OVS-PRETA",
+      "name": "Regata Oversized Preta Scorpion",
+      "category": "masculina-regata-oversized",
+      "description": "Regata oversized masculina preta, logo Scorpion na frente e escorpião nas costas.",
+      "images": [
+        "regata-oversized-preta-frente",
+        "regata-oversized-preta-costas-escuro",
+        "regata-oversized-preta-costas-claro"
+      ],
+      "prints": {
+        "escuro": "regata-oversized-preta-costas-escuro",
+        "claro": "regata-oversized-preta-costas-claro"
+      },
+      "en": {
+        "name": "Scorpion Black Oversized Tank",
+        "description": "Men's black oversized tank with the Scorpion logo on the front and the scorpion on the back."
+      }
+    },
+    {
+      "sku": "SCP-REG-OVS-BRANCA",
+      "name": "Regata Oversized Branca Scorpion",
+      "category": "masculina-regata-oversized",
+      "description": "Regata oversized masculina branca, logo Scorpion na frente e escorpião nas costas.",
+      "images": [
+        "regata-oversized-branca-frente",
+        "regata-oversized-branca-costas-escuro",
+        "regata-oversized-branca-costas-claro"
+      ],
+      "prints": {
+        "escuro": "regata-oversized-branca-costas-escuro",
+        "claro": "regata-oversized-branca-costas-claro"
+      },
+      "en": {
+        "name": "Scorpion White Oversized Tank",
+        "description": "Men's white oversized tank with the Scorpion logo on the front and the scorpion on the back."
+      }
+    },
+    {
+      "sku": "SCP-REG-M-PRETA",
+      "name": "Regata Masculina Preta Scorpion",
+      "category": "masculina-regata",
+      "description": "Regata masculina preta, logo Scorpion na frente e escorpião nas costas.",
+      "images": [
+        "regata-preta-frente",
+        "regata-preta-costas-escuro",
+        "regata-preta-costas-claro"
+      ],
+      "prints": {
+        "escuro": "regata-preta-costas-escuro",
+        "claro": "regata-preta-costas-claro"
+      },
+      "en": {
+        "name": "Scorpion Men's Black Tank Top",
+        "description": "Men's black tank top with the Scorpion logo on the front and the scorpion on the back."
+      }
+    },
+    {
+      "sku": "SCP-REG-M-BRANCA",
+      "name": "Regata Masculina Branca Scorpion",
+      "category": "masculina-regata",
+      "description": "Regata masculina branca, logo Scorpion na frente e escorpião nas costas.",
+      "images": [
+        "regata-branca-frente",
+        "regata-branca-costas-escuro",
+        "regata-branca-costas-claro"
+      ],
+      "prints": {
+        "escuro": "regata-branca-costas-escuro",
+        "claro": "regata-branca-costas-claro"
+      },
+      "en": {
+        "name": "Scorpion Men's White Tank Top",
+        "description": "Men's white tank top with the Scorpion logo on the front and the scorpion on the back."
+      }
+    },
+    {
+      "sku": "SCP-CROP-PRETO",
+      "name": "Cropped Preto Scorpion",
+      "category": "feminina-cropped",
+      "description": "Cropped feminino preto, logo Scorpion na frente e escorpião nas costas.",
+      "images": [
+        "cropped-preto-frente",
+        "cropped-preto-costas-escuro",
+        "cropped-preto-costas-claro"
+      ],
+      "prints": {
+        "escuro": "cropped-preto-costas-escuro",
+        "claro": "cropped-preto-costas-claro"
+      },
+      "en": {
+        "name": "Scorpion Black Crop Top",
+        "description": "Women's black crop top with the Scorpion logo on the front and the scorpion on the back."
+      }
+    },
+    {
+      "sku": "SCP-CROP-BRANCO",
+      "name": "Cropped Branco Scorpion",
+      "category": "feminina-cropped",
+      "description": "Cropped feminino branco, logo Scorpion na frente e escorpião nas costas.",
+      "images": [
+        "cropped-branco-frente",
+        "cropped-branco-costas-escuro",
+        "cropped-branco-costas-claro"
+      ],
+      "prints": {
+        "escuro": "cropped-branco-costas-escuro",
+        "claro": "cropped-branco-costas-claro"
+      },
+      "en": {
+        "name": "Scorpion White Crop Top",
+        "description": "Women's white crop top with the Scorpion logo on the front and the scorpion on the back."
+      }
+    },
+    {
+      "sku": "SCP-CROP-REG-PRETO",
+      "name": "Cropped Regata Preto Scorpion",
+      "category": "feminina-cropped-regata",
+      "description": "Cropped regata feminino preto, logo Scorpion na frente e escorpião nas costas.",
+      "images": [
+        "cropped-regata-preto-frente",
+        "cropped-regata-preto-costas-escuro",
+        "cropped-regata-preto-costas-claro"
+      ],
+      "prints": {
+        "escuro": "cropped-regata-preto-costas-escuro",
+        "claro": "cropped-regata-preto-costas-claro"
+      },
+      "en": {
+        "name": "Scorpion Black Cropped Tank",
+        "description": "Women's black cropped tank with the Scorpion logo on the front and the scorpion on the back."
+      }
+    },
+    {
+      "sku": "SCP-CROP-REG-BRANCO",
+      "name": "Cropped Regata Branco Scorpion",
+      "category": "feminina-cropped-regata",
+      "description": "Cropped regata feminino branco, logo Scorpion na frente e escorpião nas costas.",
+      "images": [
+        "cropped-regata-branco-frente",
+        "cropped-regata-branco-costas-escuro",
+        "cropped-regata-branco-costas-claro"
+      ],
+      "prints": {
+        "escuro": "cropped-regata-branco-costas-escuro",
+        "claro": "cropped-regata-branco-costas-claro"
+      },
+      "en": {
+        "name": "Scorpion White Cropped Tank",
+        "description": "Women's white cropped tank with the Scorpion logo on the front and the scorpion on the back."
+      }
+    },
+    {
+      "sku": "SCP-CROP-ALC-OFFWHITE",
+      "name": "Cropped Alcinha Off-White Scorpion",
+      "category": "feminina-cropped-alcinha",
+      "description": "Cropped de alcinha feminino off-white, logo Scorpion na frente.",
+      "images": [
+        "cropped-alcinha-off-white-frente",
+        "cropped-alcinha-off-white-costas"
+      ],
+      "en": {
+        "name": "Scorpion Off-White Cropped Cami",
+        "description": "Women's off-white cropped cami with the Scorpion logo on the front."
+      }
+    },
+    {
+      "sku": "SCP-CROP-ALC-PRETO",
+      "name": "Cropped Alcinha Preto Scorpion",
+      "category": "feminina-cropped-alcinha",
+      "description": "Cropped de alcinha feminino preto, logo Scorpion na frente.",
+      "images": [
+        "cropped-alcinha-preto-frente",
+        "cropped-alcinha-preto-costas"
+      ],
+      "en": {
+        "name": "Scorpion Black Cropped Cami",
+        "description": "Women's black cropped cami with the Scorpion logo on the front."
+      }
+    },
+    {
+      "sku": "SCP-BANDEIRA",
+      "name": "Bandeira Scorpion",
+      "category": "bandeiras",
+      "description": "Bandeira Scorpion com arte de galáxia e logo.",
+      "images": [
+        "bandeira-scorpion",
+        "bandeira-scorpion-foto-1",
+        "bandeira-scorpion-foto-2",
+        "bandeira-scorpion-foto-3"
+      ],
+      "simple": true,
+      "en": {
+        "name": "Scorpion Flag",
+        "description": "Scorpion flag with galaxy artwork and logo."
+      }
+    },
+    {
+      "sku": "SCP-BAG",
+      "name": "Bag Scorpion",
+      "category": "bags",
+      "description": "Bag transversal preta com logo Scorpion.",
+      "images": [
+        "bag-scorpion"
+      ],
+      "simple": true,
+      "en": {
+        "name": "Scorpion Bag",
+        "description": "Black crossbody bag with the Scorpion logo."
+      }
+    }
+  ]
+}

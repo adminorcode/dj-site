@@ -65,3 +65,11 @@ A saída de `assets/build/` é versionada: rode `assets:build` antes de commitar
 mudanças em `src/`. Resultados e capturas ficam em `.local/` (fora do git).
 
 A página `/scorpion-fixture-hero/` só existe no ambiente local e serve aos testes.
+
+## Loja
+
+Catálogo em `seed/shop/products.json` (fotos em `seed/shop/images/`), gravado
+pelo bloco `shop` do seed: produtos, variações, categorias e preço. Para mudar
+o catálogo, edite o JSON, suba a versão do bloco e rode `npm run pages:build`
+(os textos em inglês vão para o dicionário). Pagamento de teste e frete fixo
+(`shop-checkout`) só existem no ambiente local.

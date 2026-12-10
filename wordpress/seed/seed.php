@@ -251,7 +251,7 @@ $scorpion_seed(
 // conteúdo ainda for o que o seed gravou (hash em `_scorpion_seed_hash`).
 $scorpion_seed(
 	'pages',
-	5,
+	6,
 	static function (): void {
 		$media   = get_option( 'scorpion_seed_media', array() );
 		$resolve = static function ( $value ) use ( &$resolve, $media ) {
@@ -335,7 +335,7 @@ $scorpion_seed(
 // no painel do TranslatePress (status diferente de "não traduzido") é mantida.
 $scorpion_seed(
 	'translations',
-	3,
+	4,
 	static function (): void {
 		if ( ! class_exists( 'TRP_Translate_Press' ) ) {
 			WP_CLI::error( 'TranslatePress inativo: idiomas não configurados.' );
@@ -398,3 +398,275 @@ $scorpion_seed(
 		WP_CLI::log( sprintf( 'TranslatePress: %d de %d textos traduzidos para en_US.', count( $rows ), count( $wanted ) ) );
 	}
 );
+
+// Loja: catálogo das peças oficiais (PDF "Peças Oficiais Site") a partir de
+// seed/shop/products.json, fotos em seed/shop/images/ (recortes do PDF com a
+// estampa das costas já aplicada). Categorias por gênero (Unissex, Masculina,
+// Feminina) com o tipo de peça como subcategoria; Bandeiras e Bags à parte.
+// Roupas são produtos variáveis (Tamanho P–GG × Estampa, quando há estampa nas
+// costas); bandeira e bag são simples. Tudo a R$ 80. O seed é dono do catálogo:
+// subir a versão atualiza os produtos pelo SKU (variações pelos atributos, sem
+// apagar as que já existem, para não quebrar pedidos antigos).
+$scorpion_seed(
+	'shop',
+	1,
+	static function (): void {
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+		require_once ABSPATH . 'wp-admin/includes/media.php';
+		require_once ABSPATH . 'wp-admin/includes/image.php';
+
+		$catalog = json_decode( (string) file_get_contents( __DIR__ . '/shop/products.json' ), true );
+		if ( ! is_array( $catalog ) ) {
+			WP_CLI::error( 'seed/shop/products.json inválido' );
+		}
+		$price = (string) $catalog['price'];
+
+		update_option( 'woocommerce_currency', 'BRL' );
+		update_option( 'woocommerce_currency_pos', 'left_space' );
+		update_option( 'woocommerce_price_thousand_sep', '.' );
+		update_option( 'woocommerce_price_decimal_sep', ',' );
+		update_option( 'woocommerce_price_num_decimals', '2' );
+		update_option( 'woocommerce_default_country', 'BR:SP' );
+
+		// Atributos globais e termos, na ordem do JSON (P, M, G, GG).
+		$attributes = array();
+		foreach ( $catalog['attributes'] as $slug => $attribute ) {
+			$id = wc_attribute_taxonomy_id_by_name( $slug );
+			if ( ! $id ) {
+				$id = wc_create_attribute(
+					array(
+						'name'     => $attribute['name'],
+						'slug'     => $slug,
+						'type'     => 'select',
+						'order_by' => 'menu_order',
+					)
+				);
+				if ( is_wp_error( $id ) ) {
+					WP_CLI::error( "atributo {$slug}: " . $id->get_error_message() );
+				}
+			}
+			$taxonomy = wc_attribute_taxonomy_name( $slug );
+			if ( ! taxonomy_exists( $taxonomy ) ) {
+				register_taxonomy( $taxonomy, array( 'product', 'product_variation' ), array( 'hierarchical' => false, 'show_ui' => false, 'rewrite' => false ) );
+			}
+			$terms = array();
+			$order = 0;
+			foreach ( $attribute['terms'] as $term_slug => $term_name ) {
+				$term = term_exists( $term_slug, $taxonomy );
+				if ( ! $term ) {
+					$term = wp_insert_term( $term_name, $taxonomy, array( 'slug' => $term_slug ) );
+					if ( is_wp_error( $term ) ) {
+						WP_CLI::error( "termo {$term_slug}: " . $term->get_error_message() );
+					}
+				}
+				$term_id = (int) $term['term_id'];
+				update_term_meta( $term_id, 'order', $order++ );
+				$terms[ $term_slug ] = $term_id;
+			}
+			$attributes[ $slug ] = array( 'id' => $id, 'taxonomy' => $taxonomy, 'terms' => $terms );
+		}
+
+		// Categorias: pais antes dos filhos (ordem do JSON).
+		$categories = array();
+		foreach ( $catalog['categories'] as $slug => $category ) {
+			$parent = isset( $category['parent'] ) ? $categories[ $category['parent'] ] : 0;
+			$term   = term_exists( $slug, 'product_cat' );
+			if ( $term ) {
+				wp_update_term( (int) $term['term_id'], 'product_cat', array( 'name' => $category['name'], 'parent' => $parent ) );
+			} else {
+				$term = wp_insert_term( $category['name'], 'product_cat', array( 'slug' => $slug, 'parent' => $parent ) );
+				if ( is_wp_error( $term ) ) {
+					WP_CLI::error( "categoria {$slug}: " . $term->get_error_message() );
+				}
+			}
+			$categories[ $slug ] = (int) $term['term_id'];
+		}
+
+		// Fotos: reimporta só a que mudou (hash) e apaga as que saíram do catálogo.
+		$media  = get_option( 'scorpion_seed_shop_media', array() );
+		$hashes = get_option( 'scorpion_seed_shop_media_hash', array() );
+		$tmp    = get_temp_dir() . 'scorpion-seed/';
+		wp_mkdir_p( $tmp );
+		// Mesma regra de scripts/build-pages.mjs, que põe esses textos no dicionário em inglês.
+		$alts = array();
+		foreach ( $catalog['products'] as $product ) {
+			foreach ( $product['images'] as $key ) {
+				$view = str_contains( $key, 'costas' ) ? 'costas' : ( str_contains( $key, 'foto' ) ? 'foto' : 'frente' );
+				if ( str_ends_with( $key, '-escuro' ) || str_ends_with( $key, '-claro' ) ) {
+					$view .= ', estampa ' . strtolower( $catalog['attributes']['estampa']['terms'][ substr( $key, strrpos( $key, '-' ) + 1 ) ] );
+				}
+				$alts[ $key ] = $product['name'] . ' — ' . $view;
+			}
+		}
+		foreach ( array_diff( array_keys( $media ), array_keys( $alts ) ) as $key ) {
+			wp_delete_attachment( (int) $media[ $key ], true );
+			unset( $media[ $key ], $hashes[ $key ] );
+		}
+		foreach ( $alts as $key => $alt ) {
+			$source = __DIR__ . "/shop/images/{$key}.jpg";
+			$hash   = md5_file( $source );
+			$id     = (int) ( $media[ $key ] ?? 0 );
+			if ( ! $id || ! get_post( $id ) || ( $hashes[ $key ] ?? '' ) !== $hash ) {
+				if ( $id ) {
+					wp_delete_attachment( $id, true );
+				}
+				$copy = $tmp . "upload-scorpion-{$key}.jpg";
+				copy( $source, $copy );
+				$id = media_handle_sideload( array( 'name' => "scorpion-{$key}.jpg", 'tmp_name' => $copy ), 0, $alt );
+				if ( is_wp_error( $id ) ) {
+					WP_CLI::error( "{$key}: " . $id->get_error_message() );
+				}
+				$media[ $key ]  = $id;
+				$hashes[ $key ] = $hash;
+			}
+			update_post_meta( $id, '_wp_attachment_image_alt', $alt );
+		}
+		update_option( 'scorpion_seed_shop_media', $media, false );
+		update_option( 'scorpion_seed_shop_media_hash', $hashes, false );
+
+		foreach ( $catalog['products'] as $item ) {
+			$simple   = ! empty( $item['simple'] );
+			$existing = wc_get_product_id_by_sku( $item['sku'] );
+			$product  = $existing ? wc_get_product( $existing ) : null;
+			if ( ! $product || $product->is_type( 'variable' ) === $simple ) {
+				if ( $product ) {
+					$product->delete( true );
+				}
+				$product = $simple ? new WC_Product_Simple() : new WC_Product_Variable();
+				$product->set_sku( $item['sku'] );
+			}
+			$images = array_map( static fn( string $key ): int => (int) $media[ $key ], $item['images'] );
+			$product->set_name( $item['name'] );
+			$product->set_status( 'publish' );
+			$product->set_catalog_visibility( 'visible' );
+			$product->set_short_description( $item['description'] );
+			$product->set_category_ids( array( $categories[ $item['category'] ] ) );
+			$product->set_image_id( $images[0] );
+			$product->set_gallery_image_ids( array_slice( $images, 1 ) );
+			$product->set_stock_status( 'instock' );
+
+			if ( $simple ) {
+				$product->set_regular_price( $price );
+				$product->save();
+				WP_CLI::log( "produto {$item['sku']}: simples, R$ {$price}" );
+				continue;
+			}
+
+			// Tamanho sempre; Estampa só quando há duas artes nas costas.
+			$axes = array( 'tamanho' => array_keys( $attributes['tamanho']['terms'] ) );
+			if ( ! empty( $item['prints'] ) ) {
+				$axes['estampa'] = array_keys( $item['prints'] );
+			}
+			$product_attributes = array();
+			$position           = 0;
+			foreach ( $axes as $slug => $values ) {
+				$attribute = new WC_Product_Attribute();
+				$attribute->set_id( $attributes[ $slug ]['id'] );
+				$attribute->set_name( $attributes[ $slug ]['taxonomy'] );
+				$attribute->set_options( array_map( static fn( string $v ): int => $attributes[ $slug ]['terms'][ $v ], $values ) );
+				$attribute->set_position( $position++ );
+				$attribute->set_visible( true );
+				$attribute->set_variation( true );
+				$product_attributes[] = $attribute;
+			}
+			$product->set_attributes( $product_attributes );
+			$product_id = $product->save();
+
+			$variations = array();
+			foreach ( $product->get_children() as $child_id ) {
+				$child = wc_get_product( $child_id );
+				$variations[ implode( '|', $child->get_attributes() ) ] = $child;
+			}
+			$combinations = array( array() );
+			foreach ( $axes as $slug => $values ) {
+				$next = array();
+				foreach ( $combinations as $combination ) {
+					foreach ( $values as $value ) {
+						$next[] = $combination + array( $attributes[ $slug ]['taxonomy'] => $value );
+					}
+				}
+				$combinations = $next;
+			}
+			foreach ( $combinations as $combination ) {
+				$variation = $variations[ implode( '|', $combination ) ] ?? new WC_Product_Variation();
+				$variation->set_parent_id( $product_id );
+				$variation->set_attributes( $combination );
+				$variation->set_sku( $item['sku'] . '-' . strtoupper( implode( '-', $combination ) ) );
+				$variation->set_regular_price( $price );
+				$variation->set_status( 'publish' );
+				$variation->set_stock_status( 'instock' );
+				$print = $combination['pa_estampa'] ?? null;
+				$variation->set_image_id( $print ? (int) $media[ $item['prints'][ $print ] ] : 0 );
+				$variation->save();
+			}
+			WC_Product_Variable::sync( $product_id );
+			wc_delete_product_transients( $product_id );
+			WP_CLI::log( sprintf( 'produto %s: %d variações, R$ %s', $item['sku'], count( $combinations ), $price ) );
+		}
+	}
+);
+
+// Compra de teste (só no ambiente local): loja aberta ao público (sem o modo
+// "Em breve" do WooCommerce), pagamento offline de teste (gateway "cheque"
+// renomeado; os outros desligados) e frete fixo para o Brasil. Valores
+// provisórios: gateway e frete reais são as decisões D-01 e D-02 do plano 003.
+if ( 'local' === wp_get_environment_type() ) {
+	$scorpion_seed(
+		'shop-checkout',
+		2,
+		static function (): void {
+			update_option( 'woocommerce_coming_soon', 'no' );
+			update_option( 'woocommerce_enable_guest_checkout', 'yes' );
+			update_option( 'woocommerce_default_customer_address', 'base' );
+			update_option( 'woocommerce_calc_taxes', 'no' );
+			update_option( 'woocommerce_ship_to_countries', 'specific' );
+			update_option( 'woocommerce_specific_ship_to_countries', array( 'BR' ) );
+			update_option( 'woocommerce_allowed_countries', 'specific' );
+			update_option( 'woocommerce_specific_allowed_countries', array( 'BR' ) );
+
+			$gateways = array(
+				'cheque' => array(
+					'enabled'      => 'yes',
+					'title'        => 'Pagamento de teste',
+					'description'  => 'Ambiente local: o pedido fica aguardando pagamento e nada é cobrado.',
+					'instructions' => 'Pedido de teste do ambiente local. Nenhum pagamento foi cobrado.',
+				),
+				'bacs'   => array( 'enabled' => 'no' ),
+				'cod'    => array( 'enabled' => 'no' ),
+			);
+			foreach ( $gateways as $id => $settings ) {
+				$current = get_option( "woocommerce_{$id}_settings", array() );
+				update_option( "woocommerce_{$id}_settings", array_merge( is_array( $current ) ? $current : array(), $settings ) );
+			}
+
+			$zone = null;
+			foreach ( WC_Shipping_Zones::get_zones() as $data ) {
+				if ( 'Brasil' === $data['zone_name'] ) {
+					$zone = new WC_Shipping_Zone( $data['id'] );
+				}
+			}
+			if ( ! $zone ) {
+				$zone = new WC_Shipping_Zone();
+				$zone->set_zone_name( 'Brasil' );
+				$zone->add_location( 'BR', 'country' );
+				$zone->save();
+			}
+			$flat = null;
+			foreach ( $zone->get_shipping_methods() as $method ) {
+				if ( 'flat_rate' === $method->id ) {
+					$flat = $method;
+				}
+			}
+			$instance = $flat ? $flat->get_instance_id() : $zone->add_shipping_method( 'flat_rate' );
+			update_option(
+				"woocommerce_flat_rate_{$instance}_settings",
+				array(
+					'title'      => 'Frete fixo',
+					'tax_status' => 'none',
+					'cost'       => '20',
+				)
+			);
+			WC_Cache_Helper::get_transient_version( 'shipping', true );
+		}
+	);
+}
