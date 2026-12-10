@@ -17,6 +17,13 @@ const STARS = '.e-con.sc-sec.sc-black.sc-stars:not(.sc-still):not(.sc-fade-to-pa
 const scrollDriven = window.CSS?.supports?.('animation-timeline: view()') ?? false;
 
 let observer = null;
+// Até pouco depois da carga, quem aparece (âncora, rolagem restaurada na
+// recarga, que o navegador refaz no load) entra sem transição: nada anima
+// sozinho na chegada.
+let settled = false;
+const settle = () => setTimeout(() => { settled = true; }, 500);
+if (document.readyState === 'complete') settle();
+else window.addEventListener('load', settle, { once: true });
 
 // Camadas decorativas, só onde há scroll-driven animations: sem suporte, a
 // página fica com a linha lateral de sempre. Idempotente.
@@ -55,6 +62,12 @@ function show(element) {
   element.classList.add('is-in');
 }
 
+function showNow(element) {
+  element.classList.add('sc-instant');
+  show(element);
+  requestAnimationFrame(() => requestAnimationFrame(() => element.classList.remove('sc-instant')));
+}
+
 function inView(element) {
   const box = element.getBoundingClientRect();
   return box.bottom > 0 && box.top < window.innerHeight && box.right > 0 && box.left < window.innerWidth;
@@ -64,15 +77,16 @@ function start() {
   if (observer || !allowed()) return;
   decorate();
   const pending = [];
+  const target = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
   document.querySelectorAll(REVEAL).forEach((element) => {
     // Primeira dobra, âncora (/#live) e widgets parados entram sem animar.
-    if (element.classList.contains('is-in') || element.matches(STILL) || inView(element)) show(element);
+    if (element.classList.contains('is-in') || element.matches(STILL) || inView(element) || target?.contains(element)) show(element);
     else pending.push(element);
   });
   observer = new IntersectionObserver((records) => {
     records.forEach((record) => {
       if (!record.isIntersecting) return;
-      show(record.target);
+      (settled ? show : showNow)(record.target);
       observer.unobserve(record.target);
     });
   }, { threshold: 0.2, rootMargin: '0px 0px -10% 0px' });

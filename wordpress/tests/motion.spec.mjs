@@ -7,6 +7,14 @@ import { offlineYouTube, watch } from './support/youtube.mjs';
 
 const FIXTURE = '/scorpion-fixture-motion/';
 const hasMotion = (page) => page.evaluate(() => document.documentElement.classList.contains('sc-motion'));
+// Opacidade de cada [data-sc-reveal]; com inView, só dos que estão na tela.
+const revealOpacities = (page, inView = false) => page.evaluate((only) => [...document.querySelectorAll('[data-sc-reveal]')]
+  .filter((element) => {
+    if (!only) return true;
+    const box = element.getBoundingClientRect();
+    return box.height > 0 && box.bottom > 0 && box.top < window.innerHeight;
+  })
+  .map((element) => getComputedStyle(element).opacity), inView);
 
 test('chave global liga com JavaScript e sem reduced motion', async ({ page }) => {
   const { requests, errors } = watch(page);
@@ -23,6 +31,7 @@ test('reduced motion desliga a chave, também com a página aberta', async ({ br
   const { errors } = watch(page);
   await page.goto(FIXTURE, { waitUntil: 'networkidle' });
   expect(await hasMotion(page)).toBe(false);
+  expect(await revealOpacities(page)).not.toContain('0');
 
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await expect.poll(() => hasMotion(page)).toBe(true);
@@ -39,6 +48,8 @@ test('sem JavaScript: sem chave e com os títulos visíveis', async ({ browser }
   expect(await hasMotion(page)).toBe(false);
   await expect(page.locator('.sc-head__title')).toHaveCount(2);
   for (const title of await page.locator('.sc-head__title').all()) await expect(title).toBeVisible();
+  await page.goto('/');
+  expect(await revealOpacities(page)).not.toContain('0');
   await context.close();
 });
 
@@ -48,14 +59,26 @@ test('opção Movimento: classe sc-motion-on só no widget com ela ligada', asyn
   await expect(widgets).toHaveCount(2);
   await expect(widgets.nth(0)).toHaveClass(/(^|\s)sc-motion-on(\s|$)/);
   expect(await widgets.nth(1).getAttribute('class')).not.toMatch(/sc-motion-/);
+  // O widget parado entra já revelado.
+  await expect.poll(() => hasMotion(page)).toBe(true);
+  await expect(widgets.nth(1).locator('[data-sc-reveal]')).toHaveClass(/(^|\s)is-in(\s|$)/);
 });
 
 // ---------- Etapa 2: linha de sinal (AC-03, AC-12) ----------
 
 // Rola até y e espera dois quadros, para as timelines de rolagem atualizarem.
+// Repete até chegar: no Firefox a posição às vezes ainda não é a pedida
+// dois quadros depois.
 async function scrollTo(page, y) {
-  await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), y);
-  await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  await page.evaluate(async (top) => {
+    const frames = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    for (let attempt = 0; attempt < 30; attempt += 1) {
+      const target = Math.max(0, Math.min(top, document.documentElement.scrollHeight - window.innerHeight));
+      window.scrollTo({ top: target, behavior: 'instant' });
+      await frames();
+      if (Math.abs(window.scrollY - target) < 2) return;
+    }
+  }, y);
 }
 
 // Fração visível da .sc-signal-line da seção: 1 - (recorte de baixo do inset()).
@@ -261,6 +284,71 @@ test('saída do hero: o texto sobe e some, o resto fica', async ({ page }) => {
   await scrollTo(page, 0);
   expect(await opacity()).toBe(1);
   expect(errors.filter((message) => !/WebGL/i.test(message))).toEqual([]);
+});
+
+// ---------- Etapa 4: entradas (AC-08) ----------
+
+test('primeira dobra e âncora não escondem conteúdo', async ({ page }) => {
+  await offlineYouTube(page);
+  const { errors } = watch(page);
+  for (const path of ['/', '/#live']) {
+    await page.goto('about:blank');
+    await page.goto(path, { waitUntil: 'load' });
+    await expect.poll(() => hasMotion(page)).toBe(true);
+    // Espera todos os da tela estarem revelados e lê na hora: se tivessem
+    // animado, ainda estariam no meio da transição.
+    await expect.poll(() => page.evaluate(() => [...document.querySelectorAll('[data-sc-reveal]:not(.is-in)')].some((element) => {
+      const box = element.getBoundingClientRect();
+      return box.height > 0 && box.bottom > 0 && box.top < window.innerHeight;
+    }))).toBe(false);
+    const visible = await revealOpacities(page, true);
+    // Em / a primeira dobra é só o hero; em /#live, a seção inteira está na tela.
+    if (path !== '/') expect(visible.length, path).toBeGreaterThan(0);
+    expect(visible, path).not.toContain('0');
+    // Sem transição em andamento: tudo já está com opacidade 1.
+    expect(visible.every((opacity) => opacity === '1'), `${path}: ${visible}`).toBe(true);
+  }
+  expect(errors.filter((message) => !/WebGL/i.test(message))).toEqual([]);
+});
+
+test('entradas acontecem uma vez e terminam visíveis', async ({ page }) => {
+  const { errors, viewport, mobile } = await openHome(page);
+  const reveal = page.locator('[data-sc-reveal]');
+  expect(await reveal.count()).toBeGreaterThan(10);
+  // Abaixo da dobra, esperam escondidos (o grupo do cabeçalho fica visível; só os filhos animam).
+  const waiting = page.locator('[data-sc-reveal]:not(.is-in)');
+  expect(await waiting.count()).toBeGreaterThan(0);
+  expect(await page.locator('[data-sc-reveal]:not(.is-in):not(.sc-head)').first().evaluate((element) => getComputedStyle(element).opacity)).toBe('0');
+
+  const height = await page.evaluate(() => document.documentElement.scrollHeight);
+  for (let y = 0; y < height; y += viewport * 0.6) await scrollTo(page, y);
+  await scrollTo(page, height);
+  await expect.poll(() => waiting.count()).toBe(0);
+
+  // Uma vez só: voltar ao topo não esconde de novo.
+  await scrollTo(page, 0);
+  expect(await waiting.count()).toBe(0);
+  await expect.poll(async () => (await revealOpacities(page)).every((opacity) => opacity === '1')).toBe(true);
+
+  // Cabeçalhos: marcador aceso, título sem máscara e rótulo inteiro.
+  const head = page.locator('.sc-head[data-sc-reveal]').first();
+  await expect.poll(() => head.locator('.sc-mark').evaluate((element) => getComputedStyle(element).scale)).toBe('none');
+  await expect.poll(() => head.locator('.sc-head__title').evaluate((element) => getComputedStyle(element).translate)).toBe('none');
+  if (!mobile) {
+    await expect.poll(() => head.locator('.sc-movement').evaluate((element) => getComputedStyle(element).clipPath)).toBe('inset(0px)');
+  }
+  expect(errors.filter((message) => !/WebGL/i.test(message))).toEqual([]);
+});
+
+test('linhas das tabelas entram sem mudar a largura das colunas', async ({ page }) => {
+  await openHome(page);
+  const widths = () => page.evaluate(() => [...document.querySelectorAll('.sc-tracks tbody tr, .sc-dates tbody tr')]
+    .map((row) => [...row.cells].map((cell) => Math.round(cell.getBoundingClientRect().width)).join(',')));
+  const before = await widths();
+  const height = await page.evaluate(() => document.documentElement.scrollHeight);
+  for (let y = 0; y < height; y += page.viewportSize().height * 0.6) await scrollTo(page, y);
+  await expect.poll(() => page.locator('tr[data-sc-reveal]:not(.is-in)').count()).toBe(0);
+  expect(await widths()).toEqual(before);
 });
 
 test('navegador sem scroll-driven animations fica com a linha de sempre', async ({ page }) => {

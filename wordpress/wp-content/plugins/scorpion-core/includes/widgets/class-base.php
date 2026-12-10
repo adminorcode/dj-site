@@ -36,6 +36,14 @@ abstract class Base extends Widget_Base {
 		return ' data-sc-reveal' . ( $index > 0 ? sprintf( ' style="--sc-i:%d"', $index ) : '' );
 	}
 
+	/**
+	 * Rótulo vertical da seção. --sc-chars (número de letras) dá os passos da
+	 * digitação na entrada (plano 004).
+	 */
+	protected static function movement( string $text ): string {
+		return sprintf( '<span class="sc-movement" aria-hidden="true" style="--sc-chars:%d">%s</span>', max( 1, mb_strlen( $text ) ), esc_html( $text ) );
+	}
+
 	/** Aviso no topo do painel, com a classe de contêiner esperada. */
 	protected function notice( string $html ): void {
 		$this->add_control(

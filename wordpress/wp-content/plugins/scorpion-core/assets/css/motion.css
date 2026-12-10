@@ -8,18 +8,24 @@
  *   .sc-motion-on     wrapper de widget com a opção "Movimento" ligada (padrão)
  *   [data-sc-reveal]  elemento que entra uma vez ao aparecer na tela
  *   --sc-i            posição na sequência (0 a 5)
+ *   --sc-chars        letras do rótulo vertical (passos da digitação)
+ *   .sc-instant       entra sem transição (chegada por âncora ou recarga)
  *   sc-still          classe de contêiner: sem linha de sinal nem estrelas
  */
 
 :root {
 	--sc-ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
-	--sc-reveal: 600ms;
-	--sc-stagger: 80ms;
+	--sc-reveal: 700ms;
+	--sc-stagger: 90ms;
+	--sc-reveal-y: 48px;
 }
 
-/* ---------- Entradas ---------- */
+/* ---------- Entradas ----------
+ * As transições ficam só no estado .is-in: esconder é instantâneo (sem
+ * fade-out ao ligar a chave) e só a entrada anima.
+ */
 
-.sc-motion .sc-motion-on [data-sc-reveal] {
+.sc-motion .sc-motion-on [data-sc-reveal].is-in {
 	transition:
 		opacity var(--sc-reveal) var(--sc-ease-out),
 		translate var(--sc-reveal) var(--sc-ease-out);
@@ -28,7 +34,74 @@
 
 .sc-motion .sc-motion-on [data-sc-reveal]:not(.is-in) {
 	opacity: 0;
-	translate: 0 24px;
+	translate: 0 var(--sc-reveal-y);
+}
+
+/* Chegada da página (âncora, rolagem restaurada): entra sem transição. */
+.sc-motion .sc-instant,
+.sc-motion .sc-instant * {
+	transition: none !important;
+}
+
+/* Cabeçalho de seção: o grupo fica parado e os filhos entram. O marcador
+   acende, o título é revelado por uma máscara de baixo para cima e o rótulo
+   vertical é digitado, letra a letra (--sc-chars vem do PHP). */
+.sc-motion .sc-motion-on .sc-head[data-sc-reveal]:not(.is-in) {
+	opacity: 1;
+	translate: none;
+}
+
+.sc-motion .sc-motion-on .sc-head[data-sc-reveal].is-in .sc-mark {
+	transition: scale 400ms var(--sc-ease-out);
+}
+
+.sc-motion .sc-motion-on .sc-head[data-sc-reveal]:not(.is-in) .sc-mark {
+	scale: 0;
+}
+
+.sc-motion .sc-motion-on .sc-head[data-sc-reveal].is-in .sc-mark::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	box-shadow: 0 0 0 2px var(--sc-cyan), 0 0 18px 4px var(--sc-cyan);
+	opacity: 0;
+	animation: sc-mark-glow 1.2s var(--sc-ease-out) 200ms;
+	pointer-events: none;
+}
+
+.sc-motion .sc-motion-on .sc-paper .sc-head[data-sc-reveal].is-in .sc-mark::after,
+.sc-motion .sc-paper .sc-motion-on .sc-head[data-sc-reveal].is-in .sc-mark::after {
+	box-shadow: 0 0 0 2px var(--sc-abyss), 0 0 18px 4px rgba(2, 6, 9, 0.35);
+}
+
+@keyframes sc-mark-glow {
+	30% { opacity: 1; }
+	to { opacity: 0; }
+}
+
+.sc-motion .sc-motion-on .sc-head[data-sc-reveal].is-in .sc-head__title,
+.sc-motion .sc-motion-on .sc-about__body[data-sc-reveal].is-in .sc-about__title {
+	clip-path: inset(-0.5em);
+	transition:
+		clip-path 700ms var(--sc-ease-out) 150ms,
+		translate 700ms var(--sc-ease-out) 150ms;
+}
+
+.sc-motion .sc-motion-on .sc-head[data-sc-reveal]:not(.is-in) .sc-head__title,
+.sc-motion .sc-motion-on .sc-about__body[data-sc-reveal]:not(.is-in) .sc-about__title {
+	clip-path: inset(0 -0.5em 100% -0.5em);
+	translate: 0 0.3em;
+}
+
+/* O rótulo está girado 180°: o recorte cresce a partir do topo local, que na
+   tela é a base, então o texto aparece de baixo para cima, na ordem da leitura. */
+.sc-motion .sc-motion-on .sc-head[data-sc-reveal].is-in .sc-movement {
+	clip-path: inset(0);
+	transition: clip-path 600ms steps(var(--sc-chars, 12), end) 350ms;
+}
+
+.sc-motion .sc-motion-on .sc-head[data-sc-reveal]:not(.is-in) .sc-movement {
+	clip-path: inset(0 0 100% 0);
 }
 
 /* ---------- Linha de sinal ----------
@@ -263,6 +336,17 @@ html:not(.sc-motion) .sc-starfield {
 @media print {
 	.sc-motion [data-sc-reveal] {
 		opacity: 1 !important;
+		translate: none !important;
+	}
+
+	.sc-motion [data-sc-reveal] .sc-mark {
+		scale: none !important;
+	}
+
+	.sc-motion [data-sc-reveal] .sc-head__title,
+	.sc-motion [data-sc-reveal] .sc-about__title,
+	.sc-motion [data-sc-reveal] .sc-movement {
+		clip-path: none !important;
 		translate: none !important;
 	}
 }

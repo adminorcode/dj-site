@@ -101,7 +101,7 @@ Verificações de UI: [PLAYWRIGHT.md](./PLAYWRIGHT.md).
   (`.cosmicContent`) sobe e esmaece até a opacidade 0. A nebulosa, as estrelas
   e o menu não se movem. Com o hero na tela, a opacidade é 1, então a primeira
   dobra não muda.
-- [ ] **AC-08** — **Entrada das seções.** Na primeira vez que entram na tela:
+- [x] **AC-08** — **Entrada das seções.** Na primeira vez que entram na tela:
   - o marcador (`.sc-mark`) acende;
   - o título (`.sc-head__title`, `.sc-about__title`) é revelado de baixo para
     cima;
@@ -166,7 +166,7 @@ e deixar a suíte completa para a validação final.
 | AC-05 | `motion.js` (camadas `.sc-starfield`), `motion.css` | `motion.spec.mjs`: duas camadas, deslocamentos diferentes entre duas posições | Pendente |
 | AC-06 | `motion.css` (Sobre e galeria), moldura `.sc-about__frame` | `motion.spec.mjs`: translação em 1440, `none` em 390; hover ainda aplica `scale` | Pendente |
 | AC-07 | `motion.css` (`.cosmicContent`) | `motion.spec.mjs`: opacidade 1 no topo, < 0,1 com o hero quase fora | Pendente |
-| AC-08 | `data-sc-reveal` nos widgets, `motion.js`, `motion.css` | `motion.spec.mjs`: `.is-in` após rolar; todos com opacidade 1 ao fim; nada escondido na primeira dobra | Pendente |
+| AC-08 | `data-sc-reveal` nos widgets, `motion.js`, `motion.css` | `motion.spec.mjs`: `.is-in` após rolar; todos com opacidade 1 ao fim; nada escondido na primeira dobra | Passou na etapa 4 ([evidências](./stages/04-entradas.md#evidências)) |
 | AC-09 | `Base::waveform()`, `site.js` (`switchTo`), `motion.css` | `motion.spec.mjs` + `home.spec.mjs` (live sets) verdes | Pendente |
 | AC-10 | `class-cosmic-hero.php`, `src/cosmic-hero.js`, `cosmic-hero.css`, `languages/` | `hero.spec.mjs`: botão, `aria-pressed`, `animation-play-state`, teclado, rótulo em `/en/` | Pendente |
 | AC-11 | `scripts/motion-performance.mjs` | JSON em `evidence/` com tarefas longas e CLS; `home.spec.mjs`, `i18n.spec.mjs` e `foundation.spec.mjs` verdes | Pendente |
@@ -208,16 +208,17 @@ aprovar a intensidade do parallax antes das entradas.
 
 ## Retomada
 
-**Último passo concluído:** etapa 3 (parallax), intensidade aprovada em
-2026-12-09 após dois aumentos, na worktree
+**Último passo concluído:** etapa 4 (entradas), 2026-12-10. A intensidade do
+parallax foi aprovada em 2026-12-09 após dois aumentos. Worktree
 `.claude/worktrees/004-movimento-parallax`, com a stack própria `scorpion-004`
 em `http://192.168.0.241:8890` (rede local). As sugestões de D-01 a D-03
 valem até revisão.  
 **Revisão:** etapa 1 em `a0fb907`; etapa 2 revisada em
 [`evidence/etapa2-review.json`](./evidence/etapa2-review.json); etapa 3 em
-[`evidence/etapa3-review.json`](./evidence/etapa3-review.json).  
+[`evidence/etapa3-review.json`](./evidence/etapa3-review.json); etapa 4 em
+[`evidence/etapa4-review.json`](./evidence/etapa4-review.json).  
 **Bloqueio:** nenhum.  
-**Próxima ação:** etapa 4 (entradas). Na etapa 6, medir no AC-11 a
+**Próxima ação:** etapa 5 (microinterações e pausa do ticker). Na etapa 6, medir no AC-11 a
 nebulosa do hero, que agora redesenha a cada quadro durante a rolagem.
 
 ## Sugestões de melhoria

@@ -92,9 +92,9 @@ class Live_Sets extends Base {
 		}
 		echo '<span class="sc-rail" aria-hidden="true"></span><div class="sc-live__inner">';
 
-		echo '<div class="sc-head"><span class="sc-mark" aria-hidden="true"></span>';
+		echo '<div class="sc-head"' . self::reveal() . '><span class="sc-mark" aria-hidden="true"></span>'; // phpcs:ignore WordPress.Security.EscapeOutput
 		if ( '' !== self::str( $s, 'movement' ) ) {
-			printf( '<span class="sc-movement" aria-hidden="true">%s</span>', esc_html( self::str( $s, 'movement' ) ) );
+			echo self::movement( self::str( $s, 'movement' ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- escapado em movement().
 		}
 		printf(
 			'<div><p class="sc-eyebrow sc-mono">%s</p><h2 class="sc-disp sc-head__title">%s</h2></div>',
@@ -126,7 +126,7 @@ class Live_Sets extends Base {
 		);
 		$badge = trim( implode( ' · ', array_filter( array( __( 'Full set', 'scorpion-core' ), trim( (string) ( $main['duration'] ?? '' ) ) ) ) ) );
 
-		echo '<div class="sc-live__grid"><figure class="sc-live__featured">';
+		echo '<div class="sc-live__grid"><figure class="sc-live__featured"' . self::reveal() . '>'; // phpcs:ignore WordPress.Security.EscapeOutput
 		printf( '<div class="sc-yt" data-sc-yt="%s" data-sc-yt-title="%s">', esc_attr( $main['id'] ), esc_attr( $title ) );
 		echo $cover; // phpcs:ignore WordPress.Security.EscapeOutput
 		printf( '<span class="sc-yt__badge sc-mono" data-sc-yt-badge>%s</span>', esc_html( $badge ) );
@@ -149,7 +149,7 @@ class Live_Sets extends Base {
 			$details   = implode( ' · ', array_filter( array( trim( (string) ( $set['duration'] ?? '' ) ), '' !== trim( (string) ( $set['views'] ?? '' ) ) ? sprintf( /* translators: %s: view count, e.g. 33K */ __( '%s views', 'scorpion-core' ), trim( (string) $set['views'] ) ) : '' ) ) );
 			$thumb     = self::image_url( $set['cover'] ?? array(), 'medium' );
 			printf(
-				'<li><a class="sc-live__item" href="%1$s" data-sc-yt-switch="%2$s" data-title="%3$s" data-views="%5$s" data-duration="%6$s" aria-current="%7$s"><img src="%8$s" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span><b>%9$s</b><span class="sc-mono">%10$s</span></span><span hidden data-sc-meta>%4$s</span></a></li>',
+				'<li%11$s><a class="sc-live__item" href="%1$s" data-sc-yt-switch="%2$s" data-title="%3$s" data-views="%5$s" data-duration="%6$s" aria-current="%7$s"><img src="%8$s" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span><b>%9$s</b><span class="sc-mono">%10$s</span></span><span hidden data-sc-meta>%4$s</span></a></li>',
 				esc_url( 'https://www.youtube.com/watch?v=' . $set['id'] ),
 				esc_attr( $set['id'] ),
 				esc_attr( $set_title ),
@@ -159,7 +159,8 @@ class Live_Sets extends Base {
 				0 === $index ? 'true' : 'false',
 				esc_url( '' !== $thumb ? $thumb : self::thumb( $set['id'], 'mqdefault' ) ),
 				esc_html( $set_title ),
-				esc_html( $details )
+				esc_html( $details ),
+				self::reveal( (int) $index + 1 ) // phpcs:ignore WordPress.Security.EscapeOutput
 			);
 		}
 		echo '</ul>';
@@ -261,7 +262,7 @@ class Dates extends Base {
 
 		if ( $dates ) {
 			$next = $dates[0];
-			echo '<article class="sc-next">';
+			echo '<article class="sc-next"' . self::reveal() . '>'; // phpcs:ignore WordPress.Security.EscapeOutput
 			printf( '<p class="sc-next__label sc-mono">%s</p>', esc_html( self::str( $s, 'next_label' ) ) );
 			printf( '<p class="sc-disp sc-next__date"><time datetime="%s">%s</time></p>', esc_attr( $next['day']->format( 'Y-m-d' ) ), esc_html( $next['day']->format( 'd.m' ) ) );
 			printf( '<p class="sc-next__event"><b>%s</b><span class="sc-mono">%s</span></p>', esc_html( (string) $next['event'] ), esc_html( trim( (string) ( $next['city'] ?? '' ) . ' · ' . $next['day']->format( 'Y' ), ' ·' ) ) );
@@ -269,10 +270,10 @@ class Dates extends Base {
 			echo '</article>';
 		}
 
-		echo '<div class="sc-head">';
+		echo '<div class="sc-head"' . self::reveal() . '>'; // phpcs:ignore WordPress.Security.EscapeOutput
 		echo '<span class="sc-mark" aria-hidden="true"></span>';
 		if ( '' !== self::str( $s, 'movement' ) ) {
-			printf( '<span class="sc-movement" aria-hidden="true">%s</span>', esc_html( self::str( $s, 'movement' ) ) );
+			echo self::movement( self::str( $s, 'movement' ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- escapado em movement().
 		}
 		printf(
 			'<div><p class="sc-eyebrow sc-mono">%s</p><h2 class="sc-disp sc-head__title">%s</h2></div>',
@@ -297,7 +298,8 @@ class Dates extends Base {
 			);
 			foreach ( $dates as $index => $item ) {
 				printf(
-					'<tr><td class="sc-disp sc-dates__date"><time datetime="%s">%s</time></td><td class="sc-dates__event">%s</td><td class="sc-mono">%s</td><td class="sc-mono sc-col-format">%s</td><td><div class="sc-dates__actions">%s</div></td></tr>',
+					'<tr%s><td class="sc-disp sc-dates__date"><time datetime="%s">%s</time></td><td class="sc-dates__event">%s</td><td class="sc-mono">%s</td><td class="sc-mono sc-col-format">%s</td><td><div class="sc-dates__actions">%s</div></td></tr>',
+					self::reveal( (int) $index + 1 ), // phpcs:ignore WordPress.Security.EscapeOutput
 					esc_attr( $item['day']->format( 'Y-m-d' ) ),
 					esc_html( $item['day']->format( 'd.m' ) ),
 					esc_html( (string) $item['event'] ),
@@ -377,10 +379,10 @@ class Merch extends Base {
 			return;
 		}
 		echo '<div class="sc-merch__grid">';
-		foreach ( $products as $product ) {
+		foreach ( array_values( $products ) as $index => $product ) {
 			$url   = get_permalink( $product->get_id() );
 			$image = $product->get_image_id() ? wp_get_attachment_image( $product->get_image_id(), 'woocommerce_single', false, array( 'loading' => 'lazy', 'decoding' => 'async' ) ) : '';
-			echo '<article class="sc-merch__card">';
+			echo '<article class="sc-merch__card"' . self::reveal( $index ) . '>'; // phpcs:ignore WordPress.Security.EscapeOutput
 			printf( '<a class="sc-merch__media" href="%s" tabindex="-1" aria-hidden="true">%s</a>', esc_url( $url ), $image ); // phpcs:ignore WordPress.Security.EscapeOutput
 			printf(
 				'<div class="sc-merch__row"><a class="sc-merch__name" href="%s">%s</a><span class="sc-mono">%s</span></div>',
