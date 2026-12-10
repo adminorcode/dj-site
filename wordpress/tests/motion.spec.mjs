@@ -124,6 +124,145 @@ test('linha de sinal acompanha o centro da tela', async ({ page }) => {
   expect(errors.filter((message) => !/WebGL/i.test(message))).toEqual([]);
 });
 
+// Etapa 3 — parallax (AC-04 a AC-07). Mede caixas na tela, não valores de CSS:
+// translate em % e a composição com transform variam entre navegadores.
+const box = (locator) => locator.evaluate((element) => {
+  const { top, bottom, height } = element.getBoundingClientRect();
+  return { top, bottom, height, middle: top + height / 2 };
+});
+const docTop = (locator) => locator.evaluate((element) => element.getBoundingClientRect().top + window.scrollY);
+const backgroundLayers = (page, selector) => page.locator(selector)
+  .evaluate((element) => getComputedStyle(element).backgroundImage.split('gradient(').length - 1);
+
+async function openHome(page) {
+  await offlineYouTube(page);
+  const { errors } = watch(page);
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await expect.poll(() => hasMotion(page)).toBe(true);
+  const supported = await page.evaluate(() => CSS.supports('animation-timeline: view()'));
+  const { width, height } = page.viewportSize();
+  return { errors, supported, viewport: height, mobile: width < 768 };
+}
+
+// A foto ocupa só a parte de cima do Live sets (height: auto do Elementor vence
+// o height: 100%, desde o 003) e se funde ao fundo pelo degradê. O que importa
+// é a borda de cima: ela nunca pode descolar do topo da seção.
+test('parallax do Live sets: a foto anda e não descola do topo', async ({ page }) => {
+  const { errors, supported, viewport, mobile } = await openHome(page);
+  test.skip(!supported, 'sem scroll-driven animations');
+  const live = page.locator('.sc-live');
+  const photo = page.locator('.sc-live__bg img');
+  const top = await docTop(live);
+  const { height } = await box(live);
+
+  const shifts = [];
+  for (const at of [0, 0.25, 0.5, 0.75, 1]) {
+    await scrollTo(page, top - viewport + (height + viewport) * at);
+    const section = await box(live);
+    const image = await box(photo);
+    expect(image.top, `topo em ${at}`).toBeLessThanOrEqual(section.top + 0.5);
+    // Translação em fração da altura da foto (sem o scale 1.85, que tira 42,5% em cima).
+    const own = image.height / 1.85;
+    shifts.push((image.top - section.top) / own + 0.425);
+  }
+  const peak = Math.max(...shifts.map(Math.abs));
+  expect(shifts[4] - shifts[0], 'a foto desce enquanto a página sobe').toBeGreaterThan(0.2);
+  if (mobile) expect(peak, 'metade da amplitude no celular').toBeLessThan(0.25);
+  else expect(peak).toBeGreaterThan(0.3);
+  expect(errors.filter((message) => !/WebGL/i.test(message))).toEqual([]);
+});
+
+test('estrelas em duas velocidades', async ({ page }) => {
+  const { errors, supported, viewport } = await openHome(page);
+  test.skip(!supported, 'sem scroll-driven animations');
+  await expect(page.locator('#music > .sc-starfield')).toHaveCount(1);
+  const top = await docTop(page.locator('#music'));
+  const { height } = await box(page.locator('#music'));
+  const offsets = () => page.locator('#music').evaluate((section) => {
+    const base = section.getBoundingClientRect().top;
+    const layer = (name) => section.querySelector(`.sc-starfield__${name}`).getBoundingClientRect().top - base;
+    return { far: layer('far'), near: layer('near') };
+  });
+  await scrollTo(page, top - viewport / 2);
+  const before = await offsets();
+  await scrollTo(page, top + height / 2);
+  const after = await offsets();
+  const far = Math.abs(after.far - before.far);
+  const near = Math.abs(after.near - before.near);
+  expect(far).toBeGreaterThan(1);
+  expect(near).toBeGreaterThan(far * 1.5);
+  // As estrelas saíram do fundo: ali só sobra a linha lateral.
+  expect(await backgroundLayers(page, '#music')).toBe(1);
+  expect(errors.filter((message) => !/WebGL/i.test(message))).toEqual([]);
+});
+
+test('sobre e galeria: parallax só a partir de 768 px; hover da galeria igual', async ({ page }) => {
+  const { errors, supported, viewport, mobile } = await openHome(page);
+  test.skip(!supported, 'sem scroll-driven animations');
+  const about = page.locator('.sc-about');
+  const frame = page.locator('.sc-about__frame');
+  const photo = frame.locator('img');
+  const item = page.locator('.sc-gallery__item a').first();
+  const picture = item.locator('img');
+
+  if (mobile) {
+    for (const element of [photo, picture]) {
+      const style = await element.evaluate((node) => ({ translate: getComputedStyle(node).translate, scale: getComputedStyle(node).scale }));
+      expect(style).toEqual({ translate: 'none', scale: 'none' });
+    }
+  } else {
+    const aboutTop = await docTop(about);
+    const offset = async () => {
+      const [f, p, s, a] = await Promise.all([box(frame), box(photo), box(page.locator('.sc-about__constellation')), box(about)]);
+      return { photo: p.middle - f.middle, stars: s.top - a.top };
+    };
+    await scrollTo(page, aboutTop - viewport * 0.8);
+    const start = await offset();
+    await scrollTo(page, aboutTop);
+    const end = await offset();
+    expect(end.photo - start.photo, 'foto desce').toBeGreaterThan(2);
+    expect(end.stars - start.stars, 'constelação sobe').toBeLessThan(-2);
+    // A moldura recorta a foto: a legenda continua abaixo dela.
+    expect((await box(page.locator('.sc-about__figure figcaption'))).top).toBeGreaterThanOrEqual((await box(frame)).bottom);
+
+    const galleryTop = await docTop(item);
+    await scrollTo(page, galleryTop - viewport * 0.8);
+    const a = (await box(picture)).middle - (await box(item)).middle;
+    await scrollTo(page, galleryTop);
+    const b = (await box(picture)).middle - (await box(item)).middle;
+    expect(b - a).toBeGreaterThan(2);
+    const [image, link] = await Promise.all([box(picture), box(item)]);
+    expect(image.top).toBeLessThanOrEqual(link.top + 0.5);
+    expect(image.bottom).toBeGreaterThanOrEqual(link.bottom - 0.5);
+  }
+
+  await item.scrollIntoViewIfNeeded();
+  await item.hover();
+  await expect.poll(() => picture.evaluate((node) => getComputedStyle(node).transform)).toMatch(/^matrix\(1\.03, 0, 0, 1\.03/);
+  expect(errors.filter((message) => !/WebGL/i.test(message))).toEqual([]);
+});
+
+test('saída do hero: o texto sobe e some, o resto fica', async ({ page }) => {
+  const { errors, supported, viewport } = await openHome(page);
+  test.skip(!supported, 'sem scroll-driven animations');
+  const content = page.locator('.cosmicContent');
+  const opacity = () => content.evaluate((element) => Number(getComputedStyle(element).opacity));
+  const exitStart = (await box(page.locator('.cosmicHero'))).bottom - viewport;
+  expect(await opacity()).toBe(1);
+
+  await scrollTo(page, exitStart + viewport * 0.35);
+  const middle = await opacity();
+  expect(middle).toBeGreaterThan(0.3);
+  expect(middle).toBeLessThan(0.7);
+  expect(await page.locator('.cosmicNav').evaluate((element) => getComputedStyle(element).opacity)).toBe('1');
+
+  await scrollTo(page, exitStart + viewport * 0.75);
+  expect(await opacity()).toBeLessThan(0.05);
+  await scrollTo(page, 0);
+  expect(await opacity()).toBe(1);
+  expect(errors.filter((message) => !/WebGL/i.test(message))).toEqual([]);
+});
+
 test('navegador sem scroll-driven animations fica com a linha de sempre', async ({ page }) => {
   // Chromium e Firefox da imagem suportam; simula um navegador que não suporta.
   await page.addInitScript(() => {
@@ -135,6 +274,10 @@ test('navegador sem scroll-driven animations fica com a linha de sempre', async 
   await page.goto('/', { waitUntil: 'networkidle' });
   await expect.poll(() => hasMotion(page)).toBe(true);
   await expect(page.locator('.sc-signal-line')).toHaveCount(0);
+  // Sem camadas: estrelas no fundo da seção, como antes. (O parallax em CSS
+  // fica no @supports, que esta simulação não alcança.)
+  await expect(page.locator('.sc-starfield')).toHaveCount(0);
+  expect(await backgroundLayers(page, '#music')).toBe(6);
   expect(errors.filter((message) => !/WebGL/i.test(message))).toEqual([]);
 });
 

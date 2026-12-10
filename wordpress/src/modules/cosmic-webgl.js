@@ -18,7 +18,7 @@ export function createNebula(mount) {
 
   const scene = new Scene();
   const camera = new OrthographicCamera(-1, 1, 1, -1, 0, 1);
-  const uniforms = { uTime: { value: 0 }, uResolution: { value: new Vector2() }, uMouse: { value: new Vector2() } };
+  const uniforms = { uTime: { value: 0 }, uResolution: { value: new Vector2() }, uMouse: { value: new Vector2() }, uScroll: { value: 0 } };
   const geometry = new PlaneGeometry(2, 2);
   const material = new ShaderMaterial({ vertexShader: VERT, fragmentShader: fragment(), uniforms });
   scene.add(new Mesh(geometry, material));
@@ -26,6 +26,7 @@ export function createNebula(mount) {
   let frame = 0;
   let last = 0;
   let lost = false;
+  let moved = false;
   let disposed = false;
 
   const resize = () => {
@@ -36,10 +37,17 @@ export function createNebula(mount) {
     uniforms.uResolution.value.copy(renderer.getDrawingBufferSize(new Vector2()));
   };
   const mouse = (event) => uniforms.uMouse.value.set((event.clientX / window.innerWidth) * 2 - 1, (event.clientY / window.innerHeight) * 2 - 1);
+  // Parallax só com a chave de movimento global e a do widget ligadas.
+  const scroll = () => {
+    const on = document.documentElement.classList.contains('sc-motion') && mount.closest('.sc-motion-on');
+    const next = on ? window.scrollY * renderer.getPixelRatio() : 0;
+    if (next !== uniforms.uScroll.value) { uniforms.uScroll.value = next; moved = true; }
+  };
   const loop = (time) => {
     if (disposed || document.hidden || lost) return;
     if (!mount.isConnected) { dispose(); return; }
-    if (time - last >= 33) { uniforms.uTime.value = time / 1000; renderer.render(scene, camera); last = time; }
+    // 30 fps parado; quadro a quadro enquanto rola, para o parallax não engasgar.
+    if (moved || time - last >= 33) { uniforms.uTime.value = time / 1000; renderer.render(scene, camera); last = time; moved = false; }
     frame = requestAnimationFrame(loop);
   };
   const visibility = () => { cancelAnimationFrame(frame); if (!disposed && !document.hidden && !lost) frame = requestAnimationFrame(loop); };
@@ -47,7 +55,9 @@ export function createNebula(mount) {
   const contextRestored = () => { lost = false; renderer.domElement.style.display = ''; visibility(); };
 
   resize();
+  scroll();
   window.addEventListener('resize', resize);
+  window.addEventListener('scroll', scroll, { passive: true });
   window.addEventListener('mousemove', mouse, { passive: true });
   document.addEventListener('visibilitychange', visibility);
   renderer.domElement.addEventListener('webglcontextlost', contextLost);
@@ -59,6 +69,7 @@ export function createNebula(mount) {
     disposed = true;
     cancelAnimationFrame(frame);
     window.removeEventListener('resize', resize);
+    window.removeEventListener('scroll', scroll);
     window.removeEventListener('mousemove', mouse);
     document.removeEventListener('visibilitychange', visibility);
     renderer.domElement.removeEventListener('webglcontextlost', contextLost);

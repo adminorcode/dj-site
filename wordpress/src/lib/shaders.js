@@ -13,6 +13,7 @@ varying vec2 vUv;
 uniform float uTime;
 uniform vec2 uResolution;
 uniform vec2 uMouse;
+uniform float uScroll; // rolagem em pixels do buffer (parallax)
 
 float hash(vec2 p) {
   return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
@@ -40,8 +41,10 @@ float fbm(vec2 p) {
 }
 
 void main() {
-  vec2 uv = (gl_FragCoord.xy * 2.0 - uResolution) / min(uResolution.x, uResolution.y);
-  float t = uTime * 0.035;
+  vec2 view = (gl_FragCoord.xy * 2.0 - uResolution) / min(uResolution.x, uResolution.y);
+  // Parallax: o gás anda a 30% da página (desce 70% do que a página sobe).
+  vec2 uv = view + vec2(0.0, uScroll * 0.7 * 2.0 / min(uResolution.x, uResolution.y));
+  float t = uTime * 0.09;
   vec2 p = uv * 1.35 + vec2(t * 0.5, -t * 0.22) + uMouse * 0.04;
 
   // domain-warped fbm for flowing gas
@@ -63,7 +66,7 @@ void main() {
   col += vec3(0.0, 0.42, 0.52) * exp(-d * d * 3.6) * 0.34;
 
   // vignette
-  float vig = smoothstep(1.4, 0.35, length(uv));
+  float vig = smoothstep(1.4, 0.35, length(view));
   col *= mix(0.5, 1.0, vig);
 
   // dither to suppress banding

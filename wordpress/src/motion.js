@@ -13,6 +13,7 @@ const STILL = '.elementor-widget:not(.sc-motion-on) [data-sc-reveal]';
 // Seções com linha lateral: fundo preto ou papel (linha no fundo) ou seções
 // de foto que desenham a própria .sc-rail (Live sets, booking).
 const SECTIONS = '.e-con.sc-sec:not(.sc-still)';
+const STARS = '.e-con.sc-sec.sc-black.sc-stars:not(.sc-still):not(.sc-fade-to-paper):not(.sc-fade-to-black)';
 const scrollDriven = window.CSS?.supports?.('animation-timeline: view()') ?? false;
 
 let observer = null;
@@ -28,6 +29,17 @@ function decorate() {
     signal.className = 'sc-signal-line';
     signal.setAttribute('aria-hidden', 'true');
     section.append(signal);
+  });
+  // Estrelas em duas camadas, que andam em velocidades diferentes. As seções
+  // de transição ficam de fora: o degradê delas já cobre as estrelas do fundo.
+  document.querySelectorAll(STARS).forEach((section) => {
+    if (section.querySelector(':scope > .sc-starfield')) return;
+    const field = document.createElement('div');
+    field.className = 'sc-starfield';
+    field.setAttribute('aria-hidden', 'true');
+    field.innerHTML = '<i class="sc-starfield__far"></i><i class="sc-starfield__near"></i>';
+    section.prepend(field);
+    section.classList.add('sc-starry');
   });
 }
 

@@ -93,6 +93,173 @@ html:not(.sc-motion) .sc-signal-line {
 	display: none;
 }
 
+/* ---------- Parallax (etapa 3) ----------
+ * Tudo ligado à rolagem por scroll-driven animations; sem suporte, nada se
+ * move e o layout é o de sempre. Usa as propriedades individuais translate e
+ * scale, que compõem com transform (hover da galeria, por exemplo).
+ */
+
+@keyframes sc-drift {
+	from { translate: 0 -40%; }
+	to { translate: 0 40%; }
+}
+
+@keyframes sc-drift-half {
+	from { translate: 0 -20%; }
+	to { translate: 0 20%; }
+}
+
+@keyframes sc-stars-far {
+	to { translate: 0 -20%; }
+}
+
+@keyframes sc-stars-near {
+	to { translate: 0 -60%; }
+}
+
+@keyframes sc-about-photo {
+	from { translate: 0 -20%; }
+	to { translate: 0 20%; }
+}
+
+@keyframes sc-about-stars {
+	from { translate: 0 300px; }
+	to { translate: 0 -300px; }
+}
+
+@keyframes sc-gallery-drift {
+	from { translate: 0 -28%; }
+	to { translate: 0 28%; }
+}
+
+@keyframes sc-hero-out {
+	to {
+		opacity: 0;
+		translate: 0 -70vh;
+	}
+}
+
+/* Estrelas: as mesmas do fundo de .sc-stars (site.css), separadas em duas
+   camadas. Mais brilhantes na de perto, que anda mais. */
+.sc-starfield {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.sc-starfield i {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 300%;
+	background-size: 420px 420px;
+}
+
+.sc-starfield__far {
+	background-image:
+		radial-gradient(1px 1px at 68% 42%, rgba(232, 244, 248, 0.4), transparent 60%),
+		radial-gradient(1px 1px at 86% 12%, rgba(232, 244, 248, 0.35), transparent 60%),
+		radial-gradient(1px 1px at 22% 58%, rgba(232, 244, 248, 0.3), transparent 60%);
+}
+
+.sc-starfield__near {
+	background-image:
+		radial-gradient(1px 1px at 12% 18%, rgba(232, 244, 248, 0.55), transparent 60%),
+		radial-gradient(1.5px 1.5px at 38% 76%, rgba(0, 229, 255, 0.5), transparent 60%);
+}
+
+html:not(.sc-motion) .sc-starfield {
+	display: none;
+}
+
+@supports (animation-timeline: view()) {
+	/* As estrelas saem do fundo da seção e vão para as camadas. */
+	.sc-motion .e-con.sc-sec.sc-black.sc-stars.sc-starry {
+		background-image: linear-gradient(var(--sc-rail-color), var(--sc-rail-color));
+		background-size: 1px 100%;
+		background-position: var(--sc-rail) 0;
+		background-repeat: no-repeat;
+	}
+
+	.sc-motion .sc-starry > :not(.sc-starfield, .sc-signal-line) {
+		position: relative;
+		z-index: 1;
+	}
+
+	.sc-motion .sc-starfield__far,
+	.sc-motion .sc-starfield__near {
+		animation: sc-stars-far linear both;
+		animation-timeline: --sc-sec;
+	}
+
+	.sc-motion .sc-starfield__near {
+		animation-name: sc-stars-near;
+	}
+
+	/* Live sets: a foto anda devagar atrás do vídeo. */
+	.sc-motion .sc-motion-on .sc-live {
+		view-timeline: --sc-live block;
+	}
+
+	.sc-motion .sc-motion-on .sc-live__bg img {
+		scale: 1.85;
+		animation: sc-drift linear both;
+		animation-timeline: --sc-live;
+	}
+
+	/* Hero: o texto sobe e some na saída; fundo, menu e letreiro ficam. */
+	.sc-motion .sc-motion-on .cosmicHero {
+		view-timeline: --sc-hero block;
+	}
+
+	.sc-motion .sc-motion-on .cosmicContent {
+		animation: sc-hero-out linear both;
+		animation-timeline: --sc-hero;
+		animation-range: exit 0% exit 70%;
+	}
+}
+
+@media (max-width: 767px) {
+	@supports (animation-timeline: view()) {
+		.sc-motion .sc-motion-on .sc-live__bg img {
+			animation-name: sc-drift-half;
+		}
+	}
+}
+
+/* Sobre e galeria: só a partir de 768 px. */
+@media (min-width: 768px) {
+	@supports (animation-timeline: view()) {
+		.sc-motion .sc-motion-on .sc-about {
+			view-timeline: --sc-about block;
+		}
+
+		.sc-motion .sc-motion-on .sc-about__frame img {
+			scale: 1.45;
+			animation: sc-about-photo linear both;
+			animation-timeline: --sc-about;
+		}
+
+		.sc-motion .sc-motion-on .sc-about__constellation {
+			animation: sc-about-stars linear both;
+			animation-timeline: --sc-about;
+		}
+
+		.sc-motion .sc-motion-on .sc-gallery__item a {
+			view-timeline: --sc-photo block;
+		}
+
+		.sc-motion .sc-motion-on .sc-gallery__item img {
+			scale: 1.6;
+			animation: sc-gallery-drift linear both;
+			animation-timeline: --sc-photo;
+		}
+	}
+}
+
 @media print {
 	.sc-motion [data-sc-reveal] {
 		opacity: 1 !important;

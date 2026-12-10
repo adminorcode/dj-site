@@ -963,6 +963,11 @@ body.elementor-template-canvas {
 	position: relative;
 }
 
+.sc-about__frame {
+	display: block;
+	overflow: hidden;
+}
+
 .sc-about__figure img {
 	display: block;
 	width: 100%;

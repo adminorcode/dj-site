@@ -208,14 +208,17 @@ aprovar a intensidade do parallax antes das entradas.
 
 ## Retomada
 
-**Último passo concluído:** etapa 2 (linha de sinal), 2026-12-09, na worktree
+**Último passo concluído:** etapa 3 (parallax), intensidade aprovada em
+2026-12-09 após dois aumentos, na worktree
 `.claude/worktrees/004-movimento-parallax`, com a stack própria `scorpion-004`
-em `http://localhost:8890`. As sugestões de D-01 a D-03 valem até revisão.  
+em `http://192.168.0.241:8890` (rede local). As sugestões de D-01 a D-03
+valem até revisão.  
 **Revisão:** etapa 1 em `a0fb907`; etapa 2 revisada em
-[`evidence/etapa2-review.json`](./evidence/etapa2-review.json).  
+[`evidence/etapa2-review.json`](./evidence/etapa2-review.json); etapa 3 em
+[`evidence/etapa3-review.json`](./evidence/etapa3-review.json).  
 **Bloqueio:** nenhum.  
-**Próxima ação:** etapa 3 (parallax), com o vídeo para aprovação da
-intensidade.
+**Próxima ação:** etapa 4 (entradas). Na etapa 6, medir no AC-11 a
+nebulosa do hero, que agora redesenha a cada quadro durante a rolagem.
 
 ## Sugestões de melhoria
 

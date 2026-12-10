@@ -306,7 +306,8 @@ class About extends Base {
 		}
 		$image = self::image_tag( $s['image'] ?? array(), 'large', '' );
 		if ( $image ) {
-			echo '<figure class="sc-about__figure">' . $image; // phpcs:ignore WordPress.Security.EscapeOutput
+			// A moldura recorta o parallax da foto sem invadir a legenda (plano 004).
+			echo '<figure class="sc-about__figure"><span class="sc-about__frame">' . $image . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput
 			if ( '' !== self::str( $s, 'caption' ) ) {
 				printf( '<figcaption class="sc-mono">%s</figcaption>', esc_html( self::str( $s, 'caption' ) ) );
 			}
