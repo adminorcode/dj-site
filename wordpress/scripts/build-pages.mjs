@@ -234,6 +234,8 @@ async function home() {
       widget('scorpion-merch', {
         limit: 3,
         button_label: t('Ver ↗', 'View ↗'),
+        all_label: t('Ver loja completa →', 'See the full shop →'),
+        all_link: link('/loja/'),
         empty_message: t(
           'O primeiro drop está a caminho.\nEntre na lista de sinal para saber antes.',
           'First drop is on the way.\nJoin the signal list to hear first.',

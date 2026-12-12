@@ -1345,24 +1345,50 @@ body.elementor-template-canvas {
 }
 
 .sc-merch__media {
+	position: relative;
+	isolation: isolate;
 	display: block;
 	aspect-ratio: 4 / 5;
 	background: var(--sc-paper-2);
 	overflow: hidden;
 }
 
-.sc-merch__media img {
+/* Sobras do quadro: a própria foto ampliada e desfocada (--sc-merch-fill vem do widget). */
+.sc-merch__media::before {
+	content: "";
+	position: absolute;
+	inset: -40px;
+	z-index: -1;
+	background: var(--sc-merch-fill, none) center / cover no-repeat;
+	filter: blur(28px) saturate(1.2);
+	opacity: 0.7;
+}
+
+/* Seletor com o card: `.elementor img { height: auto }` do Elementor tem peso
+   0,1,1 e carrega depois; com o mesmo peso, a foto ficava no tamanho natural.
+   `contain`: as fotos dos produtos têm proporções diferentes e `cover` cortava a
+   estampa (o logo da bandeira, por exemplo). */
+.sc-merch__card .sc-merch__media img {
 	width: 100%;
 	height: 100%;
-	object-fit: cover;
+	object-fit: contain;
 	display: block;
+	/* Enquadramento do editor do produto (Merch_Frame); o hover usa `transform`, que se soma a estes. */
+	translate: var(--sc-merch-x, 0) var(--sc-merch-y, 0);
+	scale: var(--sc-merch-zoom, 1);
+	transition: transform 0.4s ease;
+}
+
+.sc-merch__card:hover .sc-merch__media img {
+	transform: scale(1.04);
 }
 
 .sc-merch__row {
 	display: flex;
 	justify-content: space-between;
+	align-items: baseline;
 	gap: 12px;
-	margin-top: 16px;
+	margin: 16px 0 14px;
 }
 
 .sc-merch__name {
@@ -1372,8 +1398,32 @@ body.elementor-template-canvas {
 	text-decoration: none;
 }
 
+.sc-merch__row .sc-merch__price {
+	flex: none;
+	font-size: 17px;
+	font-weight: 700;
+}
+
+/* Botão sempre no pé do card, mesmo quando o nome quebra em duas linhas. */
 .sc-merch__card .sc-btn {
-	margin-top: 14px;
+	margin-top: auto;
+}
+
+/* Margem de baixo: o degradê para o preto da seção começa logo abaixo do conteúdo. */
+.sc-merch__all {
+	display: flex;
+	justify-content: center;
+	margin: 40px 0 64px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sc-merch__card .sc-merch__media img {
+		transition: none;
+	}
+
+	.sc-merch__card:hover .sc-merch__media img {
+		transform: none;
+	}
 }
 
 .sc-merch__empty {

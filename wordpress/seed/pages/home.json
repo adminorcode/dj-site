@@ -485,6 +485,12 @@
         "settings": {
           "limit": 3,
           "button_label": "Ver ↗",
+          "all_label": "Ver loja completa →",
+          "all_link": {
+            "url": "/loja/",
+            "is_external": "",
+            "nofollow": ""
+          },
           "empty_message": "O primeiro drop está a caminho.\nEntre na lista de sinal para saber antes.",
           "empty_label": "Entrar na lista ↓",
           "empty_link": {

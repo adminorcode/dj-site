@@ -45,7 +45,13 @@ test('home segue a ordem da D2, com âncoras, um h1 e sem rolagem lateral', asyn
   for (const card of await page.locator('.sc-merch__card').all()) {
     await expect(card).toContainText('R$');
     await expect(card.locator('a.sc-merch__name')).toHaveAttribute('href', /\/produto\//);
+    // Foto ocupa o quadro 4:5 (altura de layout; o zoom do enquadramento é transformação).
+    const [media, image] = await card.locator('.sc-merch__media, .sc-merch__media img').evaluateAll((nodes) => nodes.map((node) => node.offsetHeight));
+    expect(Math.abs(image - media)).toBeLessThan(2);
   }
+  const buttonTops = await page.locator('.sc-merch__card .sc-btn').evaluateAll((buttons) => buttons.map((button) => Math.round(button.getBoundingClientRect().top)));
+  expect(new Set(buttonTops).size, 'botões dos produtos alinhados').toBe(1);
+  await expect(page.locator('.sc-merch__all a')).toHaveAttribute('href', /\/loja\/$/);
   expect(errors).toEqual([]);
   // Na captura de página inteira, imagens com loading="lazy" fora da tela ficam vazias: carrega todas antes.
   await page.evaluate(async () => {
@@ -144,6 +150,45 @@ test('lista de sinal guarda a inscrição no WordPress e exporta CSV', async ({ 
   // Limpeza: manda a inscrição de teste para a lixeira.
   await page.goto(await row.locator('a.submitdelete').getAttribute('href'));
   await expect(page.locator('#the-list tr', { hasText: email })).toHaveCount(0);
+});
+
+test('enquadramento do produto no editor chega ao card de merch da home', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Editor do produto só no desktop');
+  test.setTimeout(90_000);
+  await page.goto('/');
+  const card = page.locator('.sc-merch__card').first();
+  const slug = new URL(await card.locator('a.sc-merch__name').getAttribute('href')).pathname;
+
+  await page.goto('/wp-login.php');
+  await page.locator('#user_login').fill(process.env.WORDPRESS_ADMIN_USER ?? 'admin');
+  await page.locator('#user_pass').fill(process.env.WORDPRESS_ADMIN_PASSWORD ?? 'password');
+  await page.locator('#wp-submit').click();
+  await page.waitForURL(/wp-admin/);
+  await page.goto(slug);
+  const productId = await page.evaluate(() => document.body.className.match(/postid-(\d+)/)?.[1]);
+  expect(productId).toBeTruthy();
+
+  const box = page.locator('#scorpion-merch-frame');
+  const values = async () => box.locator('[data-sc-frame-input]').evaluateAll((inputs) => Object.fromEntries(inputs.map((input) => [input.dataset.scFrameInput, input.value])));
+  const save = async (frame) => {
+    for (const [key, value] of Object.entries(frame)) await box.locator(`[data-sc-frame-input="${key}"]`).fill(String(value));
+    await page.locator('#publish').click();
+    await page.waitForURL(/message=1/);
+  };
+  await page.goto(`/wp-admin/post.php?post=${productId}&action=edit`);
+  await expect(box.locator('.sc-frame-editor__frame img')).toBeVisible();
+  const original = await values();
+
+  try {
+    await save({ zoom: 1.5, x: 10, y: -5 });
+    await expect(box.locator('.sc-frame-editor__frame')).toHaveAttribute('style', /--sc-merch-zoom: ?1\.5/);
+    await page.goto('/');
+    await expect(page.locator(`.sc-merch__media[href$="${slug}"]`)).toHaveAttribute('style', /--sc-merch-x:10%;--sc-merch-y:-5%;--sc-merch-zoom:1\.5/);
+  } finally {
+    await page.goto(`/wp-admin/post.php?post=${productId}&action=edit`);
+    await save(original);
+  }
+  expect(await values()).toEqual(original);
 });
 
 test('press kit tem um h1, links de volta à home e downloads válidos', async ({ page }) => {

@@ -4,6 +4,7 @@ namespace Scorpion\Core\Widgets;
 use Elementor\Controls_Manager;
 use Elementor\Repeater;
 use Scorpion\Core\I18n;
+use Scorpion\Core\Merch_Frame;
 use Scorpion\Core\Subscribers;
 
 defined( 'ABSPATH' ) || exit;
@@ -340,6 +341,8 @@ class Merch extends Base {
 		$this->notice( 'Mostra os produtos publicados no WooCommerce (Produtos → Adicionar novo). Sem produtos, aparece o aviso abaixo.' );
 		$this->add_control( 'limit', array( 'label' => 'Quantos produtos', 'type' => Controls_Manager::NUMBER, 'min' => 1, 'max' => 9, 'default' => 3 ) );
 		$this->text_control( 'button_label', 'Botão do produto', 'Ver ↗' );
+		$this->text_control( 'all_label', 'Link para a loja', 'Ver loja completa →', array( 'description' => 'Aparece abaixo dos produtos. Vazio esconde o link.' ) );
+		$this->url_control( 'all_link', 'Endereço da loja', '/loja/' );
 		$this->textarea_control( 'empty_message', 'Aviso sem produtos', 'O primeiro drop está a caminho. Entre na lista de sinal para saber antes.', array( 'separator' => 'before' ) );
 		$this->text_control( 'empty_label', 'Botão do aviso', 'Entrar na lista ↓' );
 		$this->url_control( 'empty_link', 'Link do botão do aviso', '#signal' );
@@ -377,10 +380,15 @@ class Merch extends Base {
 		foreach ( $products as $product ) {
 			$url   = get_permalink( $product->get_id() );
 			$image = $product->get_image_id() ? wp_get_attachment_image( $product->get_image_id(), 'woocommerce_single', false, array( 'loading' => 'lazy', 'decoding' => 'async' ) ) : '';
+			// A mesma foto, desfocada, preenche as sobras do quadro 4:5 (as fotos têm proporções diferentes);
+			// posição e zoom vêm da caixa "Enquadramento na home" do editor do produto.
+			$fill  = $product->get_image_id() ? (string) wp_get_attachment_image_url( $product->get_image_id(), 'woocommerce_single' ) : '';
+			$style = array_filter( array( '' !== $fill ? sprintf( "--sc-merch-fill:url('%s')", esc_url( $fill ) ) : '', Merch_Frame::style_vars( $product->get_id() ) ) );
+			$style = $style ? sprintf( ' style="%s"', esc_attr( implode( ';', $style ) ) ) : '';
 			echo '<article class="sc-merch__card">';
-			printf( '<a class="sc-merch__media" href="%s" tabindex="-1" aria-hidden="true">%s</a>', esc_url( $url ), $image ); // phpcs:ignore WordPress.Security.EscapeOutput
+			printf( '<a class="sc-merch__media" href="%s" tabindex="-1" aria-hidden="true"%s>%s</a>', esc_url( $url ), $style, $image ); // phpcs:ignore WordPress.Security.EscapeOutput
 			printf(
-				'<div class="sc-merch__row"><a class="sc-merch__name" href="%s">%s</a><span class="sc-mono">%s</span></div>',
+				'<div class="sc-merch__row"><a class="sc-merch__name" href="%s">%s</a><span class="sc-merch__price sc-mono">%s</span></div>',
 				esc_url( $url ),
 				esc_html( $product->get_name() ),
 				wp_kses_post( $product->get_price_html() )
@@ -390,6 +398,9 @@ class Merch extends Base {
 			echo '</article>';
 		}
 		echo '</div>';
+		if ( '' !== self::str( $s, 'all_label' ) ) {
+			printf( '<p class="sc-merch__all">%s</p>', $this->anchor( 'all', $s['all_link'] ?? array(), esc_html( self::str( $s, 'all_label' ) ), 'sc-btn sc-btn--ink' ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- atributos escapados pelo Elementor.
+		}
 	}
 }
 

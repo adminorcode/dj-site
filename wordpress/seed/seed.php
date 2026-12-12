@@ -251,7 +251,7 @@ $scorpion_seed(
 // conteúdo ainda for o que o seed gravou (hash em `_scorpion_seed_hash`).
 $scorpion_seed(
 	'pages',
-	6,
+	7,
 	static function (): void {
 		$media   = get_option( 'scorpion_seed_media', array() );
 		$resolve = static function ( $value ) use ( &$resolve, $media ) {
@@ -335,7 +335,7 @@ $scorpion_seed(
 // no painel do TranslatePress (status diferente de "não traduzido") é mantida.
 $scorpion_seed(
 	'translations',
-	4,
+	5,
 	static function (): void {
 		if ( ! class_exists( 'TRP_Translate_Press' ) ) {
 			WP_CLI::error( 'TranslatePress inativo: idiomas não configurados.' );
