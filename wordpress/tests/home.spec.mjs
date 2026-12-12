@@ -65,7 +65,7 @@ test('home segue a ordem da D2, com âncoras, um h1 e sem rolagem lateral', asyn
   await page.screenshot({ path: `.local/evidence/003-etapa4-home-${test.info().project.name}.png`, fullPage: true });
 });
 
-test('live sets: o player só carrega no clique e a lista troca o vídeo', async ({ page }) => {
+test('live sets: o player só carrega no clique e a lista troca o vídeo', async ({ page, baseURL }) => {
   await offlineYouTube(page);
   await page.goto('/#live');
   const live = page.locator('.sc-live');
@@ -75,7 +75,8 @@ test('live sets: o player só carrega no clique e a lista troca o vídeo', async
   await expect(live.locator('.sc-yt iframe')).toHaveAttribute('src', /^https:\/\/www\.youtube-nocookie\.com\/embed\/__URk5iOISE\?autoplay=1/);
 
   await live.locator('[data-sc-yt-switch="I-rOCZJ_Ksg"]').click();
-  await expect(page).toHaveURL(/localhost:8889\//);
+  // Continua na home (qualquer porta: a worktree do 004 usa outra).
+  await expect.poll(() => new URL(page.url()).origin + new URL(page.url()).pathname).toBe(`${new URL(baseURL).origin}/`);
   await expect(live.locator('.sc-yt iframe')).toHaveAttribute('src', /embed\/I-rOCZJ_Ksg/);
   await expect(live.locator('[data-sc-yt-caption]')).toHaveText('Garden Music Festival');
   await expect(live.locator('[data-sc-yt-switch="I-rOCZJ_Ksg"]')).toHaveAttribute('aria-current', 'true');

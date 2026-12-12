@@ -1,0 +1,72 @@
+{
+  "schema_version": 2,
+  "summary": "Etapa 4 do plano 004: entradas das seções. Base::reveal() marca cabeçalhos, lançamento e faixas, Sobre, destaque e lista do Live sets, próximo show e datas, fotos da galeria e cartões do Merch; Base::movement() imprime --sc-chars. O motion.css revela com opacidade e 48 px em 700 ms, escalonados por --sc-i, e anima os filhos do cabeçalho (marcador, máscara do título, digitação do rótulo). Transições só no estado .is-in; até 500 ms depois do load, o que aparece entra sem transição (âncora e recarga).",
+  "verdict": "approve",
+  "findings": [
+    {
+      "severity": "P3",
+      "file": "wordpress/src/motion.js",
+      "line": 21,
+      "title": "Rolagem antes do fim da carga entra sem animação",
+      "body": "Enquanto settled é falso (até 500 ms depois do load), tudo o que aparece entra sem transição. Quem rolar antes disso numa conexão lenta vê o conteúdo já pronto, sem animar. O conteúdo nunca fica escondido; só a animação se perde, o que foi preferido a animar sozinho na chegada por âncora."
+    },
+    {
+      "severity": "P3",
+      "file": "wordpress/wp-content/plugins/scorpion-core/assets/css/motion.css",
+      "line": 37,
+      "title": "sc-instant corta por dois quadros as transições dos descendentes",
+      "body": "A regra .sc-instant * zera as transições de tudo dentro do elemento revelado na chegada, incluindo o hover da galeria e do Merch, por dois quadros. Sem efeito perceptível, mas um hover nesse instante não anima."
+    }
+  ],
+  "scope": {
+    "base": "865e116 (etapa 3)",
+    "head": "865e116 + working tree (codex/004-movimento-parallax): git diff HEAD -- wordpress sha256 643dc41c8f4c331e1d682d18d4f782084c708c70a70c4e8678ed26bb1d7bdb0c, depois --sc-reveal de 800 ms para 700 ms",
+    "files": [
+      "wordpress/src/motion.js",
+      "wordpress/wp-content/plugins/scorpion-core/assets/build/motion.js",
+      "wordpress/wp-content/plugins/scorpion-core/assets/css/motion.css",
+      "wordpress/wp-content/plugins/scorpion-core/includes/widgets/class-base.php",
+      "wordpress/wp-content/plugins/scorpion-core/includes/widgets/class-section-widgets.php",
+      "wordpress/wp-content/plugins/scorpion-core/includes/widgets/class-feature-widgets.php",
+      "wordpress/tests/motion.spec.mjs"
+    ]
+  },
+  "checks": [
+    {
+      "cwd": "wordpress",
+      "argv": ["npm", "run", "assets:build"],
+      "status": "passed",
+      "evidence": "build/motion.js com 2,3 KB."
+    },
+    {
+      "cwd": "wordpress",
+      "argv": ["docker", "compose", "exec", "-T", "wordpress", "sh", "-c", "for f in .../includes/widgets/*.php; do php -l $f; done"],
+      "status": "passed",
+      "evidence": "Sem erros de sintaxe nos widgets."
+    },
+    {
+      "cwd": "wordpress",
+      "argv": ["npm", "run", "test:ui", "--", "tests/motion.spec.mjs", "tests/i18n.spec.mjs", "tests/home.spec.mjs"],
+      "status": "passed",
+      "evidence": "Primeira rodada: 56 passed, 3 skipped, 7 failed. Falhas nos testes novos (premissas: a primeira dobra de / é só o hero; o grupo .sc-head não some) e na linha de sinal do Firefox (scrollTo). i18n e home verdes. Corrigidos e reexecutados abaixo."
+    },
+    {
+      "cwd": "wordpress",
+      "argv": ["npm", "run", "test:ui", "--", "tests/motion.spec.mjs", "--project", "firefox"],
+      "status": "passed",
+      "evidence": "14 passed, com o scrollTo que repete até chegar."
+    },
+    {
+      "cwd": "wordpress",
+      "argv": ["npm", "run", "test:ui", "--", "tests/motion.spec.mjs", "--project", "desktop", "--project", "mobile"],
+      "status": "passed",
+      "evidence": "28 passed."
+    }
+  ],
+  "limitations": [
+    "editor.spec.mjs não rodou: o motion.js sai no editor e as marcações novas são só atributos.",
+    "A redução de --sc-reveal de 800 ms para 700 ms (teto do AC-08) foi depois da última rodada; muda só um valor de CSS.",
+    "A intensidade das entradas não foi vista pelo usuário."
+  ],
+  "blockers": []
+}

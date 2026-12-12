@@ -166,6 +166,58 @@ if ( 'local' === wp_get_environment_type() ) {
 			\Elementor\Plugin::$instance->files_manager->clear_cache();
 		}
 	);
+
+	// Página de teste do plano 004: dois títulos de seção numa seção preta,
+	// o primeiro com a opção "Movimento" no padrão (ligada) e o segundo com
+	// ela desligada. Pertence aos testes: subir a versão sobrescreve a página.
+	$scorpion_seed(
+		'fixture-motion',
+		1,
+		static function (): void {
+			$existing = get_page_by_path( 'scorpion-fixture-motion', OBJECT, 'page' );
+			$page_id  = $existing ? $existing->ID : wp_insert_post(
+				array(
+					'post_type'   => 'page',
+					'post_status' => 'publish',
+					'post_title'  => 'Fixture — movimento (testes)',
+					'post_name'   => 'scorpion-fixture-motion',
+				),
+				true
+			);
+			if ( is_wp_error( $page_id ) ) {
+				WP_CLI::error( $page_id->get_error_message() );
+			}
+			$header = static function ( string $id, string $title, array $extra = array() ): array {
+				return array(
+					'id'         => $id,
+					'elType'     => 'widget',
+					'widgetType' => 'scorpion-section-header',
+					'settings'   => array_merge( array( 'eyebrow' => '§00 · Teste', 'title' => $title ), $extra ),
+					'elements'   => array(),
+				);
+			};
+			$data = array(
+				array(
+					'id'       => 'fm00001',
+					'elType'   => 'container',
+					'settings' => array(
+						'content_width' => 'full',
+						'css_classes'   => 'sc-sec sc-black',
+					),
+					'elements' => array(
+						$header( 'fm00002', 'Com movimento' ),
+						$header( 'fm00003', 'Sem movimento', array( 'motion' => '' ) ),
+					),
+				),
+			);
+			update_post_meta( $page_id, '_wp_page_template', 'elementor_canvas' );
+			update_post_meta( $page_id, '_elementor_edit_mode', 'builder' );
+			update_post_meta( $page_id, '_elementor_template_type', 'wp-page' );
+			update_post_meta( $page_id, '_elementor_version', ELEMENTOR_VERSION );
+			update_post_meta( $page_id, '_elementor_data', wp_slash( wp_json_encode( $data ) ) );
+			\Elementor\Plugin::$instance->files_manager->clear_cache();
+		}
+	);
 }
 
 // Mídias do artista (fotos do press kit e quadros dos vídeos de festival) e os

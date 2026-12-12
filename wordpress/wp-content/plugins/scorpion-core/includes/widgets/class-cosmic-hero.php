@@ -16,6 +16,8 @@ defined( 'ABSPATH' ) || exit;
  */
 class Cosmic_Hero extends Widget_Base {
 
+	use Motion;
+
 	public function get_name(): string {
 		return 'scorpion-cosmic-hero';
 	}
@@ -37,7 +39,7 @@ class Cosmic_Hero extends Widget_Base {
 	}
 
 	public function get_script_depends(): array {
-		return array( 'scorpion-cosmic-hero' );
+		return array( 'scorpion-cosmic-hero', 'scorpion-motion' );
 	}
 
 	public function get_style_depends(): array {
@@ -47,6 +49,7 @@ class Cosmic_Hero extends Widget_Base {
 	protected function register_controls(): void {
 		$this->register_content_controls();
 		$this->register_navigation_controls();
+		$this->motion_control();
 		$this->register_style_controls();
 	}
 
@@ -336,7 +339,11 @@ class Cosmic_Hero extends Widget_Base {
 				<a <?php $this->print_render_attribute_string( 'scroll' ); ?>><?php echo esc_html( $s['scroll_label'] ); ?> <span aria-hidden="true">↓</span></a>
 			<?php endif; ?>
 			<?php if ( '' !== $ticker ) : ?>
-				<div class="cosmicTicker"><div class="tickerTrack"><span><?php echo esc_html( $ticker ); ?> · </span><span aria-hidden="true"><?php echo esc_html( $ticker ); ?> · </span></div></div>
+				<div class="cosmicTicker">
+					<div class="tickerTrack"><span><?php echo esc_html( $ticker ); ?> · </span><span aria-hidden="true"><?php echo esc_html( $ticker ); ?> · </span></div>
+					<?php // Pausa do letreiro (plano 004): o script mostra o botão quando há movimento. ?>
+					<button class="tickerToggle" type="button" aria-pressed="false" aria-label="<?php esc_attr_e( 'Pause ticker', 'scorpion-core' ); ?>" data-label-pause="<?php esc_attr_e( 'Pause ticker', 'scorpion-core' ); ?>" data-label-play="<?php esc_attr_e( 'Play ticker', 'scorpion-core' ); ?>" hidden><svg class="iconPause" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="iconPlay" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 1l9 5-9 5z"/></svg></button>
+				</div>
 			<?php endif; ?>
 		</header>
 		<?php

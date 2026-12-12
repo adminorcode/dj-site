@@ -60,11 +60,29 @@ Serviço `node` (profile `tools`, imagem Playwright) — nada de Node no host al
 | `npm run assets:watch` | o mesmo em modo watch |
 | `npm run test:ui` | Playwright (desktop 1440×900 e mobile 390×844) contra o site local |
 | `npm run test:ui -- tests/editor.spec.mjs` | só um arquivo de teste |
+| `npm run perf:hero` / `npm run perf:motion -- URL` | desempenho com o Chrome do host (Node e `node_modules` no host); o `perf:motion` grava `plans/004-movimento-parallax/evidence/performance.json` |
 
 A saída de `assets/build/` é versionada: rode `assets:build` antes de commitar
 mudanças em `src/`. Resultados e capturas ficam em `.local/` (fora do git).
 
 A página `/scorpion-fixture-hero/` só existe no ambiente local e serve aos testes.
+
+## Movimento das seções (plano 004)
+
+Parallax, linha de sinal, entradas e microinterações ficam em
+`assets/css/motion.css` e `src/motion.js`. Nada se move sem a classe
+`sc-motion` no `<html>`, que o script só põe com JavaScript, sem
+`prefers-reduced-motion: reduce` e fora do editor do Elementor.
+
+- **Por widget:** cada widget Scorpion tem a seção "Movimento" no painel. Com
+  ela desligada, o widget fica parado (sem a classe `sc-motion-on`).
+- **Por seção:** a classe `sc-still` no contêiner (aba Avançado) tira a linha
+  de sinal e as estrelas em camadas daquela seção.
+- **Em tudo:** o filtro `scorpion_motion_enabled` desliga o movimento do site
+  sem editar páginas: `add_filter( 'scorpion_motion_enabled', '__return_false' );`.
+- **Não use as "Entrance animations" do Elementor** (aba Avançado → Efeitos de
+  movimento) nos widgets Scorpion: eles já têm entrada própria, e as duas
+  juntas escondem o conteúdo duas vezes.
 
 ## Loja
 

@@ -67,6 +67,7 @@ class Section_Header extends Base {
 			)
 		);
 		$this->end_controls_section();
+		$this->motion_control();
 	}
 
 	protected function render(): void {
@@ -76,12 +77,12 @@ class Section_Header extends Base {
 		$mark  = (string) ( $s['mark'] ?? 'solid' );
 		$meta  = self::str( $s, 'meta' );
 		$title = self::str( $s, 'title' );
-		printf( '<div class="sc-head sc-head--%s">', esc_attr( $size ) );
+		printf( '<div class="sc-head sc-head--%s"%s>', esc_attr( $size ), self::reveal() ); // phpcs:ignore WordPress.Security.EscapeOutput -- atributos fixos.
 		if ( 'none' !== $mark ) {
 			printf( '<span class="sc-mark%s" aria-hidden="true"></span>', 'outline' === $mark ? ' sc-mark--outline' : '' );
 		}
 		if ( '' !== self::str( $s, 'movement' ) ) {
-			printf( '<span class="sc-movement" aria-hidden="true">%s</span>', esc_html( self::str( $s, 'movement' ) ) );
+			echo self::movement( self::str( $s, 'movement' ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- escapado em movement().
 		}
 		echo '<div class="sc-head__main">';
 		if ( 'compact' === $size ) {
@@ -162,6 +163,7 @@ class Music extends Base {
 		$this->text_control( 'more_label', 'Link final', 'Todas as músicas no YouTube ↗', array( 'separator' => 'before' ) );
 		$this->url_control( 'more_link', 'Destino do link final' );
 		$this->end_controls_section();
+		$this->motion_control();
 	}
 
 	protected function render(): void {
@@ -176,7 +178,7 @@ class Music extends Base {
 
 	private function render_release( array $s ): void {
 		$title = self::str( $s, 'release_title' );
-		echo '<article class="sc-release">';
+		echo '<article class="sc-release"' . self::reveal() . '>'; // phpcs:ignore WordPress.Security.EscapeOutput
 		$cover = self::image_tag( $s['cover'] ?? array(), 'medium_large', sprintf( /* translators: %s: release title */ __( 'Cover: %s', 'scorpion-core' ), $title ), array( 'class' => 'sc-release__cover' ) );
 		echo $cover ? $cover : '<div class="sc-release__cover" aria-hidden="true"></div>'; // phpcs:ignore WordPress.Security.EscapeOutput -- gerado por wp_get_attachment_image/image_tag.
 		echo '<div>';
@@ -215,7 +217,7 @@ class Music extends Base {
 		printf( '<th scope="col">%s</th><th scope="col" style="width:48px"><span class="screen-reader-text">%s</span></th></tr></thead><tbody>', esc_html__( 'Length', 'scorpion-core' ), esc_html__( 'Play', 'scorpion-core' ) );
 		foreach ( $tracks as $index => $track ) {
 			$title = trim( (string) $track['title'] );
-			echo '<tr>';
+			echo '<tr' . self::reveal( $index + 1 ) . '>'; // phpcs:ignore WordPress.Security.EscapeOutput
 			printf( '<td class="sc-mono sc-dim">%s</td>', esc_html( self::number( $index ) ) );
 			printf( '<td><span class="sc-track__title">%s</span>', esc_html( $title ) );
 			if ( '' !== trim( (string) ( $track['version'] ?? '' ) ) ) {
@@ -293,6 +295,7 @@ class About extends Base {
 			)
 		);
 		$this->end_controls_section();
+		$this->motion_control();
 	}
 
 	protected function render(): void {
@@ -303,13 +306,14 @@ class About extends Base {
 		}
 		$image = self::image_tag( $s['image'] ?? array(), 'large', '' );
 		if ( $image ) {
-			echo '<figure class="sc-about__figure">' . $image; // phpcs:ignore WordPress.Security.EscapeOutput
+			// A moldura recorta o parallax da foto sem invadir a legenda (plano 004).
+			echo '<figure class="sc-about__figure"' . self::reveal() . '><span class="sc-about__frame">' . $image . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput
 			if ( '' !== self::str( $s, 'caption' ) ) {
 				printf( '<figcaption class="sc-mono">%s</figcaption>', esc_html( self::str( $s, 'caption' ) ) );
 			}
 			echo '</figure>';
 		}
-		echo '<div class="sc-about__body">';
+		echo '<div class="sc-about__body"' . self::reveal( 1 ) . '>'; // phpcs:ignore WordPress.Security.EscapeOutput
 		if ( '' !== self::str( $s, 'eyebrow' ) ) {
 			printf( '<p class="sc-eyebrow sc-mono">%s</p>', esc_html( self::str( $s, 'eyebrow' ) ) );
 		}
@@ -359,6 +363,7 @@ class Gallery extends Base {
 		$this->add_control( 'photos', array( 'label' => 'Fotos (a 1ª fica maior)', 'type' => Controls_Manager::GALLERY, 'default' => array() ) );
 		$this->text_control( 'more_label', 'Texto do link com o total ({n} = fotos restantes)', '+{n} fotos · abrir galeria →' );
 		$this->end_controls_section();
+		$this->motion_control();
 	}
 
 	/**
@@ -392,7 +397,8 @@ class Gallery extends Base {
 			$caption = $id ? trim( (string) wp_get_attachment_caption( $id ) ) : '';
 			$caption = '' !== $caption ? $caption : ( $id ? (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) : '' );
 			printf(
-				'<figure class="sc-gallery__item"><a href="%s" data-elementor-open-lightbox="yes" data-elementor-lightbox-slideshow="%s" data-elementor-lightbox-index="%d">%s</a><figcaption class="sc-mono">F%s%s</figcaption></figure>',
+				'<figure class="sc-gallery__item"%s><a href="%s" data-elementor-open-lightbox="yes" data-elementor-lightbox-slideshow="%s" data-elementor-lightbox-index="%d">%s</a><figcaption class="sc-mono">F%s%s</figcaption></figure>',
+				self::reveal( (int) $index ), // phpcs:ignore WordPress.Security.EscapeOutput
 				esc_url( self::image_url( $photo, 'full' ) ),
 				esc_attr( $group ),
 				(int) $index,
@@ -565,7 +571,7 @@ class Quick_Bar extends Base {
 	}
 
 	public function get_script_depends(): array {
-		return array( 'scorpion-site' );
+		return array( 'scorpion-site', 'scorpion-motion' );
 	}
 
 	protected function register_controls(): void {

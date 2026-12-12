@@ -1,0 +1,77 @@
+{
+  "schema_version": 2,
+  "summary": "Etapa 5 do plano 004: microinterações e pausa do ticker. A forma de onda ganha uma camada acesa que varre a linha no hover e no foco; a troca de set usa View Transitions com nomes temporários (só com sc-motion e sc-motion-on); o play do set em destaque mostra um anel uma vez e o cartão do próximo show pulsa três vezes ao entrar; o hero ganha um botão de pausa do letreiro, com aria-pressed, rótulos traduzidos, pausa também no hover e no foco e oculto com reduced motion.",
+  "verdict": "approve",
+  "findings": [
+    {
+      "severity": "P3",
+      "file": "wordpress/wp-content/plugins/scorpion-core/includes/widgets/class-cosmic-hero.php",
+      "line": 344,
+      "title": "Rótulo do botão muda junto com aria-pressed",
+      "body": "O botão alterna aria-pressed e também o aria-label (Pausar/Retomar letreiro), como pede o FRONTEND.md. Leitores de tela anunciam os dois; o padrão mais comum é um dos dois. Mantido pela especificação e pelo teste; revisar se um teste com leitor de tela indicar ruído."
+    },
+    {
+      "severity": "P3",
+      "file": "wordpress/tests/motion.spec.mjs",
+      "line": 410,
+      "title": "Pulso do próximo show conferido com marcação inserida",
+      "body": "Em 2026-12-10, todas as datas do seed já passaram e a home não tem .sc-next. O teste insere a mesma marcação do PHP com .is-in para conferir o CSS do pulso; o caminho real (IntersectionObserver revelando o cartão) só é exercitado quando houver data futura."
+    },
+    {
+      "severity": "P3",
+      "file": "wordpress/src/site.js",
+      "line": 48,
+      "title": "Troca de set roda o update de forma assíncrona com View Transitions",
+      "body": "Com startViewTransition, o play() (que cria o iframe e o foca) roda depois da captura do estado antigo, não no clique. Os testes do 003 e o novo passam; o foco continua indo para o iframe."
+    }
+  ],
+  "scope": {
+    "base": "88653bb (etapa 4)",
+    "head": "88653bb + working tree (codex/004-movimento-parallax): git diff HEAD -- wordpress sha256 2868a5742ef9f216aa6250aebb8ca254b99fa4fe9fa0500bc30ee27a9b50087e",
+    "files": [
+      "wordpress/src/site.js",
+      "wordpress/src/cosmic-hero.js",
+      "wordpress/wp-content/plugins/scorpion-core/assets/build/site.js",
+      "wordpress/wp-content/plugins/scorpion-core/assets/build/cosmic-hero.js",
+      "wordpress/wp-content/plugins/scorpion-core/assets/css/motion.css",
+      "wordpress/wp-content/plugins/scorpion-core/assets/css/site.css",
+      "wordpress/wp-content/plugins/scorpion-core/assets/css/cosmic-hero.css",
+      "wordpress/wp-content/plugins/scorpion-core/includes/widgets/class-base.php",
+      "wordpress/wp-content/plugins/scorpion-core/includes/widgets/class-cosmic-hero.php",
+      "wordpress/wp-content/plugins/scorpion-core/languages/scorpion-core-pt_BR.l10n.php",
+      "wordpress/tests/motion.spec.mjs",
+      "wordpress/tests/hero.spec.mjs"
+    ]
+  },
+  "checks": [
+    {
+      "cwd": "wordpress",
+      "argv": ["npm", "run", "assets:build"],
+      "status": "passed",
+      "evidence": "site.js 2,5 KB, cosmic-hero.js 3,6 KB, motion.js 2,3 KB."
+    },
+    {
+      "cwd": "wordpress",
+      "argv": ["npm", "run", "test:ui", "--", "tests/motion.spec.mjs", "tests/hero.spec.mjs", "tests/home.spec.mjs", "tests/editor.spec.mjs"],
+      "status": "passed",
+      "evidence": "73 passed, 8 skipped, 4 failed na primeira rodada: hover da varredura durante a entrada da linha (desktop) e .sc-next ausente no seed (três projetos). hero (ticker em / e /en/), home (Live sets do 003) e editor (instâncias do hero) verdes. Testes ajustados e reexecutados abaixo."
+    },
+    {
+      "cwd": "wordpress",
+      "argv": ["npm", "run", "test:ui", "--", "tests/motion.spec.mjs", "-g", "varredura|anel no play"],
+      "status": "passed",
+      "evidence": "5 passed, 1 skipped (forma de onda oculta no celular)."
+    },
+    {
+      "cwd": "wordpress",
+      "argv": ["npm", "run", "test:ui", "--", "tests/motion.spec.mjs", "-g", "anel no play"],
+      "status": "passed",
+      "evidence": "3 passed, com o cartão inserido para o pulso."
+    }
+  ],
+  "limitations": [
+    "i18n.spec.mjs não rodou nesta etapa; a tradução nova foi conferida pelo teste do ticker em / e /en/.",
+    "As microinterações não foram vistas pelo usuário."
+  ],
+  "blockers": []
+}

@@ -173,6 +173,36 @@
 }
 .tickerTrack { display: inline-flex; min-width: max-content; animation: cosmicTicker 18s linear infinite; }
 .tickerTrack span { display: inline-block; }
+.cosmicTicker.isPaused .tickerTrack,
+.cosmicTicker:hover .tickerTrack,
+.cosmicTicker:focus-within .tickerTrack,
+.isOffscreen .tickerTrack,
+.isOffscreen .cosmicButton::after { animation-play-state: paused; }
+
+/* Pausa do letreiro: 32 × 32 px, à direita, sobre a faixa. */
+.tickerToggle {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-top: -16px;
+  padding: 0;
+  border: 1px solid currentColor;
+  background-color: inherit; /* a cor da faixa vem do controle do widget */
+  color: inherit;
+  cursor: pointer;
+}
+.tickerToggle[hidden] { display: none; }
+.tickerToggle svg { width: 12px; height: 12px; fill: currentColor; }
+.tickerToggle .iconPlay,
+.tickerToggle[aria-pressed='true'] .iconPause { display: none; }
+.tickerToggle[aria-pressed='true'] .iconPlay { display: block; }
+/* A faixa recorta o que passa dela: o foco fica por dentro do botão. */
+.cosmicHero .tickerToggle:focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }
 
 /* Foco */
 .cosmicHero :focus-visible { outline: 3px solid #aaff00; outline-offset: 5px; }
@@ -217,5 +247,6 @@
   .tickerTrack { display: block; min-width: 0; animation: none; }
   .cosmicTicker { white-space: normal; max-height: 7em; overflow-y: auto; }
   .cosmicTicker span[aria-hidden='true'] { display: none; }
+  .tickerToggle { display: none; }
   .cosmicHero .cosmicScroll { bottom: 110px; }
 }

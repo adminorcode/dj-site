@@ -34,12 +34,12 @@
 | Troca de set com e sem View Transitions; specs do 003 continuam verdes | ✔ | ✔ | ✔ |
 | Pausa do ticker: clique, teclado, `aria-pressed`, rótulo em `/` e `/en/`, oculto com reduced motion | ✔ | ✔ | — |
 | Controle "Movimento" desligado no editor → widget estático | ✔ | — | — |
-| Editor: preview sem `sc-motion`; uma `.sc-signal` por seção após 5 edições | ✔ | — | — |
+| Editor: preview sem `sc-motion`; uma `.sc-signal-line` por seção após 5 edições | ✔ | — | — |
 | Sem rolagem lateral de 360 a 1920 px nos dois idiomas | varredura existente do 003 | | |
 
 "Condicional" significa que o teste lê `CSS.supports('animation-timeline: view()')`
 na página. Com suporte, exige o movimento. Sem suporte, exige o estado
-estático (transform `none`, `.sc-signal` e `.sc-starfield` ausentes) e
+estático (transform `none`, `.sc-signal-line` e `.sc-starfield` ausentes) e
 nenhum erro no console (AC-12).
 
 ## Specs e comandos
@@ -78,7 +78,7 @@ const centerOn = (page, y) => page.evaluate((v) => v - innerHeight / 2, y);
    `#live`, que é `sc-flush`, centraliza o topo, o meio e o fim da seção e
    confere a fração visível ≈ 0, ≈ 0,5 e 1, com tolerância de 0,1. Confere a
    cor em `#music` (ciano) e em `#about` (`rgb(2, 6, 9)`). Exige uma única
-   `.sc-signal` por `.e-con.sc-sec`.
+   `.sc-signal-line` por `.e-con.sc-sec`.
 5. `parallax do Live sets`. Em 5 posições da rolagem pela seção, o `transform`
    da foto muda e o `getBoundingClientRect()` da foto contém o da
    `.sc-live`. No projeto `mobile`, a translação máxima fica abaixo de 5%.
@@ -118,7 +118,7 @@ const centerOn = (page, y) => page.evaluate((v) => v - innerHeight / 2, y);
   publica, para devolver o estado do seed.
 - `preview do editor sem movimento`: o `<html>` do iframe não tem
   `sc-motion`. Depois de 5 edições de texto no título de seção, há no máximo
-  uma `.sc-signal` por seção (zero, porque o script sai no editor).
+  uma `.sc-signal-line` por seção (zero, porque o script sai no editor).
 
 ### Comandos (em `wordpress/`)
 

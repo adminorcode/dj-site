@@ -9,6 +9,8 @@
  *   sc-paper          fundo papel (#e8f4f8)
  *   sc-fade-to-paper  preto que vira papel no fim  sc-fade-to-black  o inverso
  *   sc-flush          sem respiro (seções de foto, que desenham a própria linha)
+ *   sc-still          sem movimento na seção: linha de sinal e estrelas paradas
+ *                     (motion.css, plano 004)
  */
 
 :root {
@@ -585,6 +587,25 @@ body.elementor-template-canvas {
 	opacity: 1;
 }
 
+/* Varredura: camada acesa por cima, recortada até o hover ou o foco da linha.
+   A transição fica em motion.css, só sem reduced motion. */
+.sc-wave {
+	position: relative;
+	display: block;
+}
+
+.sc-track__wave--sweep {
+	position: absolute;
+	inset: 0;
+	clip-path: inset(0 100% 0 0);
+	pointer-events: none;
+}
+
+.sc-tracks tr:hover .sc-track__wave--sweep,
+.sc-tracks tr:focus-within .sc-track__wave--sweep {
+	clip-path: inset(0);
+}
+
 .sc-track__play {
 	width: 48px;
 	padding: 0;
@@ -767,6 +788,9 @@ body.elementor-template-canvas {
 	min-height: 72px;
 	padding: 0 32px;
 	background: var(--sc-lime);
+	/* Cor própria: o .sc-sec a { color: inherit } vence a do link e deixava o
+	   texto claro sobre o limão. */
+	color: var(--sc-abyss);
 	font-family: var(--sc-mono);
 	font-size: 14px;
 	letter-spacing: 0.08em;
@@ -959,6 +983,11 @@ body.elementor-template-canvas {
 	grid-column: span 5;
 	margin: 0;
 	position: relative;
+}
+
+.sc-about__frame {
+	display: block;
+	overflow: hidden;
 }
 
 .sc-about__figure img {
@@ -1816,9 +1845,9 @@ body.elementor-template-canvas {
 		display: grid;
 		grid-auto-flow: column;
 		grid-auto-columns: 1fr;
-		background: rgba(2, 6, 9, 0.92);
-		-webkit-backdrop-filter: blur(10px);
-		backdrop-filter: blur(10px);
+		/* Sem backdrop-filter: com 92 % de opacidade o desfoque quase não
+		   aparecia, e a barra fixa o recalculava a cada quadro da rolagem. */
+		background: rgba(2, 6, 9, 0.94);
 		border: 1px solid rgba(0, 229, 255, 0.35);
 		transition: transform 0.3s ease, opacity 0.3s ease;
 	}
@@ -1846,6 +1875,22 @@ body.elementor-template-canvas {
 		position: static;
 		margin: 0;
 	}
+}
+
+/* ---------- Seções fora da tela ----------
+   O navegador pula estilo, layout e pintura das seções longe da tela; no
+   celular isso tirou as tarefas longas da rolagem (plano 004, etapa 6).
+   "auto" guarda a altura real desde a primeira pintura; o motion.js só põe
+   sc-lazy depois da carga, para a âncora (/#live) não ser posicionada com
+   alturas estimadas. A seção com a barra rápida fica de fora: a contenção
+   prenderia o position: fixed. Os filhos que passam da seção (estrelas,
+   foto do live) já são recortados por um pai com overflow: hidden. */
+.e-con.sc-sec:not(:has(.sc-quickbar)) {
+	contain-intrinsic-size: auto 900px;
+}
+
+.sc-lazy .e-con.sc-sec:not(:has(.sc-quickbar)) {
+	content-visibility: auto;
 }
 
 /* ---------- Barra superior (press kit) ---------- */

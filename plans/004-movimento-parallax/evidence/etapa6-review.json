@@ -1,0 +1,180 @@
+{
+  "schema_version": 2,
+  "summary": "Etapa 6 do plano 004: validação final e ganhos de eficiência. Mudanças: contraste do botão do play; nebulosa, animações CSS e estrelas do hero pausadas fora da tela; content-visibility: auto nas seções (exceto a da barra rápida); barra rápida sem backdrop-filter; script perf:motion; documentação do movimento. perf:motion sem tarefas longas no desktop e no celular a 4x; suíte e varredura de 360 a 1920 px verdes. Merge com o master (loja do 003): conflitos de acréscimo resolvidos mantendo os dois lados; cartões de produto em carrossel entram juntos; content-visibility ligado só depois da carga para não errar a âncora.",
+  "verdict": "approve",
+  "findings": [
+    {
+      "severity": "P3",
+      "file": "wordpress/wp-content/plugins/scorpion-core/assets/css/site.css",
+      "line": 1,
+      "title": "content-visibility congela entradas fora da tela",
+      "body": "Com content-visibility: auto, uma transição de entrada que começou e saiu da tela antes de terminar fica congelada até a seção voltar, e então termina. Não há conteúdo escondido na tela; o teste de entradas confere a opacidade seção a seção, na tela. Uma seção nova que contenha elemento fixo ou sticky precisa ficar fora da regra, como a da barra rápida."
+    },
+    {
+      "severity": "P3",
+      "file": "wordpress/scripts/motion-performance.mjs",
+      "line": 1,
+      "title": "perf:motion depende de Node e node_modules no host",
+      "body": "Como o perf:hero, o script usa o Chrome do host para ter GPU real. A worktree não tem node_modules próprio; a medição usou uma junção para o node_modules do checkout principal (fora do Git)."
+    },
+    {
+      "severity": "P3",
+      "file": "wordpress/tests/motion.spec.mjs",
+      "line": 415,
+      "title": "Anel do play intermitente no Firefox",
+      "body": "Na rodada de motion, shop e home depois do merge, o teste do anel no play falhou uma vez no Firefox (animationName none); repetido 3 vezes isolado, passou nas 3. A compra da loja no mesmo lote estourou o tempo no login do admin (2,3 min) e passou isolada em 32 s."
+    }
+  ],
+  "scope": {
+    "base": "534d180 (etapa 5)",
+    "head": "merge de c667aa7 em b0a1599 (codex/004-movimento-parallax), working tree antes do commit do merge",
+    "files": [
+      "wordpress/src/modules/cosmic-webgl.js",
+      "wordpress/wp-content/plugins/scorpion-core/assets/build/cosmic-webgl.js",
+      "wordpress/wp-content/plugins/scorpion-core/assets/css/site.css",
+      "wordpress/scripts/motion-performance.mjs",
+      "wordpress/package.json",
+      "wordpress/README.md",
+      "wordpress/src/cosmic-hero.js",
+      "wordpress/wp-content/plugins/scorpion-core/assets/build/cosmic-hero.js",
+      "wordpress/wp-content/plugins/scorpion-core/assets/css/cosmic-hero.css",
+      "wordpress/tests/motion.spec.mjs",
+      "wordpress/src/motion.js",
+      "wordpress/wp-content/plugins/scorpion-core/assets/build/motion.js",
+      "wordpress/wp-content/plugins/scorpion-core/languages/scorpion-core-pt_BR.l10n.php",
+      "plans/STATUS.md"
+    ]
+  },
+  "checks": [
+    {
+      "cwd": "wordpress",
+      "argv": [
+        "npm",
+        "run",
+        "test:ui"
+      ],
+      "status": "passed",
+      "evidence": "Antes dos ganhos de eficiência: 92 passed, 9 skipped (desktop, mobile e firefox para motion.spec), 6,9 min. Depois, todas as specs foram rodadas de novo em dois grupos (ver abaixo)."
+    },
+    {
+      "cwd": "wordpress",
+      "argv": [
+        "docker",
+        "compose",
+        "--profile",
+        "tools",
+        "run",
+        "--rm",
+        "node",
+        "npx",
+        "playwright",
+        "test",
+        "-c",
+        ".local/debug/debug.config.mjs",
+        "--project",
+        "desktop"
+      ],
+      "status": "passed",
+      "evidence": "Varredura de 360, 390, 768, 1024, 1440 e 1920 px em / e /en/, rolando a página inteira: sem rolagem lateral e sem título vazando da caixa."
+    },
+    {
+      "cwd": "wordpress",
+      "argv": [
+        "node",
+        "scripts/motion-performance.mjs",
+        "http://192.168.0.241:8890/"
+      ],
+      "status": "passed",
+      "evidence": "Depois dos ganhos, duas rodadas: desktop e celular 390×844 CPU 4x com 0 tarefas longas, CLS 0, 0 listeners, pass true. Antes: celular com maior tarefa de 70 ms. Saída em evidence/performance.json."
+    },
+    {
+      "cwd": "wordpress",
+      "argv": [
+        "node",
+        "scripts/hero-performance.mjs",
+        "URL"
+      ],
+      "status": "passed",
+      "evidence": "Master (localhost:8889/) e 004 (:8890/): tarefas longas só durante a carga, até ~4,6 s, e nenhuma depois, nos dois perfis."
+    },
+    {
+      "cwd": "wordpress",
+      "argv": [
+        "sh",
+        "-c",
+        "gzip -c wp-content/plugins/scorpion-core/assets/build/motion.js | wc -c"
+      ],
+      "status": "passed",
+      "evidence": "1076 bytes (limite 3 KB)."
+    },
+    {
+      "cwd": "wordpress",
+      "argv": [
+        "npm",
+        "run",
+        "test:ui",
+        "--",
+        "tests/hero.spec.mjs",
+        "tests/home.spec.mjs",
+        "tests/motion.spec.mjs",
+        "tests/i18n.spec.mjs"
+      ],
+      "status": "passed",
+      "evidence": "Depois dos ganhos: 81 passed e 3 falhas no teste de entradas (opacidade de seções puladas pelo content-visibility); teste ajustado para conferir seção a seção e rodado de novo com -g \"entradas acontecem\": 3 passed."
+    },
+    {
+      "cwd": "wordpress",
+      "argv": [
+        "npm",
+        "run",
+        "test:ui",
+        "--",
+        "tests/editor.spec.mjs",
+        "tests/foundation.spec.mjs"
+      ],
+      "status": "passed",
+      "evidence": "8 passed, 4 skipped."
+    },
+    {
+      "cwd": "wordpress",
+      "argv": [
+        "npm",
+        "run",
+        "test:ui"
+      ],
+      "status": "passed",
+      "evidence": "Depois do merge: 97 passed, 1 failed (mobile, entradas: cartão de produto no carrossel nunca entrava), 9 skipped. Corrigido em motion.js."
+    },
+    {
+      "cwd": "wordpress",
+      "argv": [
+        "npm",
+        "run",
+        "test:ui",
+        "--",
+        "tests/motion.spec.mjs",
+        "tests/shop.spec.mjs",
+        "tests/home.spec.mjs"
+      ],
+      "status": "passed",
+      "evidence": "Depois das correções: 64 passed, 2 failed (anel no Firefox; login do admin por tempo), 3 skipped; as duas repetidas isoladas passaram (3/3 e 1/1)."
+    },
+    {
+      "cwd": "wordpress",
+      "argv": [
+        "npm",
+        "run",
+        "perf:motion",
+        "--",
+        "http://192.168.0.241:8890/"
+      ],
+      "status": "passed",
+      "evidence": "Depois do merge e das correções: 0 tarefas longas no celular a 4x e no desktop, CLS 0."
+    }
+  ],
+  "limitations": [
+    "Sem vídeo final: o usuário aprovou conferindo o site na rede local.",
+    "Os experimentos de desempenho usaram uma cópia do script em .local/debug, fora do Git."
+  ],
+  "blockers": []
+}

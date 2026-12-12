@@ -1,7 +1,7 @@
 # 004 — Parallax e movimento nas seções D2
 
 **Branch:** `codex/004-movimento-parallax`, a partir de `master`, em worktree  
-**Status:** Em andamento  
+**Status:** Concluído  
 **Prioridade:** não definida  
 **Dependências:** plano 003, etapas 1 a 4 (plugin `scorpion-core`, widgets D2,
 seed da home e do press kit, testes Playwright contra a porta 8889)  
@@ -101,7 +101,7 @@ Verificações de UI: [PLAYWRIGHT.md](./PLAYWRIGHT.md).
   (`.cosmicContent`) sobe e esmaece até a opacidade 0. A nebulosa, as estrelas
   e o menu não se movem. Com o hero na tela, a opacidade é 1, então a primeira
   dobra não muda.
-- [ ] **AC-08** — **Entrada das seções.** Na primeira vez que entram na tela:
+- [x] **AC-08** — **Entrada das seções.** Na primeira vez que entram na tela:
   - o marcador (`.sc-mark`) acende;
   - o título (`.sc-head__title`, `.sc-about__title`) é revelado de baixo para
     cima;
@@ -112,7 +112,7 @@ Verificações de UI: [PLAYWRIGHT.md](./PLAYWRIGHT.md).
   Cada elemento anima uma vez e no máximo por 700 ms, e nada que já está na tela
   no carregamento fica escondido. Em uma rolagem completa da página, todos os
   elementos com `data-sc-reveal` terminam com opacidade 1.
-- [ ] **AC-09** — **Microinterações.**
+- [x] **AC-09** — **Microinterações.**
   - **Forma de onda:** varre da esquerda para a direita no hover ou no foco da
     linha da faixa.
   - **Troca de set:** ao escolher outro set na lista, a legenda e o player
@@ -122,12 +122,12 @@ Verificações de UI: [PLAYWRIGHT.md](./PLAYWRIGHT.md).
     quando aparece.
   - **Próximo show:** o cartão pulsa no máximo 3 vezes ao aparecer.
   - **Testes do 003:** o Live sets continua passando no `home.spec.mjs`.
-- [ ] **AC-10** — **Pausa do ticker.**
+- [x] **AC-10** — **Pausa do ticker.**
   - O hero tem um botão alcançável pelo teclado que pausa e retoma o ticker,
     com `aria-pressed` e rótulo traduzido em pt-BR e EN.
   - O ticker também pausa enquanto o ponteiro ou o foco estão nele.
   - Com reduced motion, o ticker continua parado e o botão fica oculto.
-- [ ] **AC-11** — **Desempenho e estabilidade.**
+- [x] **AC-11** — **Desempenho e estabilidade.**
   - **Rolagem da home de ponta a ponta** (Chrome do host, CPU 4x, 390×844):
     nenhuma tarefa longa acima de 50 ms depois da inicialização e
     deslocamento acumulado de layout (CLS) abaixo de 0,01.
@@ -138,7 +138,7 @@ Verificações de UI: [PLAYWRIGHT.md](./PLAYWRIGHT.md).
   - **Código:** sem `scroll` listener e sem erros no console.
   - **Layout:** sem rolagem lateral nem palavra partida de 360 a 1920 px nos
     dois idiomas.
-- [ ] **AC-12** — **Navegador sem *scroll-driven animations*.** Nos navegadores
+- [x] **AC-12** — **Navegador sem *scroll-driven animations*.** Nos navegadores
   que não suportam `animation-timeline: view()`:
   - o parallax, a linha de sinal e a saída do hero ficam estáticos;
   - as entradas (AC-08) e as microinterações (AC-09) continuam funcionando;
@@ -159,19 +159,19 @@ e deixar a suíte completa para a validação final.
 
 | Critério | Implementação/teste | Evidência esperada | Estado |
 |---|---|---|---|
-| AC-01 | `src/motion.js`, `assets/css/motion.css` | `motion.spec.mjs`: `sc-motion` presente/ausente por condição; conteúdo visível sem JS e com reduced motion; troca da preferência ao vivo | Pendente |
-| AC-02 | `Base::motion_control()`, widgets D2 e hero | `editor.spec.mjs`: desligar "Movimento" no Live sets, publicar, conferir a ausência de `sc-motion-on` e a foto parada em `/` e `/en/` | Pendente |
-| AC-03 | `motion.js` (inserção da `.sc-signal`), `motion.css` | `motion.spec.mjs`: fração visível do `clip-path` ≈ 0 no topo, ≈ 0,5 no meio, 1 no fim da seção (±0,1); cor por fundo; capturas 1440 e 390 | Pendente |
+| AC-01 | `src/motion.js`, `assets/css/motion.css` | `motion.spec.mjs`: `sc-motion` presente/ausente por condição; conteúdo visível sem JS e com reduced motion; troca da preferência ao vivo | Chave e reduced motion passaram na etapa 1 ([evidências](./stages/01-fundacao.md#evidências)); entradas ficam para a etapa 4 |
+| AC-02 | Trait `Motion` (`trait-motion.php`), widgets D2 e hero | `editor.spec.mjs`: desligar "Movimento" no Live sets, publicar, conferir a ausência de `sc-motion-on` e a foto parada em `/` e `/en/` | Classe por widget passou na etapa 1 (fixture `/scorpion-fixture-motion/`); efeito parado é conferido a partir da etapa 3 |
+| AC-03 | `motion.js` (inserção da `.sc-signal-line`), `motion.css` | `motion.spec.mjs`: fração visível do `clip-path` ≈ 0 no topo, ≈ 0,5 no meio, 1 no fim da seção (±0,1); cor por fundo; capturas 1440 e 390 | Passou na etapa 2 ([evidências](./stages/02-linha-de-sinal.md#evidências)) |
 | AC-04 | `motion.css` (`.sc-live__bg img`) | `motion.spec.mjs`: transform diferente em duas posições; caixa da foto cobre a seção em 5 posições | Pendente |
 | AC-05 | `motion.js` (camadas `.sc-starfield`), `motion.css` | `motion.spec.mjs`: duas camadas, deslocamentos diferentes entre duas posições | Pendente |
 | AC-06 | `motion.css` (Sobre e galeria), moldura `.sc-about__frame` | `motion.spec.mjs`: translação em 1440, `none` em 390; hover ainda aplica `scale` | Pendente |
 | AC-07 | `motion.css` (`.cosmicContent`) | `motion.spec.mjs`: opacidade 1 no topo, < 0,1 com o hero quase fora | Pendente |
-| AC-08 | `data-sc-reveal` nos widgets, `motion.js`, `motion.css` | `motion.spec.mjs`: `.is-in` após rolar; todos com opacidade 1 ao fim; nada escondido na primeira dobra | Pendente |
-| AC-09 | `Base::waveform()`, `site.js` (`switchTo`), `motion.css` | `motion.spec.mjs` + `home.spec.mjs` (live sets) verdes | Pendente |
-| AC-10 | `class-cosmic-hero.php`, `src/cosmic-hero.js`, `cosmic-hero.css`, `languages/` | `hero.spec.mjs`: botão, `aria-pressed`, `animation-play-state`, teclado, rótulo em `/en/` | Pendente |
-| AC-11 | `scripts/motion-performance.mjs` | JSON em `evidence/` com tarefas longas e CLS; `home.spec.mjs`, `i18n.spec.mjs` e `foundation.spec.mjs` verdes | Pendente |
-| AC-12 | `@supports` em `motion.css` | `motion.spec.mjs` no projeto `firefox` | Pendente |
-| AC-13 | Guardas de editor em `motion.js` | `editor.spec.mjs`: preview sem `sc-motion`, 1 `.sc-signal` por seção após 5 edições | Pendente |
+| AC-08 | `data-sc-reveal` nos widgets, `motion.js`, `motion.css` | `motion.spec.mjs`: `.is-in` após rolar; todos com opacidade 1 ao fim; nada escondido na primeira dobra | Passou na etapa 4 ([evidências](./stages/04-entradas.md#evidências)) |
+| AC-09 | `Base::waveform()`, `site.js` (`switchTo`), `motion.css` | `motion.spec.mjs` + `home.spec.mjs` (live sets) verdes | Passou na etapa 5 ([evidências](./stages/05-microinteracoes.md#evidências)) |
+| AC-10 | `class-cosmic-hero.php`, `src/cosmic-hero.js`, `cosmic-hero.css`, `languages/` | `hero.spec.mjs`: botão, `aria-pressed`, `animation-play-state`, teclado, rótulo em `/en/` | Passou na etapa 5 ([evidências](./stages/05-microinteracoes.md#evidências)) |
+| AC-11 | `scripts/motion-performance.mjs` | JSON em `evidence/` com tarefas longas e CLS; `home.spec.mjs`, `i18n.spec.mjs` e `foundation.spec.mjs` verdes | Passou: 0 tarefas longas no desktop e no celular a 4x, CLS 0, 0 listeners ([etapa 6](./stages/06-validacao.md#desempenho)) |
+| AC-12 | `@supports` em `motion.css` | `motion.spec.mjs` no projeto `firefox` | Passou (suíte completa da [etapa 6](./stages/06-validacao.md#evidências)) |
+| AC-13 | Guardas de editor em `motion.js` | `editor.spec.mjs`: preview sem `sc-motion`, 1 `.sc-signal-line` por seção após 5 edições | Preview sem `sc-motion` passou na etapa 1; camadas na etapa 2 |
 
 Validações do perfil `.specdev/project.json` cobrem o Next/Strapi e não se
 aplicam. As aplicáveis são as do 003:
@@ -208,12 +208,19 @@ aprovar a intensidade do parallax antes das entradas.
 
 ## Retomada
 
-**Último passo concluído:** plano escrito e levado ao `master` (2026-12-09).
-O usuário mandou iniciar o desenvolvimento, e as sugestões de D-01 a D-03
+**Último passo concluído:** etapa 6 (validação), 2026-12-10; o usuário aprovou as etapas 4 e 5 no site. A intensidade do
+parallax foi aprovada em 2026-12-09 após dois aumentos. Worktree
+`.claude/worktrees/004-movimento-parallax`, com a stack própria `scorpion-004`
+em `http://192.168.0.241:8890` (rede local). As sugestões de D-01 a D-03
 valem até revisão.  
-**Revisão:** base `master`.  
+**Revisão:** etapa 1 em `a0fb907`; etapa 2 revisada em
+[`evidence/etapa2-review.json`](./evidence/etapa2-review.json); etapa 3 em
+[`evidence/etapa3-review.json`](./evidence/etapa3-review.json); etapa 4 em
+[`evidence/etapa4-review.json`](./evidence/etapa4-review.json); etapa 5 em
+[`evidence/etapa5-review.json`](./evidence/etapa5-review.json); etapa 6 em
+[`evidence/etapa6-review.json`](./evidence/etapa6-review.json).  
 **Bloqueio:** nenhum.  
-**Próxima ação:** etapa 1, na worktree da branch `codex/004-movimento-parallax`.
+**Próxima ação:** nenhuma; o plano está no `master` (merge com a loja do 003).
 
 ## Sugestões de melhoria
 

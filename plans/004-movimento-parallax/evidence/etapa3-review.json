@@ -1,0 +1,155 @@
+{
+  "schema_version": 2,
+  "summary": "Etapa 3 do plano 004, na intensidade aprovada pelo usuário após dois aumentos: parallax por scroll-driven animations na foto do Live sets (±40%, ±20% no celular, scale 1.85), estrelas da seção Música em duas camadas (.sc-starfield, 300% da altura, sobem 20% e 60%), foto (±20%) e constelação (±300 px) do Sobre e fotos da galeria (±28%), só ≥ 768 px, e saída do texto do hero (70% da tela). A nebulosa WebGL do hero flui 2,5× mais rápido e recebe a rolagem (uScroll) para andar a 30% da página, respeitando sc-motion e sc-motion-on. Sem suporte a scroll-driven animations, o CSS não move nada e as estrelas ficam no fundo da seção.",
+  "verdict": "approve",
+  "findings": [
+    {
+      "severity": "P3",
+      "file": "wordpress/wp-content/plugins/scorpion-core/assets/css/site.css",
+      "line": 683,
+      "title": "Foto do Live sets ocupa só a parte de cima da seção (anterior ao 004)",
+      "body": "O height: 100% de .sc-live__bg img perde para o height: auto das imagens do Elementor, então a foto cobre ~60% da seção e o degradê a funde ao fundo. O plano previa que a foto sempre contivesse a seção; o teste passou a exigir só que a borda de cima nunca descole do topo, que é o que aparece. Corrigir o height mudaria o visual aprovado no 003 e fica fora desta etapa."
+    },
+    {
+      "severity": "P3",
+      "file": "wordpress/src/motion.js",
+      "line": 15,
+      "title": "Seções sc-stars com degradê de transição ficam sem camadas",
+      "body": "No press kit, a seção sc-black sc-stars sc-fade-to-paper já não mostrava estrelas (o degradê vence o fundo de sc-stars). Inserir camadas acima do degradê poria estrelas claras sobre o papel; por isso o seletor exclui sc-fade-to-paper e sc-fade-to-black, mantendo o visual de hoje."
+    },
+    {
+      "severity": "P3",
+      "file": "wordpress/tests/motion.spec.mjs",
+      "line": 262,
+      "title": "Caminho sem suporte segue coberto só pela simulação de CSS.supports",
+      "body": "A simulação desliga o que o JS insere (linha de sinal e estrelas), mas não o @supports do CSS, que controla o parallax do Live sets, Sobre, galeria e hero. Esses ficam dentro de @supports (animation-timeline: view()); sem navegador real sem suporte na imagem, a garantia é por leitura do CSS."
+    },
+    {
+      "severity": "P3",
+      "file": "wordpress/src/modules/cosmic-webgl.js",
+      "line": 40,
+      "title": "Nebulosa redesenha a cada quadro durante a rolagem",
+      "body": "Para o parallax não engasgar, o loop renderiza em todo quadro em que a rolagem mudou (parada, segue a 30 fps). No celular o shader já usa 3 oitavas e pixel ratio 0,75, mas o custo em CPU 4x ainda não foi medido; fica para a medição do AC-11 na etapa 6."
+    },
+    {
+      "severity": "P3",
+      "file": "wordpress/wp-content/plugins/scorpion-core/assets/css/motion.css",
+      "line": 208,
+      "title": "Zoom alto nas fotos com parallax",
+      "body": "Para a translação maior não mostrar borda, as fotos ganham scale 1.85 (Live sets), 1.45 (Sobre) e 1.6 (galeria). Fotos de resolução baixa podem perder nitidez; foi aceito junto com a intensidade."
+    }
+  ],
+  "scope": {
+    "base": "3105fe6 (rede local, depois das etapas 1 e 2)",
+    "head": "3105fe6 + working tree (codex/004-movimento-parallax): git diff HEAD sha256 6ed20805e7ea1067c3f83aa8e33a1b9fa1d86710ca31d3b2badef56c7ec8e7d6",
+    "files": [
+      "wordpress/src/motion.js",
+      "wordpress/wp-content/plugins/scorpion-core/assets/css/motion.css",
+      "wordpress/wp-content/plugins/scorpion-core/assets/build/motion.js",
+      "wordpress/wp-content/plugins/scorpion-core/assets/css/site.css",
+      "wordpress/wp-content/plugins/scorpion-core/includes/widgets/class-section-widgets.php",
+      "wordpress/tests/motion.spec.mjs",
+      "wordpress/src/lib/shaders.js",
+      "wordpress/src/modules/cosmic-webgl.js",
+      "wordpress/wp-content/plugins/scorpion-core/assets/build/cosmic-webgl.js"
+    ]
+  },
+  "checks": [
+    {
+      "cwd": "wordpress",
+      "argv": [
+        "npm",
+        "run",
+        "assets:build"
+      ],
+      "status": "passed",
+      "evidence": "build/motion.js com 1,9 KB."
+    },
+    {
+      "cwd": "wordpress",
+      "argv": [
+        "npm",
+        "run",
+        "test:ui",
+        "--",
+        "tests/motion.spec.mjs",
+        "tests/editor.spec.mjs",
+        "--project",
+        "firefox",
+        "--project",
+        "desktop"
+      ],
+      "status": "passed",
+      "evidence": "26 passed. Primeira rodada (motion, 3 projetos): falhas no Live sets (premissa de cobertura total, ver P3) e no teste sem suporte (asserção de scale fora do alcance da simulação); ambos ajustados."
+    },
+    {
+      "cwd": "wordpress",
+      "argv": [
+        "npm",
+        "run",
+        "test:ui",
+        "--",
+        "tests/motion.spec.mjs",
+        "-g",
+        "Live sets|sem scroll-driven"
+      ],
+      "status": "passed",
+      "evidence": "6 passed (desktop, mobile, firefox) depois do ajuste."
+    },
+    {
+      "cwd": "wordpress",
+      "argv": [
+        "npm",
+        "run",
+        "test:ui",
+        "--",
+        "tests/home.spec.mjs",
+        "tests/hero.spec.mjs",
+        "tests/i18n.spec.mjs",
+        "--project",
+        "desktop",
+        "--project",
+        "mobile"
+      ],
+      "status": "passed",
+      "evidence": "32 passed, 4 skipped: 003 segue verde com a moldura nova do Sobre e a saída do hero."
+    },
+    {
+      "cwd": "wordpress",
+      "argv": [
+        "docker",
+        "compose",
+        "--profile",
+        "tools",
+        "run",
+        "--rm",
+        "node",
+        "npx",
+        "playwright",
+        "test",
+        "-c",
+        ".local/record/record.config.mjs"
+      ],
+      "status": "passed",
+      "evidence": "2 passed; vídeos .local/evidence/004-etapa3-rolagem-desktop.webm e 004-etapa3-rolagem-celular.webm (fora do Git). Gravados na primeira intensidade, depois aumentada."
+    },
+    {
+      "cwd": "wordpress",
+      "argv": [
+        "npm",
+        "run",
+        "test:ui",
+        "--",
+        "tests/motion.spec.mjs",
+        "tests/hero.spec.mjs"
+      ],
+      "status": "passed",
+      "evidence": "44 passed, 1 skipped (desktop, mobile, firefox) na intensidade final, com os limites do teste do Live sets ajustados ao scale 1.85."
+    }
+  ],
+  "limitations": [
+    "A intensidade final foi conferida pelo usuário direto no site, sem novo vídeo nem medição de desempenho.",
+    "home.spec, i18n.spec e editor.spec não rodaram de novo após o aumento; a mudança final só altera valores de CSS e o shader do hero."
+  ],
+  "blockers": []
+}

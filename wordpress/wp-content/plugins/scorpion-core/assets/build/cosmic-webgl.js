@@ -4117,6 +4117,7 @@ varying vec2 vUv;
 uniform float uTime;
 uniform vec2 uResolution;
 uniform vec2 uMouse;
+uniform float uScroll; // rolagem em pixels do buffer (parallax)
 
 float hash(vec2 p) {
   return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
@@ -4144,8 +4145,10 @@ float fbm(vec2 p) {
 }
 
 void main() {
-  vec2 uv = (gl_FragCoord.xy * 2.0 - uResolution) / min(uResolution.x, uResolution.y);
-  float t = uTime * 0.035;
+  vec2 view = (gl_FragCoord.xy * 2.0 - uResolution) / min(uResolution.x, uResolution.y);
+  // Parallax: o g\xE1s anda a 30% da p\xE1gina (desce 70% do que a p\xE1gina sobe).
+  vec2 uv = view + vec2(0.0, uScroll * 0.7 * 2.0 / min(uResolution.x, uResolution.y));
+  float t = uTime * 0.09;
   vec2 p = uv * 1.35 + vec2(t * 0.5, -t * 0.22) + uMouse * 0.04;
 
   // domain-warped fbm for flowing gas
@@ -4167,7 +4170,7 @@ void main() {
   col += vec3(0.0, 0.42, 0.52) * exp(-d * d * 3.6) * 0.34;
 
   // vignette
-  float vig = smoothstep(1.4, 0.35, length(uv));
+  float vig = smoothstep(1.4, 0.35, length(view));
   col *= mix(0.5, 1.0, vig);
 
   // dither to suppress banding
@@ -4175,5 +4178,5 @@ void main() {
 
   gl_FragColor = vec4(col, 1.0);
 }
-`;var Cc=()=>window.innerWidth<768,Ac=()=>Cc()?Oo.replace("i < 5","i < 3"):Oo,wc=()=>Math.min(window.devicePixelRatio||1,Cc()?.75:1.5);function $_(i){let e=new oa({antialias:!1,powerPreference:"low-power"});e.setPixelRatio(wc()),i.appendChild(e.domElement);let t=new Wi,n=new ni(-1,1,1,-1,0,1),s={uTime:{value:0},uResolution:{value:new Be},uMouse:{value:new Be}},r=new ti(2,2),a=new Et({vertexShader:Ec,fragmentShader:Ac(),uniforms:s});t.add(new Pt(r,a));let o=0,c=0,l=!1,u=!1,p=()=>{let A=Ac();a.fragmentShader!==A&&(a.fragmentShader=A,a.needsUpdate=!0),e.setPixelRatio(wc()),e.setSize(i.clientWidth,i.clientHeight,!1),s.uResolution.value.copy(e.getDrawingBufferSize(new Be))},h=A=>s.uMouse.value.set(A.clientX/window.innerWidth*2-1,A.clientY/window.innerHeight*2-1),g=A=>{if(!(u||document.hidden||l)){if(!i.isConnected){d();return}A-c>=33&&(s.uTime.value=A/1e3,e.render(t,n),c=A),o=requestAnimationFrame(g)}},x=()=>{cancelAnimationFrame(o),!u&&!document.hidden&&!l&&(o=requestAnimationFrame(g))},S=A=>{A.preventDefault(),l=!0,cancelAnimationFrame(o),e.domElement.style.display="none"},m=()=>{l=!1,e.domElement.style.display="",x()};p(),window.addEventListener("resize",p),window.addEventListener("mousemove",h,{passive:!0}),document.addEventListener("visibilitychange",x),e.domElement.addEventListener("webglcontextlost",S),e.domElement.addEventListener("webglcontextrestored",m),x();function d(){u||(u=!0,cancelAnimationFrame(o),window.removeEventListener("resize",p),window.removeEventListener("mousemove",h),document.removeEventListener("visibilitychange",x),e.domElement.removeEventListener("webglcontextlost",S),e.domElement.removeEventListener("webglcontextrestored",m),r.dispose(),a.dispose(),e.dispose(),e.forceContextLoss(),e.domElement.remove())}return d}export{$_ as createNebula};
+`;var Cc=()=>window.innerWidth<768,Ac=()=>Cc()?Oo.replace("i < 5","i < 3"):Oo,wc=()=>Math.min(window.devicePixelRatio||1,Cc()?.75:1.5);function $_(i){let e=new oa({antialias:!1,powerPreference:"low-power"});e.setPixelRatio(wc()),i.appendChild(e.domElement);let t=new Wi,n=new ni(-1,1,1,-1,0,1),s={uTime:{value:0},uResolution:{value:new Be},uMouse:{value:new Be},uScroll:{value:0}},r=new ti(2,2),a=new Et({vertexShader:Ec,fragmentShader:Ac(),uniforms:s});t.add(new Pt(r,a));let o=0,c=0,l=!1,u=!1,p=!1,h=!0,g=()=>{let b=Ac();a.fragmentShader!==b&&(a.fragmentShader=b,a.needsUpdate=!0),e.setPixelRatio(wc()),e.setSize(i.clientWidth,i.clientHeight,!1),s.uResolution.value.copy(e.getDrawingBufferSize(new Be))},x=b=>s.uMouse.value.set(b.clientX/window.innerWidth*2-1,b.clientY/window.innerHeight*2-1),S=()=>{let w=document.documentElement.classList.contains("sc-motion")&&i.closest(".sc-motion-on")?window.scrollY*e.getPixelRatio():0;w!==s.uScroll.value&&(s.uScroll.value=w,u=!0)},m=b=>{if(!(p||document.hidden||l||!h)){if(!i.isConnected){E();return}S(),(u||b-c>=33)&&(s.uTime.value=b/1e3,e.render(t,n),c=b,u=!1),o=requestAnimationFrame(m)}},d=()=>{cancelAnimationFrame(o),!p&&!document.hidden&&!l&&h&&(o=requestAnimationFrame(m))},A="IntersectionObserver"in window?new IntersectionObserver(([b])=>{h=b.isIntersecting,d()}):null,C=b=>{b.preventDefault(),l=!0,cancelAnimationFrame(o),e.domElement.style.display="none"},y=()=>{l=!1,e.domElement.style.display="",d()};g(),S(),window.addEventListener("resize",g),window.addEventListener("mousemove",x,{passive:!0}),document.addEventListener("visibilitychange",d),e.domElement.addEventListener("webglcontextlost",C),e.domElement.addEventListener("webglcontextrestored",y),A?.observe(i),d();function E(){p||(p=!0,cancelAnimationFrame(o),A?.disconnect(),window.removeEventListener("resize",g),window.removeEventListener("mousemove",x),document.removeEventListener("visibilitychange",d),e.domElement.removeEventListener("webglcontextlost",C),e.domElement.removeEventListener("webglcontextrestored",y),r.dispose(),a.dispose(),e.dispose(),e.forceContextLoss(),e.domElement.remove())}return E}export{$_ as createNebula};
 /*! For license information please see cosmic-webgl.js.LEGAL.txt */

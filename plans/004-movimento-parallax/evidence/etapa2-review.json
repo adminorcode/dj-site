@@ -1,0 +1,74 @@
+{
+  "schema_version": 2,
+  "summary": "Etapa 2 do plano 004: linha de sinal (.sc-signal-line) inserida pelo motion.js nas seções com linha lateral e animada por scroll-driven animations (clip-path ligado a view-timeline da seção). A primeira versão usava a classe .sc-signal, que já era a do formulário da lista de sinal: o CSS novo posicionava e recortava o formulário, e o teste 'lista de sinal' do 003 quebrou. Corrigido com o nome .sc-signal-line antes do commit; specs do 003 e do 004 verdes.",
+  "verdict": "approve",
+  "findings": [
+    {
+      "severity": "P3",
+      "file": "wordpress/tests/motion.spec.mjs",
+      "line": 127,
+      "title": "AC-12 coberto por simulação, não por um navegador real sem suporte",
+      "body": "Chromium e o Firefox da imagem do Playwright 1.65.2 suportam animation-timeline: view(). O teste força CSS.supports a responder falso, o que cobre o caminho do motion.js (não insere a camada), mas não o @supports do CSS. Como a camada não existe sem o script, o @supports não tem o que esconder; risco baixo."
+    },
+    {
+      "severity": "P3",
+      "file": "wordpress/wp-content/plugins/scorpion-core/assets/css/motion.css",
+      "line": 87,
+      "title": "Intervalo 'cover 50vh' depende de comprimento em animation-range",
+      "body": "Validado no Chromium e no Firefox da imagem (frações 0, 0,5 e 1 com tolerância 0,1 em #music, #live, #about e #dates). Safari não foi testado; se interpretar diferente, a linha só preenche em outro ritmo, sem afetar o conteúdo."
+    }
+  ],
+  "scope": {
+    "base": "a0fb907 (etapa 1)",
+    "head": "a0fb907 + working tree (codex/004-movimento-parallax): git diff HEAD sha256 a442578f16bb8fabb08aec0fd7ae5daf549418c0c74237eef6db1d5483f2cb88",
+    "files": [
+      "wordpress/src/motion.js",
+      "wordpress/wp-content/plugins/scorpion-core/assets/css/motion.css",
+      "wordpress/wp-content/plugins/scorpion-core/assets/build/motion.js",
+      "wordpress/wp-content/plugins/scorpion-core/assets/css/site.css",
+      "wordpress/tests/motion.spec.mjs",
+      "wordpress/tests/editor.spec.mjs",
+      "plans/004-movimento-parallax/FRONTEND.md",
+      "plans/004-movimento-parallax/PLAYWRIGHT.md",
+      "plans/004-movimento-parallax/README.md",
+      "plans/004-movimento-parallax/stages/02-linha-de-sinal.md"
+    ]
+  },
+  "checks": [
+    {
+      "cwd": "wordpress",
+      "argv": ["npm", "run", "assets:build"],
+      "status": "passed",
+      "evidence": "build/motion.js com 1,5 KB, contendo sc-signal-line."
+    },
+    {
+      "cwd": "wordpress",
+      "argv": ["docker", "compose", "up", "-d", "--build", "--wait"],
+      "status": "passed",
+      "evidence": "scorpion-004-wordpress-1 Healthy com o build novo."
+    },
+    {
+      "cwd": "wordpress",
+      "argv": ["npm", "run", "test:ui", "--", "tests/motion.spec.mjs"],
+      "status": "passed",
+      "evidence": "21 passed (desktop, mobile, firefox), incluindo 'linha de sinal acompanha o centro da tela' e 'navegador sem scroll-driven animations'. Rodada anterior, ainda com .sc-signal: 3 falhas no teste sem suporte (contava o formulário)."
+    },
+    {
+      "cwd": "wordpress",
+      "argv": ["npm", "run", "test:ui", "--", "tests/home.spec.mjs", "tests/i18n.spec.mjs", "--project", "desktop", "--project", "mobile"],
+      "status": "passed",
+      "evidence": "21 passed, 3 skipped. A rodada com .sc-signal teve timeout em 'lista de sinal guarda a inscrição'; com o nome novo, verde."
+    },
+    {
+      "cwd": "wordpress",
+      "argv": ["npm", "run", "test:ui", "--", "tests/editor.spec.mjs", "--project", "desktop", "-g", "Movimento"],
+      "status": "passed",
+      "evidence": "1 passed: preview do editor sem sc-motion e sem .sc-signal-line."
+    }
+  ],
+  "limitations": [
+    "Safari/WebKit não foi rodado; o plano só exige desktop, mobile (Chromium) e Firefox.",
+    "Capturas da linha pela metade em #about: .local/evidence/004-etapa2-sinal-{desktop,mobile,firefox}.png (fora do Git)."
+  ],
+  "blockers": []
+}

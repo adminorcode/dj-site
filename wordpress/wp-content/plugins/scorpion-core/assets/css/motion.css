@@ -1,0 +1,433 @@
+/*
+ * Movimento das seções D2 (plano 004).
+ *
+ * Tudo o que esconde ou move algo fica sob .sc-motion, a chave que o
+ * build/motion.js põe no <html> só com JavaScript, sem reduced motion e fora
+ * do editor do Elementor. Sem ela, este arquivo não muda nada na página.
+ *
+ *   .sc-motion-on     wrapper de widget com a opção "Movimento" ligada (padrão)
+ *   [data-sc-reveal]  elemento que entra uma vez ao aparecer na tela
+ *   --sc-i            posição na sequência (0 a 5)
+ *   --sc-chars        letras do rótulo vertical (passos da digitação)
+ *   .sc-instant       entra sem transição (chegada por âncora ou recarga)
+ *   sc-still          classe de contêiner: sem linha de sinal nem estrelas
+ */
+
+:root {
+	--sc-ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+	--sc-reveal: 700ms;
+	--sc-stagger: 90ms;
+	--sc-reveal-y: 48px;
+}
+
+/* ---------- Entradas ----------
+ * As transições ficam só no estado .is-in: esconder é instantâneo (sem
+ * fade-out ao ligar a chave) e só a entrada anima.
+ */
+
+.sc-motion .sc-motion-on [data-sc-reveal].is-in {
+	transition:
+		opacity var(--sc-reveal) var(--sc-ease-out),
+		translate var(--sc-reveal) var(--sc-ease-out);
+	transition-delay: calc(var(--sc-i, 0) * var(--sc-stagger));
+}
+
+.sc-motion .sc-motion-on [data-sc-reveal]:not(.is-in) {
+	opacity: 0;
+	translate: 0 var(--sc-reveal-y);
+}
+
+/* Chegada da página (âncora, rolagem restaurada): entra sem transição. */
+.sc-motion .sc-instant,
+.sc-motion .sc-instant * {
+	transition: none !important;
+}
+
+/* Cabeçalho de seção: o grupo fica parado e os filhos entram. O marcador
+   acende, o título é revelado por uma máscara de baixo para cima e o rótulo
+   vertical é digitado, letra a letra (--sc-chars vem do PHP). */
+.sc-motion .sc-motion-on .sc-head[data-sc-reveal]:not(.is-in) {
+	opacity: 1;
+	translate: none;
+}
+
+.sc-motion .sc-motion-on .sc-head[data-sc-reveal].is-in .sc-mark {
+	transition: scale 400ms var(--sc-ease-out);
+}
+
+.sc-motion .sc-motion-on .sc-head[data-sc-reveal]:not(.is-in) .sc-mark {
+	scale: 0;
+}
+
+.sc-motion .sc-motion-on .sc-head[data-sc-reveal].is-in .sc-mark::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	box-shadow: 0 0 0 2px var(--sc-cyan), 0 0 18px 4px var(--sc-cyan);
+	opacity: 0;
+	animation: sc-mark-glow 1.2s var(--sc-ease-out) 200ms;
+	pointer-events: none;
+}
+
+.sc-motion .sc-motion-on .sc-paper .sc-head[data-sc-reveal].is-in .sc-mark::after,
+.sc-motion .sc-paper .sc-motion-on .sc-head[data-sc-reveal].is-in .sc-mark::after {
+	box-shadow: 0 0 0 2px var(--sc-abyss), 0 0 18px 4px rgba(2, 6, 9, 0.35);
+}
+
+@keyframes sc-mark-glow {
+	30% { opacity: 1; }
+	to { opacity: 0; }
+}
+
+.sc-motion .sc-motion-on .sc-head[data-sc-reveal].is-in .sc-head__title,
+.sc-motion .sc-motion-on .sc-about__body[data-sc-reveal].is-in .sc-about__title {
+	clip-path: inset(-0.5em);
+	transition:
+		clip-path 700ms var(--sc-ease-out) 150ms,
+		translate 700ms var(--sc-ease-out) 150ms;
+}
+
+.sc-motion .sc-motion-on .sc-head[data-sc-reveal]:not(.is-in) .sc-head__title,
+.sc-motion .sc-motion-on .sc-about__body[data-sc-reveal]:not(.is-in) .sc-about__title {
+	clip-path: inset(0 -0.5em 100% -0.5em);
+	translate: 0 0.3em;
+}
+
+/* O rótulo está girado 180°: o recorte cresce a partir do topo local, que na
+   tela é a base, então o texto aparece de baixo para cima, na ordem da leitura. */
+.sc-motion .sc-motion-on .sc-head[data-sc-reveal].is-in .sc-movement {
+	clip-path: inset(0);
+	transition: clip-path 600ms steps(var(--sc-chars, 12), end) 350ms;
+}
+
+.sc-motion .sc-motion-on .sc-head[data-sc-reveal]:not(.is-in) .sc-movement {
+	clip-path: inset(0 0 100% 0);
+}
+
+/* ---------- Linha de sinal ----------
+ * Traço de 1 px sobre a linha lateral (inserido pelo motion.js como
+ * .sc-signal-line) que se preenche de cima para baixo: vazio com o topo da seção
+ * no centro da tela, cheio quando o fim da seção passa dele. Anima clip-path
+ * (e não scaleY) para o degradê das seções de transição não se deformar.
+ */
+
+.sc-signal-line {
+	--sc-signal-line: var(--sc-cyan);
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: var(--sc-rail);
+	z-index: 3;
+	width: 1px;
+	background: var(--sc-signal-line);
+	clip-path: inset(0 0 100% 0);
+	pointer-events: none;
+}
+
+.sc-paper > .sc-signal-line {
+	--sc-signal-line: var(--sc-abyss);
+}
+
+.sc-fade-to-paper > .sc-signal-line {
+	background: linear-gradient(var(--sc-cyan), var(--sc-cyan) calc(100% - 300px), var(--sc-abyss));
+}
+
+.sc-fade-to-black > .sc-signal-line {
+	background: linear-gradient(var(--sc-abyss), var(--sc-abyss) calc(100% - 300px), var(--sc-cyan));
+}
+
+/* No celular a linha das seções de transição é de uma cor só (site.css). */
+@media (max-width: 767px) {
+	.sc-fade-to-paper > .sc-signal-line,
+	.sc-fade-to-black > .sc-signal-line {
+		background: var(--sc-signal-line);
+	}
+}
+
+@keyframes sc-signal-line {
+	from { clip-path: inset(0 0 100% 0); }
+	to { clip-path: inset(0 0 0% 0); }
+}
+
+@supports (animation-timeline: view()) {
+	.sc-motion .e-con.sc-sec {
+		view-timeline: --sc-sec block;
+	}
+
+	.sc-motion .sc-signal-line {
+		animation: sc-signal-line linear both;
+		animation-timeline: --sc-sec;
+		animation-range: cover 50vh cover calc(100% - 50vh);
+	}
+}
+
+/* Sem a chave (reduced motion ao vivo, filtro), a camada some. */
+html:not(.sc-motion) .sc-signal-line {
+	display: none;
+}
+
+/* ---------- Microinterações (etapa 5) ---------- */
+
+/* Forma de onda: a camada acesa varre a linha no hover e no foco (site.css
+   cuida do recorte). Com reduced motion, preenche na hora. */
+@media (prefers-reduced-motion: no-preference) {
+	.sc-track__wave--sweep {
+		transition: clip-path 600ms var(--sc-ease-out);
+	}
+}
+
+/* Anel no play do set em destaque, uma vez, quando ele entra. */
+@keyframes sc-ring {
+	from {
+		opacity: 0.8;
+		scale: 0.8;
+	}
+
+	to {
+		opacity: 0;
+		scale: 1.4;
+	}
+}
+
+.sc-motion .sc-motion-on .sc-live__featured.is-in .sc-yt__button {
+	position: relative;
+}
+
+.sc-motion .sc-motion-on .sc-live__featured.is-in .sc-yt__button::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border: 2px solid var(--sc-lime);
+	opacity: 0;
+	animation: sc-ring 1.2s ease-out 500ms;
+	pointer-events: none;
+}
+
+/* Próximo show: anel limão que pulsa três vezes ao entrar. */
+@keyframes sc-pulse {
+	from {
+		opacity: 0.9;
+		scale: 1;
+	}
+
+	to {
+		opacity: 0;
+		scale: 1.06 1.3;
+	}
+}
+
+.sc-motion .sc-motion-on .sc-next.is-in::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border: 2px solid var(--sc-lime);
+	opacity: 0;
+	animation: sc-pulse 1.4s ease-out 600ms 3;
+	pointer-events: none;
+}
+
+/* Troca de set: o player e a legenda passam de um set ao outro (View
+   Transitions; os nomes só existem durante a troca, em site.js). */
+::view-transition-group(sc-live-player),
+::view-transition-group(sc-live-caption),
+::view-transition-old(sc-live-player),
+::view-transition-new(sc-live-player),
+::view-transition-old(sc-live-caption),
+::view-transition-new(sc-live-caption),
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: 250ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	::view-transition-group(*),
+	::view-transition-old(*),
+	::view-transition-new(*) {
+		animation: none !important;
+	}
+}
+
+/* ---------- Parallax (etapa 3) ----------
+ * Tudo ligado à rolagem por scroll-driven animations; sem suporte, nada se
+ * move e o layout é o de sempre. Usa as propriedades individuais translate e
+ * scale, que compõem com transform (hover da galeria, por exemplo).
+ */
+
+@keyframes sc-drift {
+	from { translate: 0 -40%; }
+	to { translate: 0 40%; }
+}
+
+@keyframes sc-drift-half {
+	from { translate: 0 -20%; }
+	to { translate: 0 20%; }
+}
+
+@keyframes sc-stars-far {
+	to { translate: 0 -20%; }
+}
+
+@keyframes sc-stars-near {
+	to { translate: 0 -60%; }
+}
+
+@keyframes sc-about-photo {
+	from { translate: 0 -20%; }
+	to { translate: 0 20%; }
+}
+
+@keyframes sc-about-stars {
+	from { translate: 0 300px; }
+	to { translate: 0 -300px; }
+}
+
+@keyframes sc-gallery-drift {
+	from { translate: 0 -28%; }
+	to { translate: 0 28%; }
+}
+
+@keyframes sc-hero-out {
+	to {
+		opacity: 0;
+		translate: 0 -70vh;
+	}
+}
+
+/* Estrelas: as mesmas do fundo de .sc-stars (site.css), separadas em duas
+   camadas. Mais brilhantes na de perto, que anda mais. */
+.sc-starfield {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.sc-starfield i {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 300%;
+	background-size: 420px 420px;
+}
+
+.sc-starfield__far {
+	background-image:
+		radial-gradient(1px 1px at 68% 42%, rgba(232, 244, 248, 0.4), transparent 60%),
+		radial-gradient(1px 1px at 86% 12%, rgba(232, 244, 248, 0.35), transparent 60%),
+		radial-gradient(1px 1px at 22% 58%, rgba(232, 244, 248, 0.3), transparent 60%);
+}
+
+.sc-starfield__near {
+	background-image:
+		radial-gradient(1px 1px at 12% 18%, rgba(232, 244, 248, 0.55), transparent 60%),
+		radial-gradient(1.5px 1.5px at 38% 76%, rgba(0, 229, 255, 0.5), transparent 60%);
+}
+
+html:not(.sc-motion) .sc-starfield {
+	display: none;
+}
+
+@supports (animation-timeline: view()) {
+	/* As estrelas saem do fundo da seção e vão para as camadas. */
+	.sc-motion .e-con.sc-sec.sc-black.sc-stars.sc-starry {
+		background-image: linear-gradient(var(--sc-rail-color), var(--sc-rail-color));
+		background-size: 1px 100%;
+		background-position: var(--sc-rail) 0;
+		background-repeat: no-repeat;
+	}
+
+	.sc-motion .sc-starry > :not(.sc-starfield, .sc-signal-line) {
+		position: relative;
+		z-index: 1;
+	}
+
+	.sc-motion .sc-starfield__far,
+	.sc-motion .sc-starfield__near {
+		animation: sc-stars-far linear both;
+		animation-timeline: --sc-sec;
+	}
+
+	.sc-motion .sc-starfield__near {
+		animation-name: sc-stars-near;
+	}
+
+	/* Live sets: a foto anda devagar atrás do vídeo. */
+	.sc-motion .sc-motion-on .sc-live {
+		view-timeline: --sc-live block;
+	}
+
+	.sc-motion .sc-motion-on .sc-live__bg img {
+		scale: 1.85;
+		animation: sc-drift linear both;
+		animation-timeline: --sc-live;
+	}
+
+	/* Hero: o texto sobe e some na saída; fundo, menu e letreiro ficam. */
+	.sc-motion .sc-motion-on .cosmicHero {
+		view-timeline: --sc-hero block;
+	}
+
+	.sc-motion .sc-motion-on .cosmicContent {
+		animation: sc-hero-out linear both;
+		animation-timeline: --sc-hero;
+		animation-range: exit 0% exit 70%;
+	}
+}
+
+@media (max-width: 767px) {
+	@supports (animation-timeline: view()) {
+		.sc-motion .sc-motion-on .sc-live__bg img {
+			animation-name: sc-drift-half;
+		}
+	}
+}
+
+/* Sobre e galeria: só a partir de 768 px. */
+@media (min-width: 768px) {
+	@supports (animation-timeline: view()) {
+		.sc-motion .sc-motion-on .sc-about {
+			view-timeline: --sc-about block;
+		}
+
+		.sc-motion .sc-motion-on .sc-about__frame img {
+			scale: 1.45;
+			animation: sc-about-photo linear both;
+			animation-timeline: --sc-about;
+		}
+
+		.sc-motion .sc-motion-on .sc-about__constellation {
+			animation: sc-about-stars linear both;
+			animation-timeline: --sc-about;
+		}
+
+		.sc-motion .sc-motion-on .sc-gallery__item a {
+			view-timeline: --sc-photo block;
+		}
+
+		.sc-motion .sc-motion-on .sc-gallery__item img {
+			scale: 1.6;
+			animation: sc-gallery-drift linear both;
+			animation-timeline: --sc-photo;
+		}
+	}
+}
+
+@media print {
+	.sc-motion [data-sc-reveal] {
+		opacity: 1 !important;
+		translate: none !important;
+	}
+
+	.sc-motion [data-sc-reveal] .sc-mark {
+		scale: none !important;
+	}
+
+	.sc-motion [data-sc-reveal] .sc-head__title,
+	.sc-motion [data-sc-reveal] .sc-about__title,
+	.sc-motion [data-sc-reveal] .sc-movement {
+		clip-path: none !important;
+		translate: none !important;
+	}
+}

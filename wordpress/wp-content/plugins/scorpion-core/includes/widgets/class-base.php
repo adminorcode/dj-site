@@ -13,12 +13,35 @@ defined( 'ABSPATH' ) || exit;
  */
 abstract class Base extends Widget_Base {
 
+	use Motion;
+
 	public function get_categories(): array {
 		return array( Plugin::CATEGORY );
 	}
 
 	public function get_style_depends(): array {
 		return array( 'scorpion-site' );
+	}
+
+	public function get_script_depends(): array {
+		return array( 'scorpion-motion' );
+	}
+
+	/**
+	 * Atributos de um elemento que entra ao aparecer na tela (plano 004):
+	 * data-sc-reveal e, a partir do segundo, a posição na sequência (até 5).
+	 */
+	protected static function reveal( int $index = 0 ): string {
+		$index = max( 0, min( 5, $index ) );
+		return ' data-sc-reveal' . ( $index > 0 ? sprintf( ' style="--sc-i:%d"', $index ) : '' );
+	}
+
+	/**
+	 * Rótulo vertical da seção. --sc-chars (número de letras) dá os passos da
+	 * digitação na entrada (plano 004).
+	 */
+	protected static function movement( string $text ): string {
+		return sprintf( '<span class="sc-movement" aria-hidden="true" style="--sc-chars:%d">%s</span>', max( 1, mb_strlen( $text ) ), esc_html( $text ) );
 	}
 
 	/** Aviso no topo do painel, com a classe de contêiner esperada. */
@@ -119,7 +142,11 @@ abstract class Base extends Widget_Base {
 		return '';
 	}
 
-	/** Forma de onda decorativa e estável (derivada do título), em SVG. */
+	/**
+	 * Forma de onda decorativa e estável (derivada do título), em SVG. Uma
+	 * segunda camada com todas as barras acesas fica por cima, recortada; o
+	 * hover e o foco da linha a varrem da esquerda para a direita (plano 004).
+	 */
 	protected static function waveform( string $seed, float $played = 0.0 ): string {
 		$state = crc32( $seed ) ?: 1;
 		$bars  = array();
@@ -131,11 +158,13 @@ abstract class Base extends Widget_Base {
 			$bars[]   = sprintf( 'M%d %dV%d', $x, 16 - $height, 16 + $height );
 		}
 		$on  = (int) round( 64 * max( 0.0, min( 1.0, $played ) ) );
-		$svg = '<svg class="sc-track__wave" viewBox="0 0 256 32" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="' . implode( '', $bars ) . '"/>';
+		$open = '<svg class="sc-track__wave%s" viewBox="0 0 256 32" preserveAspectRatio="none" aria-hidden="true" focusable="false">';
+		$svg  = '<span class="sc-wave">' . sprintf( $open, '' ) . '<path d="' . implode( '', $bars ) . '"/>';
 		if ( $on > 0 ) {
 			$svg .= '<path class="sc-wave-on" d="' . implode( '', array_slice( $bars, 0, $on ) ) . '"/>';
 		}
-		return $svg . '</svg>';
+		$svg .= '</svg>' . sprintf( $open, ' sc-track__wave--sweep' ) . '<path class="sc-wave-on" d="' . implode( '', $bars ) . '"/></svg>';
+		return $svg . '</span>';
 	}
 
 	/** URL de uma imagem de um controle MEDIA, ou do tamanho pedido do anexo. */
