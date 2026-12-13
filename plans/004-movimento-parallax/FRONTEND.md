@@ -191,7 +191,7 @@ centro". Validar no Chrome se `cover 50vh` resolve como esperado. A alternativa
   as camadas. Sem suporte, o script não insere as camadas e o fundo atual
   continua.
 
-### Sobre e galeria (AC-06, só ≥ 768 px)
+### Sobre e galeria (AC-06)
 
 **Sobre:**
 
@@ -211,7 +211,7 @@ centro". Validar no Chrome se `cover 50vh` resolve como esperado. A alternativa
 - **Hover:** o zoom continua em `transform: scale(1.03)`, que compõe com as
   propriedades individuais, e o `site.css` não muda.
 
-As regras de Sobre e galeria ficam dentro de `@media (min-width: 768px)`.
+Abaixo de 768 px (ajuste de 2026-12-13): a foto do Sobre usa `scale: 1.3` e ±14%, a galeria `scale: 1.4` e ±18%; a constelação continua escondida no celular.
 
 ### Saída do hero (AC-07)
 
@@ -340,7 +340,7 @@ transições, então funcionam também sem *scroll-driven animations* (AC-12).
 | `/#live` ou recarga no meio da página | Elementos já visíveis entram com `.is-in` sem animar |
 | Teclado | Foco nas linhas de faixa faz a varredura; o botão do ticker fica na ordem natural, depois do link de rolagem |
 | Aba oculta | Nada a fazer: animações por rolagem não rodam sem rolagem, e os loops do hero já pausam (003, AC-04) |
-| Celular (< 768 px) | Linha de sinal, entradas, microinterações e parallax do Live sets com metade da amplitude |
+| Celular (< 768 px) | Linha de sinal, entradas, microinterações, Live sets com a amplitude cheia, Sobre e galeria com amplitude menor |
 
 O produto não tem tema escuro alternável. Fundo preto e papel são seções da
 D2, não temas.

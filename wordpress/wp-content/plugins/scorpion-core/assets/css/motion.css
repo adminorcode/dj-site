@@ -258,11 +258,6 @@ html:not(.sc-motion) .sc-signal-line {
 	to { translate: 0 40%; }
 }
 
-@keyframes sc-drift-half {
-	from { translate: 0 -20%; }
-	to { translate: 0 20%; }
-}
-
 @keyframes sc-stars-far {
 	to { translate: 0 -20%; }
 }
@@ -376,40 +371,56 @@ html:not(.sc-motion) .sc-starfield {
 	}
 }
 
-@media (max-width: 767px) {
-	@supports (animation-timeline: view()) {
-		.sc-motion .sc-motion-on .sc-live__bg img {
-			animation-name: sc-drift-half;
-		}
+/* Sobre e galeria. No celular a foto e a galeria andam um pouco menos, com
+   scale e translate menores que ainda cobrem a moldura; a constelação fica
+   escondida abaixo de 768 px (site.css). */
+@supports (animation-timeline: view()) {
+	.sc-motion .sc-motion-on .sc-about {
+		view-timeline: --sc-about block;
+	}
+
+	.sc-motion .sc-motion-on .sc-about__frame img {
+		scale: 1.45;
+		animation: sc-about-photo linear both;
+		animation-timeline: --sc-about;
+	}
+
+	.sc-motion .sc-motion-on .sc-about__constellation {
+		animation: sc-about-stars linear both;
+		animation-timeline: --sc-about;
+	}
+
+	.sc-motion .sc-motion-on .sc-gallery__item a {
+		view-timeline: --sc-photo block;
+	}
+
+	.sc-motion .sc-motion-on .sc-gallery__item img {
+		scale: 1.6;
+		animation: sc-gallery-drift linear both;
+		animation-timeline: --sc-photo;
 	}
 }
 
-/* Sobre e galeria: só a partir de 768 px. */
-@media (min-width: 768px) {
+@keyframes sc-about-photo-sm {
+	from { translate: 0 -14%; }
+	to { translate: 0 14%; }
+}
+
+@keyframes sc-gallery-drift-sm {
+	from { translate: 0 -18%; }
+	to { translate: 0 18%; }
+}
+
+@media (max-width: 767px) {
 	@supports (animation-timeline: view()) {
-		.sc-motion .sc-motion-on .sc-about {
-			view-timeline: --sc-about block;
-		}
-
 		.sc-motion .sc-motion-on .sc-about__frame img {
-			scale: 1.45;
-			animation: sc-about-photo linear both;
-			animation-timeline: --sc-about;
-		}
-
-		.sc-motion .sc-motion-on .sc-about__constellation {
-			animation: sc-about-stars linear both;
-			animation-timeline: --sc-about;
-		}
-
-		.sc-motion .sc-motion-on .sc-gallery__item a {
-			view-timeline: --sc-photo block;
+			scale: 1.3;
+			animation-name: sc-about-photo-sm;
 		}
 
 		.sc-motion .sc-motion-on .sc-gallery__item img {
-			scale: 1.6;
-			animation: sc-gallery-drift linear both;
-			animation-timeline: --sc-photo;
+			scale: 1.4;
+			animation-name: sc-gallery-drift-sm;
 		}
 	}
 }

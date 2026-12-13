@@ -190,8 +190,7 @@ test('parallax do Live sets: a foto anda e não descola do topo', async ({ page 
   }
   const peak = Math.max(...shifts.map(Math.abs));
   expect(shifts[4] - shifts[0], 'a foto desce enquanto a página sobe').toBeGreaterThan(0.2);
-  if (mobile) expect(peak, 'metade da amplitude no celular').toBeLessThan(0.25);
-  else expect(peak).toBeGreaterThan(0.3);
+  expect(peak, 'amplitude cheia também no celular').toBeGreaterThan(0.3);
   expect(errors.filter((message) => !/WebGL/i.test(message))).toEqual([]);
 });
 
@@ -219,7 +218,7 @@ test('estrelas em duas velocidades', async ({ page }) => {
   expect(errors.filter((message) => !/WebGL/i.test(message))).toEqual([]);
 });
 
-test('sobre e galeria: parallax só a partir de 768 px; hover da galeria igual', async ({ page }) => {
+test('sobre e galeria: parallax também no celular; hover da galeria igual', async ({ page }) => {
   const { errors, supported, viewport, mobile } = await openHome(page);
   test.skip(!supported, 'sem scroll-driven animations');
   const about = page.locator('.sc-about');
@@ -228,12 +227,7 @@ test('sobre e galeria: parallax só a partir de 768 px; hover da galeria igual',
   const item = page.locator('.sc-gallery__item a').first();
   const picture = item.locator('img');
 
-  if (mobile) {
-    for (const element of [photo, picture]) {
-      const style = await element.evaluate((node) => ({ translate: getComputedStyle(node).translate, scale: getComputedStyle(node).scale }));
-      expect(style).toEqual({ translate: 'none', scale: 'none' });
-    }
-  } else {
+  {
     const aboutTop = await docTop(about);
     const offset = async () => {
       const [f, p, s, a] = await Promise.all([box(frame), box(photo), box(page.locator('.sc-about__constellation')), box(about)]);
@@ -244,7 +238,8 @@ test('sobre e galeria: parallax só a partir de 768 px; hover da galeria igual',
     await scrollTo(page, aboutTop);
     const end = await offset();
     expect(end.photo - start.photo, 'foto desce').toBeGreaterThan(2);
-    expect(end.stars - start.stars, 'constelação sobe').toBeLessThan(-2);
+    // A constelação fica escondida no celular (site.css).
+    if (!mobile) expect(end.stars - start.stars, 'constelação sobe').toBeLessThan(-2);
     // A moldura recorta a foto: a legenda continua abaixo dela.
     expect((await box(page.locator('.sc-about__figure figcaption'))).top).toBeGreaterThanOrEqual((await box(frame)).bottom);
 
