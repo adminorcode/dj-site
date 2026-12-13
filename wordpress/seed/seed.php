@@ -658,6 +658,24 @@ $scorpion_seed(
 	}
 );
 
+// Enquadramento das fotos no card de merch da home (campo "frame" de
+// seed/shop/products.json: x/y em % do quadro, zoom). Bloco à parte para não
+// reaplicar o catálogo; depois disso quem manda é o editor do produto.
+$scorpion_seed(
+	'shop-frames',
+	1,
+	static function (): void {
+		$catalog = json_decode( (string) file_get_contents( __DIR__ . '/shop/products.json' ), true );
+		foreach ( $catalog['products'] ?? array() as $item ) {
+			$product_id = isset( $item['frame'] ) ? wc_get_product_id_by_sku( $item['sku'] ) : 0;
+			if ( $product_id ) {
+				\Scorpion\Core\Merch_Frame::set( $product_id, $item['frame'] );
+				WP_CLI::log( sprintf( 'enquadramento %s: %s', $item['sku'], wp_json_encode( $item['frame'] ) ) );
+			}
+		}
+	}
+);
+
 // Compra de teste (só no ambiente local): loja aberta ao público (sem o modo
 // "Em breve" do WooCommerce), pagamento offline de teste (gateway "cheque"
 // renomeado; os outros desligados) e frete fixo para o Brasil. Valores

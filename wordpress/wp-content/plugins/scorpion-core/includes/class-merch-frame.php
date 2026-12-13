@@ -105,12 +105,22 @@ final class Merch_Frame {
 			return;
 		}
 		$input = isset( $_POST['scorpion_merch_frame'] ) && is_array( $_POST['scorpion_merch_frame'] ) ? wp_unslash( $_POST['scorpion_merch_frame'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- clean() converte e limita cada valor.
-		$frame = self::clean( $input );
+		self::set( $post_id, $input );
+	}
+
+	/**
+	 * Grava o enquadramento (limitado como no editor); o padrão apaga o meta.
+	 * Também usado pelo seed (seed/shop/products.json, campo "frame").
+	 *
+	 * @param array<string,mixed> $values
+	 */
+	public static function set( int $product_id, array $values ): void {
+		$frame = self::clean( $values );
 		if ( array( 'x' => 0.0, 'y' => 0.0, 'zoom' => 1.0 ) === $frame ) {
-			delete_post_meta( $post_id, self::META );
+			delete_post_meta( $product_id, self::META );
 			return;
 		}
-		update_post_meta( $post_id, self::META, $frame );
+		update_post_meta( $product_id, self::META, $frame );
 	}
 
 	public static function enqueue( string $hook ): void {

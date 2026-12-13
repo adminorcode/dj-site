@@ -345,6 +345,7 @@
         "cropped-alcinha-preto-frente",
         "cropped-alcinha-preto-costas"
       ],
+      "frame": { "y": 9.5, "zoom": 1.19 },
       "en": {
         "name": "Scorpion Black Cropped Cami",
         "description": "Women's black cropped cami with the Scorpion logo on the front."
@@ -362,6 +363,7 @@
         "bandeira-scorpion-foto-3"
       ],
       "simple": true,
+      "frame": { "zoom": 1.15 },
       "en": {
         "name": "Scorpion Flag",
         "description": "Scorpion flag with galaxy artwork and logo."
@@ -376,6 +378,7 @@
         "bag-scorpion"
       ],
       "simple": true,
+      "frame": { "zoom": 1.15 },
       "en": {
         "name": "Scorpion Bag",
         "description": "Black crossbody bag with the Scorpion logo."
