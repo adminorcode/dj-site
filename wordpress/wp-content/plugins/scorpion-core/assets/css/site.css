@@ -1877,6 +1877,13 @@ body.elementor-template-canvas {
 	}
 }
 
+/* ---------- Chegada por âncora ----------
+   O site.js põe sc-arriving enquanto a página abre num link com âncora
+   (/#live): sem a rolagem suave do Elementor, a seção aparece direto. */
+html.sc-arriving {
+	scroll-behavior: auto;
+}
+
 /* ---------- Seções fora da tela ----------
    O navegador pula estilo, layout e pintura das seções longe da tela; no
    celular isso tirou as tarefas longas da rolagem (plano 004, etapa 6).

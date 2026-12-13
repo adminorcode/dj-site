@@ -107,3 +107,27 @@ function initQuickBar() {
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initQuickBar);
 else initQuickBar();
+
+// Chegada por link com âncora (/#live): o frontend.css do Elementor põe
+// `scroll-behavior: smooth` no html, e o navegador rolava animado do topo até a
+// seção depois da carga. Aqui a âncora vai direto; a rolagem suave fica só
+// para os cliques nos links internos, depois que a página carregou.
+function arriveAtAnchor() {
+  let target = null;
+  try {
+    target = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+  } catch {
+    return;
+  }
+  if (!target) return;
+  const root = document.documentElement;
+  root.classList.add('sc-arriving');
+  const jump = () => {
+    target.scrollIntoView({ block: 'start', behavior: 'instant' });
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('sc-arriving')));
+  };
+  if (document.readyState === 'complete') jump();
+  else window.addEventListener('load', jump, { once: true });
+}
+
+arriveAtAnchor();
