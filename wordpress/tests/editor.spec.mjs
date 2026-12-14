@@ -105,7 +105,7 @@ test('editar o hero no Elementor atualiza preview e página sem acumular WebGL',
   expect(published).toContain('SCORPION EDIT 10');
 
   // Volta ao texto padrão para os demais testes.
-  await setTitle(page, frame, 'SCORPION');
+  await setTitle(page, frame, 'Live');
   await publish(page);
   expect(await (await page.request.get(FIXTURE)).text()).not.toContain('SCORPION EDIT');
 });

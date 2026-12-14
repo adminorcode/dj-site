@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
+import { lightHeroVideo } from './support/hero-video.mjs';
 
 // Idiomas (plano 003, AC-13): português padrão sem prefixo, inglês em /en/ pelo
 // TranslatePress, seletor PT · EN e dicionário do seed (seed/i18n/en_US.json).
@@ -8,6 +9,7 @@ const dictionary = JSON.parse(await readFile(new URL('../seed/i18n/en_US.json', 
 
 async function offlineYouTube(page) {
   await page.route(/(ytimg|youtube(-nocookie)?)\.com/, (route) => route.fulfill({ status: 204, body: '' }));
+  await lightHeroVideo(page);
 }
 
 /** Textos que o TranslatePress traduz: nós de texto e atributos alt, title, aria-label, placeholder e a meta description. */
@@ -87,6 +89,8 @@ test('seletor PT · EN troca o idioma mantendo a página', async ({ page, baseUR
 test('seletor no menu do hero, também no celular', async ({ page, isMobile, baseURL }) => {
   await offlineYouTube(page);
   await page.goto('/en/', { waitUntil: 'networkidle' });
+  // Letras do logo não passam pelo dicionário (o "P" virava "S", tamanho da loja).
+  await expect(page.locator('.cosmicMark .markLetters')).toHaveText(/^SC\s*RPION$/);
   const nav = page.locator('.cosmicHero .cosmicNav');
   if (isMobile) {
     const toggle = nav.locator('.navToggle');

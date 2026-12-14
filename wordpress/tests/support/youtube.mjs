@@ -1,6 +1,9 @@
-// Nada de rede do YouTube nos testes: miniaturas e player respondem vazio.
+import { lightHeroVideo } from './hero-video.mjs';
+
+// Nada de rede do YouTube nos testes (e o vídeo do hero da home, leve): miniaturas e player respondem vazio.
 export async function offlineYouTube(page) {
   await page.route(/(ytimg|youtube(-nocookie)?)\.com/, (route) => route.fulfill({ status: 204, body: '' }));
+  await lightHeroVideo(page);
 }
 
 // Requisições e erros da página. Erros do YouTube (rede bloqueada) não contam.

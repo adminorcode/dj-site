@@ -111,7 +111,7 @@ $scorpion_seed(
 if ( 'local' === wp_get_environment_type() ) {
 	$scorpion_seed(
 		'fixture-hero',
-		3,
+		5,
 		static function (): void {
 			$existing = get_page_by_path( 'scorpion-fixture-hero', OBJECT, 'page' );
 			$page_id  = $existing ? $existing->ID : wp_insert_post(
@@ -218,6 +218,74 @@ if ( 'local' === wp_get_environment_type() ) {
 			\Elementor\Plugin::$instance->files_manager->clear_cache();
 		}
 	);
+
+	// Página de teste dos momentos ao vivo (branch HeroVid): hero com um vídeo
+	// sintético de 12 s (seed/media/fixtures) e tempos curtos (nebulosa 2 s,
+	// trecho 1,5 s) para os testes não esperarem 12 s por ciclo.
+	$scorpion_seed(
+		'fixture-hero-video',
+		1,
+		static function (): void {
+			require_once ABSPATH . 'wp-admin/includes/file.php';
+			require_once ABSPATH . 'wp-admin/includes/media.php';
+			require_once ABSPATH . 'wp-admin/includes/image.php';
+
+			// Opção própria: o bloco de mídias apaga o que não está na lista dele.
+			$video = (int) get_option( 'scorpion_seed_fixture_video', 0 );
+			if ( ! $video || ! get_post( $video ) ) {
+				$copy = get_temp_dir() . 'scorpion-hero-video-test.mp4';
+				copy( __DIR__ . '/media/fixtures/hero-video-test.mp4', $copy );
+				$video = media_handle_sideload( array( 'name' => 'scorpion-hero-video-test.mp4', 'tmp_name' => $copy ), 0 );
+				if ( is_wp_error( $video ) ) {
+					WP_CLI::error( 'hero-video-test.mp4: ' . $video->get_error_message() );
+				}
+				update_option( 'scorpion_seed_fixture_video', $video, false );
+			}
+
+			$existing = get_page_by_path( 'scorpion-fixture-hero-video', OBJECT, 'page' );
+			$page_id  = $existing ? $existing->ID : wp_insert_post(
+				array(
+					'post_type'   => 'page',
+					'post_status' => 'publish',
+					'post_title'  => 'Fixture — hero com vídeo (testes)',
+					'post_name'   => 'scorpion-fixture-hero-video',
+				),
+				true
+			);
+			if ( is_wp_error( $page_id ) ) {
+				WP_CLI::error( $page_id->get_error_message() );
+			}
+			$data = array(
+				array(
+					'id'       => 'fv00001',
+					'elType'   => 'container',
+					'settings' => array(
+						'content_width' => 'full',
+						'padding'       => array( 'unit' => 'px', 'top' => '0', 'right' => '0', 'bottom' => '0', 'left' => '0', 'isLinked' => true ),
+					),
+					'elements' => array(
+						array(
+							'id'         => 'fv00002',
+							'elType'     => 'widget',
+							'widgetType' => 'scorpion-cosmic-hero',
+							'settings'   => array(
+								'video'         => array( 'id' => $video, 'url' => wp_get_attachment_url( $video ), 'source' => 'library' ),
+								'hero_seconds'  => 2,
+								'video_seconds' => 1.5,
+							),
+							'elements'   => array(),
+						),
+					),
+				),
+			);
+			update_post_meta( $page_id, '_wp_page_template', 'elementor_canvas' );
+			update_post_meta( $page_id, '_elementor_edit_mode', 'builder' );
+			update_post_meta( $page_id, '_elementor_template_type', 'wp-page' );
+			update_post_meta( $page_id, '_elementor_version', ELEMENTOR_VERSION );
+			update_post_meta( $page_id, '_elementor_data', wp_slash( wp_json_encode( $data ) ) );
+			\Elementor\Plugin::$instance->files_manager->clear_cache();
+		}
+	);
 }
 
 // Mídias do artista (fotos do press kit e quadros dos vídeos de festival) e os
@@ -228,7 +296,7 @@ if ( 'local' === wp_get_environment_type() ) {
 // as que saíram da lista (como as fotos provisórias do Unsplash).
 $scorpion_seed(
 	'media',
-	3,
+	4,
 	static function (): void {
 		require_once ABSPATH . 'wp-admin/includes/file.php';
 		require_once ABSPATH . 'wp-admin/includes/media.php';
@@ -254,15 +322,22 @@ $scorpion_seed(
 		}
 		$zip->close();
 
-		$files = array();
+		$files   = array();
+		$missing = array();
 		foreach ( $manifest as $key => $item ) {
+			// Vídeos ficam fora do git (.gitignore): sem o arquivo, a mídia é pulada e o widget fica sem vídeo.
+			if ( ! is_file( $dir . '/' . $item['file'] ) ) {
+				WP_CLI::warning( "mídia ausente, pulada: {$item['file']}" );
+				$missing[] = $key;
+				continue;
+			}
 			$files[ $key ] = array( $dir . '/' . $item['file'], 'scorpion-' . $item['file'], (string) $item['alt'], md5_file( $dir . '/' . $item['file'] ) );
 		}
 		$files['biography']     = array( $dir . '/biography.txt', 'scorpion-biography.txt', '', md5_file( $dir . '/biography.txt' ) );
 		$kit_hash               = md5( implode( '', array_map( 'md5_file', array_merge( array( $dir . '/press-photo.jpg', $dir . '/biography.txt' ), $logos ) ) ) );
 		$files['press-kit-zip'] = array( $tmp . 'scorpion-press-kit.zip', 'scorpion-press-kit.zip', '', $kit_hash );
 
-		foreach ( array_diff( array_keys( $media ), array_keys( $files ) ) as $key ) {
+		foreach ( array_diff( array_keys( $media ), array_keys( $files ), $missing ) as $key ) {
 			wp_delete_attachment( (int) $media[ $key ], true );
 			unset( $media[ $key ], $hashes[ $key ] );
 			WP_CLI::log( "mídia removida: {$key}" );
@@ -303,7 +378,7 @@ $scorpion_seed(
 // conteúdo ainda for o que o seed gravou (hash em `_scorpion_seed_hash`).
 $scorpion_seed(
 	'pages',
-	7,
+	9,
 	static function (): void {
 		$media   = get_option( 'scorpion_seed_media', array() );
 		$resolve = static function ( $value ) use ( &$resolve, $media ) {
@@ -314,6 +389,9 @@ $scorpion_seed(
 				return $value;
 			}
 			$id = (int) ( $media[ $match[2] ] ?? 0 );
+			if ( ! $id && str_starts_with( $match[2], 'hero-moments' ) ) {
+				return ''; // vídeo opcional, fora do git: o widget fica sem vídeo
+			}
 			if ( ! $id ) {
 				WP_CLI::error( "Mídia do seed não encontrada: {$match[2]}" );
 			}
@@ -387,7 +465,7 @@ $scorpion_seed(
 // no painel do TranslatePress (status diferente de "não traduzido") é mantida.
 $scorpion_seed(
 	'translations',
-	5,
+	6,
 	static function (): void {
 		if ( ! class_exists( 'TRP_Translate_Press' ) ) {
 			WP_CLI::error( 'TranslatePress inativo: idiomas não configurados.' );
@@ -447,6 +525,19 @@ $scorpion_seed(
 			}
 		}
 		$query->update_strings( $rows, 'en_US', array( 'id', 'original', 'translated', 'status', 'block_type' ) );
+
+		// Textos de 1 ou 2 caracteres não se traduzem por dicionário: o TranslatePress
+		// aplicaria a tradução em qualquer lugar (o "P" do logo virava "S").
+		$short = 0;
+		foreach ( $pending as $row ) {
+			if ( mb_strlen( html_entity_decode( (string) $row->original ) ) <= 2 && ! isset( $wanted[ $row->original ] ) && (int) $row->status !== (int) $query->get_constant_not_translated() ) {
+				$wpdb->update( $table, array( 'translated' => '', 'status' => $query->get_constant_not_translated() ), array( 'id' => (int) $row->id ) ); // phpcs:ignore WordPress.DB
+				++$short;
+			}
+		}
+		if ( $short ) {
+			WP_CLI::log( "TranslatePress: {$short} tradução(ões) de 1–2 caracteres desfeitas." );
+		}
 		WP_CLI::log( sprintf( 'TranslatePress: %d de %d textos traduzidos para en_US.', count( $rows ), count( $wanted ) ) );
 	}
 );
@@ -461,7 +552,7 @@ $scorpion_seed(
 // apagar as que já existem, para não quebrar pedidos antigos).
 $scorpion_seed(
 	'shop',
-	1,
+	2,
 	static function (): void {
 		require_once ABSPATH . 'wp-admin/includes/file.php';
 		require_once ABSPATH . 'wp-admin/includes/media.php';
@@ -513,6 +604,8 @@ $scorpion_seed(
 				}
 				$term_id = (int) $term['term_id'];
 				update_term_meta( $term_id, 'order', $order++ );
+				// Nome em inglês, usado pela loja em /en/ (Shop::term_names).
+				update_term_meta( $term_id, 'scorpion_name_en_US', (string) ( $attribute['en']['terms'][ $term_slug ] ?? $term_name ) );
 				$terms[ $term_slug ] = $term_id;
 			}
 			$attributes[ $slug ] = array( 'id' => $id, 'taxonomy' => $taxonomy, 'terms' => $terms );

@@ -432,8 +432,8 @@ class Signal_Form extends Base {
 		$this->start_controls_section( 'content', array( 'label' => 'Texto' ) );
 		$this->notice( 'Inscrições ficam em <strong>Lista de sinal</strong>, no menu do painel, com data e consentimento, e podem ser exportadas em CSV.' );
 		$this->text_control( 'eyebrow', 'Rótulo', '§06 · Lista de sinal' );
-		$this->textarea_control( 'title', 'Título', 'Saiba' );
-		$this->text_control( 'highlight', 'Linha em destaque', 'antes.' );
+		$this->textarea_control( 'title', 'Título', 'Fique' );
+		$this->text_control( 'highlight', 'Linha em destaque', 'por dentro.' );
 		$this->textarea_control( 'text', 'Texto', 'Faixas novas, datas perto de você e o primeiro drop de merch. Poucos e-mails por ano, sem spam.' );
 		$this->text_control( 'consent', 'Texto do consentimento', 'Aceito receber novidades do Scorpion por e-mail ou WhatsApp. Posso sair quando quiser.', array( 'separator' => 'before' ) );
 		$this->text_control( 'button', 'Botão', 'Entrar na lista →' );

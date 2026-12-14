@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { lightHeroVideo } from './support/hero-video.mjs';
 
 // Etapa 4 do plano 003: home e press kit na direção D2 (AC-06, AC-07), live
 // sets com player sob demanda e lista de sinal guardada no WordPress.
@@ -17,6 +18,7 @@ function watch(page) {
 // Nada de rede do YouTube nos testes: miniaturas e player respondem vazio.
 async function offlineYouTube(page) {
   await page.route(/(ytimg|youtube(-nocookie)?)\.com/, (route) => route.fulfill({ status: 204, body: '' }));
+  await lightHeroVideo(page);
 }
 
 test('home segue a ordem da D2, com âncoras, um h1 e sem rolagem lateral', async ({ page }) => {

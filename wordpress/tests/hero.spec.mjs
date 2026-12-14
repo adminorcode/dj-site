@@ -19,9 +19,9 @@ test('conteúdo, links e camadas do hero', async ({ page }, testInfo) => {
   await page.goto(FIXTURE, { waitUntil: 'networkidle' });
 
   await expect(page.locator('h1')).toHaveCount(1);
-  await expect(page.getByRole('heading', { level: 1, name: 'SCORPION' })).toBeVisible();
-  await expect(hero(page).locator('.cosmicKicker')).toHaveText('● Progressive trance · Live act');
-  await expect(hero(page).locator('.cosmicTagline')).toHaveText('Progressive trance · Live act');
+  await expect(page.getByRole('heading', { level: 1, name: 'Live' })).toBeVisible();
+  await expect(hero(page).locator('.cosmicKicker')).toHaveCount(0);
+  await expect(hero(page).locator('.cosmicTagline')).toHaveText('Progressive Trance Live Set');
   await expect(hero(page).locator('.cosmicIntro')).toContainText('grooves envolventes');
   await expect(hero(page).locator('a.cosmicButton')).toHaveAttribute('href', '#contact');
   await expect(hero(page).locator('a.cosmicSecondary')).toHaveAttribute('href', '#music');
@@ -62,9 +62,8 @@ test('reduced motion: sem WebGL nem animação, texto legível', async ({ browse
   await expect(hero(page).locator('.cosmicEffects canvas')).toHaveCount(0);
   expect(requests.some((url) => url.includes('cosmic-webgl.js'))).toBe(false);
   await expect(hero(page).locator('.cosmicFallback')).toBeVisible();
-  await expect(page.getByRole('heading', { level: 1, name: 'SCORPION' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Live' })).toBeVisible();
   await expect(hero(page).locator('.cosmicTicker span[aria-hidden="true"]')).toBeHidden();
-  await expect(hero(page).locator('.tickerToggle')).toBeHidden();
   expect(await hero(page).locator('.markLetter').first().evaluate((element) => getComputedStyle(element).animationName)).toBe('none');
   expect(errors).toEqual([]);
   await context.close();
@@ -74,7 +73,7 @@ test('sem JavaScript: conteúdo, CTA e links do menu acessíveis', async ({ brow
   const context = await browser.newContext({ ...testInfo.project.use, javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto(FIXTURE);
-  await expect(page.getByRole('heading', { level: 1, name: 'SCORPION' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Live' })).toBeVisible();
   await expect(hero(page).locator('a.cosmicButton')).toBeVisible();
   await expect(hero(page).locator('.navToggle')).toBeHidden();
   await expect(hero(page).locator('.cosmicNavLinks a', { hasText: 'Galeria' })).toBeVisible();
@@ -96,7 +95,7 @@ test('sem WebGL: fallback em CSS, sem erro de página', async ({ page }) => {
   await expect(page.locator('.elementor-widget-scorpion-cosmic-hero[data-scorpion-ready="true"]')).toHaveCount(1);
   await expect(hero(page).locator('.cosmicEffects canvas')).toHaveCount(0);
   await expect(hero(page).locator('.cosmicFallback')).toBeVisible();
-  await expect(page.getByRole('heading', { level: 1, name: 'SCORPION' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Live' })).toBeVisible();
   // O Three.js registra no console que não conseguiu criar o contexto; erros de página não são aceitos.
   expect(errors.filter((message) => !/WebGL/i.test(message))).toEqual([]);
 });
@@ -145,21 +144,15 @@ test('menu móvel abre, fecha com Esc e ao escolher um link', async ({ page, isM
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
 });
 
-// Plano 004, AC-10: pausa do letreiro.
-test('ticker pausa pelo botão, pelo teclado e no hover', async ({ page }) => {
+// Plano 004, AC-10: o letreiro pausa no hover (sem botão de pausa no hero).
+test('ticker pausa no hover e não tem botão', async ({ page }) => {
   await offlineYouTube(page);
   const errors = collectErrors(page);
   await page.goto('/', { waitUntil: 'networkidle' });
   const ticker = hero(page).locator('.cosmicTicker');
   const track = ticker.locator('.tickerTrack');
-  const button = ticker.locator('.tickerToggle');
   const state = () => track.evaluate((element) => getComputedStyle(element).animationPlayState);
-  await expect(button).toBeVisible();
-  await expect(button).toHaveAttribute('aria-pressed', 'false');
-  await expect(button).toHaveAttribute('aria-label', 'Pausar letreiro');
-  const size = await button.boundingBox();
-  expect(Math.round(size.width)).toBe(32);
-  expect(Math.round(size.height)).toBe(32);
+  await expect(hero(page).locator('button.tickerToggle, button.heroScenesToggle')).toHaveCount(0);
 
   await page.mouse.move(0, 0);
   expect(await state()).toBe('running');
@@ -167,23 +160,5 @@ test('ticker pausa pelo botão, pelo teclado e no hover', async ({ page }) => {
   expect(await state()).toBe('paused');
   await page.mouse.move(0, 0);
   expect(await state()).toBe('running');
-
-  await button.click();
-  await expect(button).toHaveAttribute('aria-pressed', 'true');
-  await expect(button).toHaveAttribute('aria-label', 'Retomar letreiro');
-  await page.mouse.move(0, 0);
-  await page.locator('body').focus();
-  await page.evaluate(() => document.activeElement?.blur());
-  expect(await state()).toBe('paused');
-
-  // Teclado: Espaço no botão retoma.
-  await button.focus();
-  await page.keyboard.press('Space');
-  await expect(button).toHaveAttribute('aria-pressed', 'false');
-  await page.evaluate(() => document.activeElement?.blur());
-  expect(await state()).toBe('running');
-
-  await page.goto('/en/', { waitUntil: 'networkidle' });
-  await expect(hero(page).locator('.tickerToggle')).toHaveAttribute('aria-label', 'Pause ticker');
   expect(errors.filter((message) => !/WebGL/i.test(message))).toEqual([]);
 });

@@ -108,6 +108,7 @@ test('/en/loja/ mostra o catálogo em inglês', async ({ page }) => {
   await expect(page.locator('.product_title')).toHaveText('Scorpion Black Cropped Tank');
   await expect(page.locator('.woocommerce-breadcrumb')).toHaveText(/Home \/ Women \/ Cropped tank \/ Scorpion Black Cropped Tank/i);
   await expect(page.locator('label[for="pa_tamanho"]')).toHaveText('Size');
+  await expect(page.locator('#pa_tamanho option:not([value=""])')).toHaveText(['S', 'M', 'L', 'XL']);
   await expect(page.locator('label[for="pa_estampa"]')).toHaveText('Print');
   await expect(page.locator('#pa_estampa option')).toContainText(['Dark scorpion', 'Light scorpion']);
 });

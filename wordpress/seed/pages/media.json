@@ -46,5 +46,13 @@
   "press-photo": {
     "file": "press-photo.jpg",
     "alt": "Scorpion de moletom verde-limão, agachado"
+  },
+  "hero-moments": {
+    "file": "hero-moments.mp4",
+    "alt": ""
+  },
+  "hero-moments-mobile": {
+    "file": "hero-moments-mobile.mp4",
+    "alt": ""
   }
 }

@@ -122,9 +122,9 @@ async function home() {
   heroWidget.settings = {
     image: heroWidget.settings.image,
     artist_name: 'Scorpion',
-    kicker: '● Progressive trance · Live act',
-    title: 'SCORPION',
-    tagline: 'Progressive trance · Live act',
+    kicker: '',
+    title: 'Live',
+    tagline: 'Progressive Trance Live Set',
     intro: t(
       'Música autoral, grooves envolventes e um bom motivo para ficar na pista.',
       'Original music, rolling grooves and a good reason to stay on the dance floor.',
@@ -133,6 +133,13 @@ async function home() {
     cta_link: link('#contact'),
     secondary_label: t('Músicas ↓', 'Music ↓'),
     secondary_link: link('#music'),
+    // Momentos ao vivo: a nebulosa alterna com trechos do vídeo do Garden (6 s cada).
+    video_enabled: 'yes',
+    video: media('hero-moments'),
+    video_mobile: media('hero-moments-mobile'),
+    hero_seconds: 6,
+    video_seconds: 6,
+    video_label: 'Live moments',
     scroll_label: t('Descer', 'Descend'),
     scroll_link: link('#about'),
     ticker,
@@ -247,8 +254,8 @@ async function home() {
     container('sc-sec sc-black', [
       widget('scorpion-signal-form', {
         eyebrow: t('§06 · Lista de sinal', '§06 · Signal list'),
-        title: t('Saiba', 'Hear it'),
-        highlight: t('antes.', 'first.'),
+        title: t('Fique', 'Hear it'),
+        highlight: t('por dentro.', 'first.'),
         text: t(
           'Faixas novas, datas perto de você e o primeiro drop de merch. Poucos e-mails por ano, sem spam.',
           'New tracks, dates near you and the first merch drop. A few e-mails a year, no spam.',
@@ -406,6 +413,9 @@ const mediaManifest = {
   'press-portrait': ['press-portrait.jpg', t('Scorpion de óculos escuros e jaqueta branca com um escorpião dourado nas costas', 'Scorpion in sunglasses and a white jacket with a gold scorpion on the back')],
   'booking-photo': ['booking-photo.jpg', t('Scorpion de óculos escuros apontando para a câmera', 'Scorpion in sunglasses pointing at the camera')],
   'press-photo': ['press-photo.jpg', PORTRAIT_ALT],
+  // Vídeo do hero (montagem do Garden, sem áudio): 1080p e 720p para o celular.
+  'hero-moments': ['hero-moments.mp4', ''],
+  'hero-moments-mobile': ['hero-moments-mobile.mp4', ''],
 };
 
 // Biografia do press kit (arquivo TXT e ZIP): português e inglês.
@@ -430,7 +440,10 @@ const biography = [
 const catalog = JSON.parse(await readFile(path.join(root, 'seed/shop/products.json'), 'utf8'));
 for (const attribute of Object.values(catalog.attributes)) {
   t(attribute.name, attribute.en.name);
-  for (const [slug, name] of Object.entries(attribute.terms)) t(name, attribute.en.terms[slug]);
+  // Siglas (P, G, GG) ficam fora: o TranslatePress traduz por texto e trocaria
+  // qualquer "P" da página por "S". A loja traduz os termos pelo meta
+  // scorpion_name_en_US (seed, bloco "shop"; Shop::term_names).
+  for (const [slug, name] of Object.entries(attribute.terms)) if (name.length > 2) t(name, attribute.en.terms[slug]);
 }
 for (const category of Object.values(catalog.categories)) t(category.name, category.en);
 const prints = catalog.attributes.estampa;

@@ -48,6 +48,7 @@ class Cosmic_Hero extends Widget_Base {
 
 	protected function register_controls(): void {
 		$this->register_content_controls();
+		$this->register_video_controls();
 		$this->register_navigation_controls();
 		$this->motion_control();
 		$this->register_style_controls();
@@ -78,7 +79,7 @@ class Cosmic_Hero extends Widget_Base {
 			array(
 				'label'   => 'Chamada acima do logo',
 				'type'    => Controls_Manager::TEXT,
-				'default' => '● Progressive trance · Live act',
+				'default' => '',
 			)
 		);
 		$this->add_control(
@@ -86,7 +87,7 @@ class Cosmic_Hero extends Widget_Base {
 			array(
 				'label'   => 'Título (h1)',
 				'type'    => Controls_Manager::TEXT,
-				'default' => 'SCORPION',
+				'default' => 'Live',
 			)
 		);
 		$this->add_control(
@@ -94,7 +95,7 @@ class Cosmic_Hero extends Widget_Base {
 			array(
 				'label'   => 'Tagline',
 				'type'    => Controls_Manager::TEXT,
-				'default' => 'Progressive trance · Live act',
+				'default' => 'Progressive Trance Live Set',
 			)
 		);
 		$this->add_control(
@@ -170,6 +171,82 @@ class Cosmic_Hero extends Widget_Base {
 				'label'       => 'Imagem de fundo (sutil)',
 				'type'        => Controls_Manager::MEDIA,
 				'description' => 'Aparece misturada à nebulosa. Opacidade na aba Estilo.',
+			)
+		);
+
+		$this->end_controls_section();
+	}
+
+	/**
+	 * Momentos ao vivo (branch HeroVid): a nebulosa alterna com trechos de um
+	 * vídeo. O vídeo pausa durante a nebulosa e retoma de onde parou.
+	 */
+	private function register_video_controls(): void {
+		$this->start_controls_section( 'video_section', array( 'label' => 'Vídeo (momentos ao vivo)' ) );
+
+		$this->add_control(
+			'video_enabled',
+			array(
+				'label'        => 'Alternar a nebulosa com vídeo',
+				'type'         => Controls_Manager::SWITCHER,
+				'default'      => 'yes',
+				'return_value' => 'yes',
+				'description'  => 'Desligado, o hero fica só com a nebulosa. O vídeo também não toca para quem pede menos movimento ou economia de dados.',
+			)
+		);
+		$this->add_control(
+			'video',
+			array(
+				'label'       => 'Vídeo',
+				'type'        => Controls_Manager::MEDIA,
+				'media_types' => array( 'video' ),
+				'description' => 'MP4 (H.264), sem áudio, 1080p, de preferência até 15 MB. Toca em trechos, do começo ao fim, e recomeça.',
+				'condition'   => array( 'video_enabled' => 'yes' ),
+			)
+		);
+		$this->add_control(
+			'video_mobile',
+			array(
+				'label'       => 'Vídeo para celular (opcional)',
+				'type'        => Controls_Manager::MEDIA,
+				'media_types' => array( 'video' ),
+				'description' => 'Versão mais leve (720p) com o mesmo conteúdo. Sem ela, o celular usa o vídeo principal.',
+				'condition'   => array( 'video_enabled' => 'yes' ),
+			)
+		);
+		$this->add_control(
+			'hero_seconds',
+			array(
+				'label'       => 'Tempo da nebulosa (segundos)',
+				'type'        => Controls_Manager::NUMBER,
+				'min'         => 1,
+				'max'         => 60,
+				'step'        => 0.5,
+				'default'     => 6,
+				'separator'   => 'before',
+				'condition'   => array( 'video_enabled' => 'yes' ),
+			)
+		);
+		$this->add_control(
+			'video_seconds',
+			array(
+				'label'     => 'Tempo de cada trecho do vídeo (segundos)',
+				'type'      => Controls_Manager::NUMBER,
+				'min'       => 1,
+				'max'       => 60,
+				'step'      => 0.5,
+				'default'   => 6,
+				'condition' => array( 'video_enabled' => 'yes' ),
+			)
+		);
+		$this->add_control(
+			'video_label',
+			array(
+				'label'       => 'Selo durante o vídeo',
+				'type'        => Controls_Manager::TEXT,
+				'default'     => 'Live moments',
+				'description' => 'Aparece no canto durante o vídeo. Deixe em branco para não mostrar.',
+				'condition'   => array( 'video_enabled' => 'yes' ),
 			)
 		);
 
@@ -310,6 +387,7 @@ class Cosmic_Hero extends Widget_Base {
 			<?php if ( $image ) : ?>
 				<div class="cosmicMedia" aria-hidden="true" style="background-image:url('<?php echo esc_url( $image ); ?>')"></div>
 			<?php endif; ?>
+			<?php $this->render_scenes( $s ); ?>
 			<?php $this->render_navigation( $s, $id, $artist ); ?>
 			<div class="cosmicContent cosmicWrap">
 				<?php if ( ! empty( $s['kicker'] ) ) : ?>
@@ -341,8 +419,6 @@ class Cosmic_Hero extends Widget_Base {
 			<?php if ( '' !== $ticker ) : ?>
 				<div class="cosmicTicker">
 					<div class="tickerTrack"><span><?php echo esc_html( $ticker ); ?> · </span><span aria-hidden="true"><?php echo esc_html( $ticker ); ?> · </span></div>
-					<?php // Pausa do letreiro (plano 004): o script mostra o botão quando há movimento. ?>
-					<button class="tickerToggle" type="button" aria-pressed="false" aria-label="<?php esc_attr_e( 'Pause ticker', 'scorpion-core' ); ?>" data-label-pause="<?php esc_attr_e( 'Pause ticker', 'scorpion-core' ); ?>" data-label-play="<?php esc_attr_e( 'Play ticker', 'scorpion-core' ); ?>" hidden><svg class="iconPause" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="iconPlay" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 1l9 5-9 5z"/></svg></button>
 				</div>
 			<?php endif; ?>
 		</header>
@@ -355,6 +431,33 @@ class Cosmic_Hero extends Widget_Base {
 		if ( ! empty( $link['url'] ) ) {
 			$this->add_link_attributes( $key, $link );
 		}
+	}
+
+	/**
+	 * Camada do vídeo. O src fica em data-*: o script só o carrega depois da
+	 * página pronta e quando o movimento é permitido.
+	 *
+	 * @param array<string,mixed> $s
+	 */
+	private function render_scenes( array $s ): void {
+		// Sem vídeo escolhido, o controle de mídia guarda a imagem placeholder do Elementor.
+		$video = empty( $s['video']['id'] ) ? '' : (string) ( $s['video']['url'] ?? '' );
+		if ( 'yes' !== ( $s['video_enabled'] ?? '' ) || '' === $video ) {
+			return;
+		}
+		$mobile  = empty( $s['video_mobile']['id'] ) ? '' : (string) ( $s['video_mobile']['url'] ?? '' );
+		$seconds = static fn( $value ): int => (int) round( 1000 * min( 60, max( 1, (float) ( $value ?: 6 ) ) ) );
+		$label   = (string) ( $s['video_label'] ?? '' );
+		?>
+		<div class="heroScenes" data-src="<?php echo esc_url( $video ); ?>" data-src-mobile="<?php echo esc_url( $mobile ?: $video ); ?>" data-hero-ms="<?php echo esc_attr( (string) $seconds( $s['hero_seconds'] ?? 6 ) ); ?>" data-scene-ms="<?php echo esc_attr( (string) $seconds( $s['video_seconds'] ?? 6 ) ); ?>">
+			<div class="heroScenesFrame" aria-hidden="true">
+				<video class="heroScenesVideo" muted playsinline loop preload="none" disablepictureinpicture tabindex="-1"></video>
+			</div>
+			<?php if ( '' !== $label ) : ?>
+				<p class="heroScenesTag" aria-hidden="true"><i></i><?php echo esc_html( $label ); ?></p>
+			<?php endif; ?>
+		</div>
+		<?php
 	}
 
 	/** @param array<string,mixed> $s */
@@ -385,10 +488,11 @@ class Cosmic_Hero extends Widget_Base {
 
 	private function render_wordmark( string $artist ): void {
 		if ( 'scorpion' !== strtolower( $artist ) ) {
-			printf( '<span class="alternateMark">%s</span>', esc_html( $artist ) );
+			printf( '<span class="alternateMark" data-no-translation>%s</span>', esc_html( $artist ) );
 			return;
 		}
-		echo '<span class="markLetters">';
+		// Letras soltas não passam pelo TranslatePress (um "P" viraria "S", tamanho da loja).
+		echo '<span class="markLetters" data-no-translation>';
 		foreach ( array( 'S', 'C', 'icon', 'R', 'P', 'I', 'O', 'N' ) as $index => $part ) {
 			printf( '<span class="markLetter" style="--i:%d">', (int) $index );
 			if ( 'icon' === $part ) {

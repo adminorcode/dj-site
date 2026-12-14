@@ -61,3 +61,5 @@ next-env.d.ts
 # WordPress (plano 003)
 !/wordpress/.env.example
 /wordpress/.local/
+# Vídeos do hero (pesados): ficam só na máquina; o seed pula se faltarem
+/wordpress/seed/media/hero-moments*.mp4

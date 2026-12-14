@@ -179,30 +179,46 @@
 .isOffscreen .tickerTrack,
 .isOffscreen .cosmicButton::after { animation-play-state: paused; }
 
-/* Pausa do letreiro: 32 × 32 px, à direita, sobre a faixa. */
-.tickerToggle {
+
+/* Momentos ao vivo: trechos de vídeo alternando com a nebulosa (fade).
+   Fica abaixo do conteúdo (z 2) e acima das camadas de fundo. */
+.heroScenes { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.heroScenesFrame { position: absolute; inset: 0; opacity: 0; transition: opacity .5s ease; }
+.heroScenesVideo { display: block; width: 100%; height: 100%; object-fit: cover; }
+.heroScenes::after {
+  content: '';
   position: absolute;
-  top: 50%;
-  right: 6px;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  margin-top: -16px;
-  padding: 0;
-  border: 1px solid currentColor;
-  background-color: inherit; /* a cor da faixa vem do controle do widget */
-  color: inherit;
-  cursor: pointer;
+  inset: 0;
+  opacity: 0;
+  transition: opacity .5s ease;
+  background:
+    radial-gradient(ellipse at 50% 48%, #020609d9 0%, #0206098c 38%, #02060933 72%),
+    linear-gradient(#020609b3, transparent 22%, transparent 72%, #020609);
 }
-.tickerToggle[hidden] { display: none; }
-.tickerToggle svg { width: 12px; height: 12px; fill: currentColor; }
-.tickerToggle .iconPlay,
-.tickerToggle[aria-pressed='true'] .iconPause { display: none; }
-.tickerToggle[aria-pressed='true'] .iconPlay { display: block; }
-/* A faixa recorta o que passa dela: o foco fica por dentro do botão. */
-.cosmicHero .tickerToggle:focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }
+.heroScenes[data-active] .heroScenesFrame,
+.heroScenes[data-active]::after { opacity: 1; }
+.heroScenesTag {
+  position: absolute;
+  top: 96px;
+  left: max(16px, calc((100% - 1320px) / 2));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 11px 'Share Tech Mono', monospace;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: #e8f4f8;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity .4s, transform .4s;
+}
+.heroScenesTag i { width: 8px; height: 8px; border-radius: 50%; background: #ff3b5c; box-shadow: 0 0 10px #ff3b5c; animation: heroScenesBlink 1.2s infinite; }
+.heroScenes[data-active] .heroScenesTag { opacity: 1; transform: none; }
+.cosmicHero .cosmicKicker, .cosmicHero .cosmicIntro, .cosmicStars, .starCanvas { transition: opacity .5s ease; }
+.cosmicHero[data-scene] .cosmicKicker, .cosmicHero[data-scene] .cosmicIntro { opacity: .35; }
+.cosmicHero[data-scene] .cosmicStars, .cosmicHero[data-scene] .starCanvas { opacity: .15; }
+.isOffscreen .heroScenesTag i { animation-play-state: paused; }
+@keyframes heroScenesBlink { 50% { opacity: .25; } }
 
 /* Foco */
 .cosmicHero :focus-visible { outline: 3px solid #aaff00; outline-offset: 5px; }
@@ -239,6 +255,7 @@
   .cosmicMark { font-size: clamp(2rem, 9vw, 4rem); }
   .cosmicHero .cosmicIntro { font-size: .9rem; }
   .cosmicActions { margin: 1.5rem auto; }
+  .heroScenesTag { top: 84px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -247,6 +264,6 @@
   .tickerTrack { display: block; min-width: 0; animation: none; }
   .cosmicTicker { white-space: normal; max-height: 7em; overflow-y: auto; }
   .cosmicTicker span[aria-hidden='true'] { display: none; }
-  .tickerToggle { display: none; }
   .cosmicHero .cosmicScroll { bottom: 110px; }
+  .heroScenes { display: none; }
 }

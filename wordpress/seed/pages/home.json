@@ -36,9 +36,9 @@
             "source": "library"
           },
           "artist_name": "Scorpion",
-          "kicker": "● Progressive trance · Live act",
-          "title": "SCORPION",
-          "tagline": "Progressive trance · Live act",
+          "kicker": "",
+          "title": "Live",
+          "tagline": "Progressive Trance Live Set",
           "intro": "Música autoral, grooves envolventes e um bom motivo para ficar na pista.",
           "cta_label": "Pedir booking",
           "cta_link": {
@@ -52,6 +52,22 @@
             "is_external": "",
             "nofollow": ""
           },
+          "video_enabled": "yes",
+          "video": {
+            "id": "@media:hero-moments",
+            "url": "@media-url:hero-moments",
+            "alt": "",
+            "source": "library"
+          },
+          "video_mobile": {
+            "id": "@media:hero-moments-mobile",
+            "url": "@media-url:hero-moments-mobile",
+            "alt": "",
+            "source": "library"
+          },
+          "hero_seconds": 6,
+          "video_seconds": 6,
+          "video_label": "Live moments",
           "scroll_label": "Descer",
           "scroll_link": {
             "url": "#about",
@@ -520,8 +536,8 @@
         "isInner": false,
         "settings": {
           "eyebrow": "§06 · Lista de sinal",
-          "title": "Saiba",
-          "highlight": "antes.",
+          "title": "Fique",
+          "highlight": "por dentro.",
           "text": "Faixas novas, datas perto de você e o primeiro drop de merch. Poucos e-mails por ano, sem spam.",
           "consent": "Aceito receber novidades do Scorpion por e-mail ou WhatsApp. Posso sair quando quiser.",
           "button": "Entrar na lista →",

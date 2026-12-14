@@ -18,8 +18,38 @@ final class Shop {
 		add_filter( 'woocommerce_add_to_cart_fragments', array( self::class, 'cart_fragment' ) );
 		add_action( 'woocommerce_archive_description', array( self::class, 'category_nav' ), 20 );
 		add_filter( 'woocommerce_breadcrumb_defaults', array( self::class, 'breadcrumb' ) );
+		add_filter( 'get_term', array( self::class, 'term_name' ) );
+		add_filter( 'get_terms', array( self::class, 'term_names' ) );
 		add_filter( 'loop_shop_columns', static fn(): int => 3 );
 		add_filter( 'loop_shop_per_page', static fn(): int => 24 );
+	}
+
+	/**
+	 * Termos de atributo (Tamanho P–GG, Estampa) no idioma da página, pelo meta
+	 * scorpion_name_{idioma} que o seed grava. Siglas não passam pelo dicionário
+	 * do TranslatePress, que traduziria qualquer "P" da página.
+	 *
+	 * @param mixed $terms
+	 * @return mixed
+	 */
+	public static function term_names( $terms ) {
+		return is_array( $terms ) ? array_map( array( self::class, 'term_name' ), $terms ) : $terms;
+	}
+
+	/**
+	 * @param mixed $term
+	 * @return mixed
+	 */
+	public static function term_name( $term ) {
+		if ( ! $term instanceof \WP_Term || ! str_starts_with( $term->taxonomy, 'pa_' ) || ( is_admin() && ! wp_doing_ajax() ) ) {
+			return $term;
+		}
+		$name = (string) get_term_meta( $term->term_id, 'scorpion_name_' . I18n::current(), true );
+		if ( '' !== $name ) {
+			$term       = clone $term;
+			$term->name = $name;
+		}
+		return $term;
 	}
 
 	public static function is_shop_page(): bool {

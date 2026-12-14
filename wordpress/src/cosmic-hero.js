@@ -134,26 +134,102 @@ function menu(hero) {
   };
 }
 
-// Pausa do letreiro: o botão só aparece sem reduced motion (com ele, o
-// letreiro já fica parado). Os rótulos vêm do PHP, no idioma da página.
-function ticker(hero) {
-  const box = hero.querySelector('.cosmicTicker');
-  const button = box?.querySelector('.tickerToggle');
-  if (!box || !button) return () => {};
-  const label = () => {
-    const paused = box.classList.contains('isPaused');
-    button.setAttribute('aria-pressed', String(paused));
-    button.setAttribute('aria-label', (paused ? button.dataset.labelPlay : button.dataset.labelPause) || '');
+// Momentos ao vivo: a nebulosa (heroMs) alterna com trechos do vídeo
+// (sceneMs). O vídeo nunca salta: pausa na nebulosa e retoma de onde parou,
+// percorre o arquivo inteiro e recomeça. Só carrega sem reduced motion, sem
+// economia de dados e com o movimento do site ligado, e só PRELOAD_MS antes da
+// primeira cena: até lá a banda fica para as imagens e fontes da página.
+const FADE_MS = 500;
+const PRELOAD_MS = 3000;
+
+function scenes(hero) {
+  const box = hero.querySelector('.heroScenes');
+  const video = box?.querySelector('.heroScenesVideo');
+  if (!box || !video) return () => {};
+  const heroMs = Number(box.dataset.heroMs) || 6000;
+  const sceneMs = Number(box.dataset.sceneMs) || 6000;
+  const saveData = navigator.connection?.saveData === true;
+  const motionOff = () => reducedMotion.matches || saveData || document.documentElement.dataset.scMotion === 'off';
+
+  let timer = 0;
+  let loadTimer = 0;
+  let frame = 0;
+  let tick = null;
+  let loaded = false;
+  let visible = true;
+  let disposed = false;
+
+  const show = (on) => { box.toggleAttribute('data-active', on); hero.toggleAttribute('data-scene', on); };
+  const clear = () => { clearTimeout(timer); cancelAnimationFrame(frame); };
+
+  const waitHero = (ms = heroMs - FADE_MS) => {
+    clear();
+    // Fora da tela ou com a aba oculta, segura a nebulosa e tenta de novo depois.
+    timer = setTimeout(() => (visible && !document.hidden ? playScene() : waitHero(heroMs)), ms);
   };
-  const sync = () => { button.hidden = reducedMotion.matches; };
-  const onClick = () => { box.classList.toggle('isPaused'); label(); };
-  sync();
-  label();
-  button.addEventListener('click', onClick);
+
+  const load = () => {
+    clearTimeout(loadTimer);
+    if (loaded || disposed) return;
+    loaded = true;
+    video.src = window.matchMedia('(max-width: 759px)').matches ? box.dataset.srcMobile : box.dataset.src;
+    video.preload = 'auto';
+    video.load();
+  };
+
+  const playScene = () => {
+    clear();
+    load();
+    let played = 0;
+    let last = performance.now();
+    let leaving = false;
+    // Conta só o tempo em que o vídeo está de fato tocando (buffer não conta).
+    // Com a aba oculta o loop para; ao voltar, a lacuna não entra na conta.
+    tick = (now) => {
+      if (disposed || document.hidden) return;
+      if (now - last > 250) last = now;
+      if (!video.paused && video.readyState >= 3) played += now - last;
+      last = now;
+      if (!leaving && played >= sceneMs - FADE_MS) { leaving = true; show(false); }
+      if (played >= sceneMs) { video.pause(); waitHero(); return; }
+      frame = requestAnimationFrame(tick);
+    };
+    show(true);
+    video.play().then(() => { last = performance.now(); frame = requestAnimationFrame(tick); }, () => { show(false); waitHero(heroMs); });
+  };
+
+  const stop = () => { clear(); video.pause(); show(false); };
+  const sync = () => {
+    if (disposed) return;
+    const off = motionOff();
+    box.classList.toggle('isLive', !off);
+    if (off) { stop(); return; }
+    if (!loaded && !loadTimer) loadTimer = setTimeout(load, Math.max(0, heroMs - FADE_MS - PRELOAD_MS));
+    if (!box.hasAttribute('data-active')) waitHero(heroMs);
+  };
+
+  const onVisibility = () => {
+    if (document.hidden) { cancelAnimationFrame(frame); video.pause(); return; }
+    if (!box.hasAttribute('data-active') || !tick) return;
+    video.play().then(() => { cancelAnimationFrame(frame); frame = requestAnimationFrame(tick); }, () => {});
+  };
+  const observer = 'IntersectionObserver' in window ? new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }) : null;
+
+  if (document.readyState === 'complete') sync();
+  else window.addEventListener('load', sync, { once: true });
+  observer?.observe(box);
+  document.addEventListener('visibilitychange', onVisibility);
   reducedMotion.addEventListener('change', sync);
+
   return () => {
-    button.removeEventListener('click', onClick);
+    disposed = true;
+    clearTimeout(loadTimer);
+    stop();
+    observer?.disconnect();
+    window.removeEventListener('load', sync);
+    document.removeEventListener('visibilitychange', onVisibility);
     reducedMotion.removeEventListener('change', sync);
+    hero.removeAttribute('data-scene');
   };
 }
 
@@ -178,7 +254,7 @@ function mount(element) {
   instances.get(element)?.();
   const hero = element.querySelector('.cosmicHero');
   if (!hero) { instances.delete(element); return; }
-  const parts = [menu(hero), nebula(hero), ticker(hero), offscreen(hero)];
+  const parts = [menu(hero), nebula(hero), offscreen(hero), scenes(hero)];
   const canvas = hero.querySelector('.starCanvas');
   if (canvas) parts.push(starField(canvas));
   element.dataset.scorpionReady = 'true';
