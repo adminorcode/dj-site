@@ -8,7 +8,7 @@
     "remote": "origin",
     "repository": "adminorcode/dj-site",
     "base_branch": "master",
-    "branch_pattern": "codex/{ticket}-{slug}"
+    "branch_pattern": "feat/{ticket}-{slug}"
   },
   "paths": {
     "plans": "plans",
