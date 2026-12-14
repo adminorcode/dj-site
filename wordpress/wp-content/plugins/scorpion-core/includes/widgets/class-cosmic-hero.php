@@ -296,6 +296,7 @@ class Cosmic_Hero extends Widget_Base {
 					array( 'label' => 'Sobre', 'link' => array( 'url' => '#about' ) ),
 					array( 'label' => 'Galeria', 'link' => array( 'url' => '#gallery' ) ),
 					array( 'label' => 'Contato', 'link' => array( 'url' => '#contact' ) ),
+					array( 'label' => 'Meus pedidos', 'link' => array( 'url' => '/meus-pedidos/' ) ),
 					array( 'label' => 'Press kit ↗', 'link' => array( 'url' => '/press-kit/' ) ),
 				),
 			)

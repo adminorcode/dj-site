@@ -123,6 +123,15 @@
             },
             {
               "_id": "r00006",
+              "label": "Meus pedidos",
+              "link": {
+                "url": "/meus-pedidos/",
+                "is_external": "",
+                "nofollow": ""
+              }
+            },
+            {
+              "_id": "r00007",
               "label": "Press kit ↗",
               "link": {
                 "url": "/press-kit/",

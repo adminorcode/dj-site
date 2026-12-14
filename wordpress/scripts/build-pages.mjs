@@ -117,6 +117,7 @@ async function home() {
     [t('Galeria', 'Gallery'), '#gallery'],
     [t('Contato', 'Contact'), '#contact'],
     [t('Loja', 'Shop'), '/loja/'],
+    [t('Meus pedidos', 'My orders'), '/meus-pedidos/'],
     ['Press kit ↗', '/press-kit/'],
   ];
   heroWidget.settings = {
@@ -143,7 +144,12 @@ async function home() {
     scroll_label: t('Descer', 'Descend'),
     scroll_link: link('#about'),
     ticker,
-    nav_links: heroWidget.settings.nav_links.map((item, index) => ({ ...item, label: nav[index][0], link: link(nav[index][1]) })),
+    // Mantém os _id já gravados; item novo ganha o próximo (r00007, ...).
+    nav_links: nav.map(([label, url], index) => ({
+      ...(heroWidget.settings.nav_links[index] ?? { _id: `r${String(index + 1).padStart(5, '0')}` }),
+      label,
+      link: link(url),
+    })),
     _css_classes: heroWidget.settings._css_classes,
     __globals__: heroWidget.settings.__globals__,
   };
@@ -323,6 +329,7 @@ function pressKit() {
           { label: 'Live sets', link: link('/#live') },
           { label: 'Downloads', link: link('#downloads') },
           { label: t('Loja', 'Shop'), link: link('/loja/') },
+          { label: t('Meus pedidos', 'My orders'), link: link('/meus-pedidos/') },
         ]),
         cta_label: 'Booking ↗',
         cta_link: link('/#contact'),

@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
+import { clearMessages, waitForMessage } from './support/mailpit.mjs';
 
 // Etapa 5 do plano 003 (AC-08): catálogo das peças oficiais, compra como
 // visitante com tamanho, estampa, frete fixo e pagamento de teste, e o pedido
@@ -69,6 +70,8 @@ test('compra como visitante chega ao admin com tamanho, estampa e frete', async 
   // O checkout grava o endereço com atraso (lotes em /wc/store/v1/batch); um
   // clique enquanto isso acontece é ignorado pelo bloco, então o clique repete
   // até a página do pedido abrir.
+  // Caixa limpa: o endereço é fixo e o Mailpit guarda as compras anteriores.
+  await clearMessages('pedido-teste@example.com');
   const placeOrder = page.locator('.wc-block-components-checkout-place-order-button');
   await expect(async () => {
     await placeOrder.click();
@@ -77,6 +80,15 @@ test('compra como visitante chega ao admin com tamanho, estampa e frete', async 
   const orderId = page.url().match(/order-received\/(\d+)/)[1];
   await expect(page.locator('.woocommerce-order, .wc-block-order-confirmation-status').first()).toBeVisible();
   await expect(page.getByText('Escorpião claro').first()).toBeVisible();
+
+  // Plano 005 (AC-01): a página de obrigado e o e-mail do pedido levam à área do cliente.
+  const entry = page.locator('[data-sc-entry="thankyou"]');
+  await expect(entry).toContainText('Acompanhe seu pedido');
+  await expect(entry.getByRole('link', { name: 'Meus pedidos' })).toHaveAttribute('href', /\/meus-pedidos\/$/);
+  await page.screenshot({ path: `.local/evidence/005-obrigado-${test.info().project.name}.png`, fullPage: true });
+  const mail = await waitForMessage('pedido-teste@example.com', { subject: /^(?!Seu acesso).*pedido/i });
+  expect(mail.HTML).toContain('/meus-pedidos/');
+  expect(mail.HTML).toContain('Acompanhe seu pedido');
 
   await page.goto('/wp-login.php');
   await page.locator('#user_login').fill(process.env.WORDPRESS_ADMIN_USER ?? 'admin');

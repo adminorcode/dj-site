@@ -53,7 +53,7 @@ final class Shop {
 	}
 
 	public static function is_shop_page(): bool {
-		return function_exists( 'is_woocommerce' ) && ( is_woocommerce() || is_cart() || is_checkout() || is_account_page() );
+		return function_exists( 'is_woocommerce' ) && ( is_woocommerce() || is_cart() || is_checkout() || is_account_page() || Customer_Area::is_page() );
 	}
 
 	public static function theme_header_footer( bool $display ): bool {
@@ -73,6 +73,10 @@ final class Shop {
 			return;
 		}
 		wp_enqueue_style( 'scorpion-shop', Plugin::asset_url( 'css/shop.css' ), array( 'scorpion-site' ), Plugin::asset_version( 'css/shop.css' ) );
+		if ( Customer_Area::is_page() ) {
+			wp_enqueue_style( 'scorpion-customer', Plugin::asset_url( 'css/customer.css' ), array( 'scorpion-shop' ), Plugin::asset_version( 'css/customer.css' ) );
+			wp_enqueue_script( 'scorpion-customer', Plugin::asset_url( 'build/customer.js' ), array(), Plugin::asset_version( 'build/customer.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+		}
 		// Mantém o número do carrinho certo depois de "Adicionar ao carrinho" por AJAX na listagem.
 		wp_enqueue_script( 'wc-cart-fragments' );
 	}
@@ -95,6 +99,7 @@ final class Shop {
 			array( __( 'Music', 'scorpion-core' ), home_url( '/#music' ) ),
 			array( __( 'Shop', 'scorpion-core' ), wc_get_page_permalink( 'shop' ) ),
 			array( 'Press kit', home_url( '/press-kit/' ) ),
+			array( __( 'My orders', 'scorpion-core' ), Customer_Area::url() ),
 		);
 		echo '<nav class="sc-topbar sc-shop-bar" aria-label="' . esc_attr__( 'Main', 'scorpion-core' ) . '">';
 		printf( '<a class="sc-topbar__logo" href="%s">Scorpion</a>', esc_url( home_url( '/' ) ) );

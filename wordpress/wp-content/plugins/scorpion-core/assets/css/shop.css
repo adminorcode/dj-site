@@ -696,3 +696,39 @@ body.sc-shop {
 		padding: 0 12px;
 	}
 }
+
+/* Plano 005: cartão "Acompanhe seu pedido" na página de obrigado. */
+.sc-orders-entry {
+	display: grid;
+	justify-items: start;
+	gap: 12px;
+	margin: 0 0 40px;
+	padding: 24px;
+	border: 1px solid rgba(232, 244, 248, 0.16);
+	border-left: 3px solid var(--sc-lime);
+	background: #071015;
+}
+
+.sc-orders-entry__kicker {
+	margin: 0;
+	color: var(--sc-cyan);
+}
+
+.sc-orders-entry__text {
+	margin: 0;
+	max-width: 60ch;
+	color: var(--sc-muted);
+	line-height: 1.55;
+}
+
+.sc-orders-entry .sc-btn {
+	border-radius: 0;
+	text-decoration: none;
+}
+
+.sc-orders-entry .sc-btn--lime,
+.sc-orders-entry .sc-btn--lime:focus {
+	border-color: var(--sc-lime);
+	background: var(--sc-lime);
+	color: var(--sc-abyss);
+}

@@ -1,6 +1,6 @@
 # Status consolidado
 
-Última atualização: 2026-12-09.
+Última atualização: 2026-12-14.
 
 | ID | Plano | Status | Próximo marco | Tracker externo |
 |---|---|---|---|---|
@@ -8,6 +8,7 @@
 | 002 | [Incorporar direção visual do demo 3](./002-direcao-visual-demo-3/README.md) | Cancelado — substituído pelo 003 | Hero implementado no Next vira referência visual do 003 | N/A |
 | 003 | [Migração para WordPress com Elementor](./003-migracao-wordpress-elementor/README.md) | Em andamento | Aprovação da etapa 4 e dos idiomas pt-BR/EN; depois etapa 6: validação final | N/A |
 | 004 | [Parallax e movimento nas seções D2](./004-movimento-parallax/README.md) | Concluído | Etapas 1 a 6 concluídas e no `master` | N/A |
+| 005 | [Área do cliente: acompanhar pedidos](./005-area-do-cliente/README.md) | Implementado | Etapas 1 a 5 concluídas e validadas (61 testes verdes), sem commit. D-05 (prazo de produção) pendente | N/A |
 
 ## Etapas do plano 003
 

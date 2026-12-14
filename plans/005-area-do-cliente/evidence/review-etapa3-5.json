@@ -1,0 +1,120 @@
+{
+  "schema_version": 2,
+  "summary": "Etapas 005.3 a 005.5: interface da área do cliente (login, lista, detalhe com stepper, previsão, rastreio com copiar, peças e resumo), customer.css e customer.js como melhoria progressiva; pontos de entrada (barra da loja, menu do hero, barra do press kit, página de obrigado e e-mails do cliente) em PT e EN; validação final. Revisão por specdev-reviewer sem P1/P2; seis P3, cinco corrigidos (e-mail do pedido no teste, cartão/bloco fora de pedido falho ou cancelado, idioma do link no e-mail, texto puro sem entidades HTML, botão restaurado ao voltar pelo histórico) e um verificado e corrigido (menu do hero com 7 links quebrava linha entre 760 e 1099 px).",
+  "verdict": "approve",
+  "scope": {
+    "base": "727694a2d6f9de1053d6c35a51a741b5e3248144",
+    "head": "727694a2d6f9de1053d6c35a51a741b5e3248144 + working tree (git diff -- wordpress sha256 4c93fdb3f198b643216793f15a2399154c1140ff5752cde15ff0350368b70238; arquivos novos src/customer.js + assets/build/customer.js sha256 1501c533f9cecd634064a9944d5bbbc1645864e29ec4816500613a35f4d031d9), branch codex/005-area-do-cliente; inclui as etapas 1 e 2",
+    "files": [
+      "wordpress/wp-content/plugins/scorpion-core/includes/class-customer-area.php",
+      "wordpress/wp-content/plugins/scorpion-core/includes/class-order-tracking.php",
+      "wordpress/wp-content/plugins/scorpion-core/includes/class-shop.php",
+      "wordpress/wp-content/plugins/scorpion-core/includes/widgets/class-cosmic-hero.php",
+      "wordpress/wp-content/plugins/scorpion-core/assets/css/customer.css",
+      "wordpress/wp-content/plugins/scorpion-core/assets/css/shop.css",
+      "wordpress/wp-content/plugins/scorpion-core/assets/css/cosmic-hero.css",
+      "wordpress/wp-content/plugins/scorpion-core/languages/scorpion-core-pt_BR.l10n.php",
+      "wordpress/src/customer.js",
+      "wordpress/wp-content/plugins/scorpion-core/assets/build/customer.js",
+      "wordpress/scripts/build-pages.mjs",
+      "wordpress/seed/seed.php",
+      "wordpress/seed/pages/home.json",
+      "wordpress/seed/pages/press-kit.json",
+      "wordpress/seed/i18n/en_US.json",
+      "wordpress/tests/customer-area.spec.mjs",
+      "wordpress/tests/shop.spec.mjs",
+      "wordpress/tests/support/mailpit.mjs"
+    ]
+  },
+  "checks": [
+    {
+      "cwd": "wordpress",
+      "argv": [
+        "docker",
+        "compose",
+        "exec",
+        "-T",
+        "wordpress",
+        "php",
+        "-l",
+        "/dev/stdin"
+      ],
+      "status": "passed",
+      "evidence": "No syntax errors detected em class-customer-area.php, class-shop.php, class-cosmic-hero.php e seed.php"
+    },
+    {
+      "cwd": "wordpress",
+      "argv": [
+        "docker",
+        "compose",
+        "--profile",
+        "tools",
+        "run",
+        "--rm",
+        "-T",
+        "cli",
+        "wp",
+        "eval-file",
+        "-",
+        "--allow-root"
+      ],
+      "status": "passed",
+      "evidence": "Verificações de servidor das etapas 1 e 2 reexecutadas: 'Tudo certo' nas duas"
+    },
+    {
+      "cwd": "wordpress",
+      "argv": [
+        "docker",
+        "compose",
+        "--profile",
+        "tools",
+        "run",
+        "--rm",
+        "node",
+        "npm",
+        "run",
+        "-s",
+        "container:test",
+        "--",
+        "tests/customer-area.spec.mjs",
+        "tests/shop.spec.mjs",
+        "tests/home.spec.mjs",
+        "tests/hero.spec.mjs",
+        "tests/i18n.spec.mjs",
+        "--trace=off"
+      ],
+      "status": "passed",
+      "evidence": "61 passed, 7 skipped (admin e inscrições só no desktop; menu móvel e barra rápida só no celular), 5.7 min, desktop e mobile; capturas .local/evidence/005-*.png (18)"
+    },
+    {
+      "cwd": "wordpress",
+      "argv": [
+        "docker",
+        "compose",
+        "--profile",
+        "tools",
+        "run",
+        "--rm",
+        "node",
+        "npm",
+        "run",
+        "-s",
+        "container:test",
+        "--",
+        "tests/shop.spec.mjs",
+        "--grep",
+        "compra como visitante",
+        "--trace=off"
+      ],
+      "status": "passed",
+      "evidence": "2 passed depois do ajuste de CSS do botão da página de obrigado (sem sublinhado)"
+    }
+  ],
+  "limitations": [
+    "Specs rodadas com --trace=off: no Docker Desktop desta máquina o fechamento de contexto com trace (retain-on-failure) travava; sem trace o mesmo cenário passa. Diagnóstico registrado na etapa 5.",
+    "O template de confirmação em blocos do WooCommerce não foi verificado; o checkout do site usa a página de obrigado clássica, coberta pela spec de compra.",
+    "Revisão estática por specdev-reviewer; segurança do token/cookie revisada na etapa 2 (review-etapa2.json)."
+  ],
+  "blockers": [],
+  "findings": []
+}

@@ -378,7 +378,7 @@ $scorpion_seed(
 // conteúdo ainda for o que o seed gravou (hash em `_scorpion_seed_hash`).
 $scorpion_seed(
 	'pages',
-	9,
+	10,
 	static function (): void {
 		$media   = get_option( 'scorpion_seed_media', array() );
 		$resolve = static function ( $value ) use ( &$resolve, $media ) {
@@ -465,7 +465,7 @@ $scorpion_seed(
 // no painel do TranslatePress (status diferente de "não traduzido") é mantida.
 $scorpion_seed(
 	'translations',
-	6,
+	7,
 	static function (): void {
 		if ( ! class_exists( 'TRP_Translate_Press' ) ) {
 			WP_CLI::error( 'TranslatePress inativo: idiomas não configurados.' );
@@ -833,3 +833,32 @@ if ( 'local' === wp_get_environment_type() ) {
 		}
 	);
 }
+
+// Área do cliente (plano 005): página "Meus pedidos" com o shortcode que mostra
+// o acesso por link, a lista e o detalhe dos pedidos. Não é página do
+// Elementor; o visual vem de includes/class-customer-area.php e customer.css.
+$scorpion_seed(
+	'customer-area',
+	1,
+	static function (): void {
+		$slug    = \Scorpion\Core\Customer_Area::PAGE_SLUG;
+		$content = '[' . \Scorpion\Core\Customer_Area::SHORTCODE . ']';
+		$page    = get_page_by_path( $slug, OBJECT, 'page' );
+		$data    = array(
+			'post_type'    => 'page',
+			'post_status'  => 'publish',
+			'post_title'   => 'Meus pedidos',
+			'post_name'    => $slug,
+			'post_content' => $content,
+		);
+		if ( $page ) {
+			$data['ID'] = $page->ID;
+		}
+		$page_id = wp_insert_post( $data, true );
+		if ( is_wp_error( $page_id ) ) {
+			WP_CLI::error( $page_id->get_error_message() );
+		}
+		update_post_meta( $page_id, '_scorpion_description', 'Acompanhe seus pedidos da loja Scorpion: etapa, previsão de entrega e rastreio.' );
+		WP_CLI::log( "página {$slug}: {$page_id}" );
+	}
+);

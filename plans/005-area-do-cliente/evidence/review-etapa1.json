@@ -1,0 +1,50 @@
+{
+  "schema_version": 2,
+  "summary": "Etapa 005.1: status Em produção/Enviado, data das etapas, Peça pronta por item, metabox de rastreio e previsão manual, configuração dos prazos e Order_Tracking::view(). Revisão própria encontrou e corrigiu um P2 (filtro woocommerce_valid_order_statuses_for_payment_complete permitiria payment_complete voltar um pedido em produção para processando). Sem achados abertos.",
+  "verdict": "approve",
+  "scope": {
+    "base": "727694a2d6f9de1053d6c35a51a741b5e3248144",
+    "head": "727694a2d6f9de1053d6c35a51a741b5e3248144 + working tree (git diff -- wordpress sha256 9873bbfa9657e179a70aaccd2e3a6565d43147d46f6adc65b47f43b164fc7fbb), branch codex/005-area-do-cliente",
+    "files": [
+      "wordpress/wp-content/plugins/scorpion-core/includes/class-order-tracking.php",
+      "wordpress/wp-content/plugins/scorpion-core/includes/class-plugin.php",
+      "wordpress/wp-content/plugins/scorpion-core/languages/scorpion-core-pt_BR.l10n.php",
+      "wordpress/tests/customer-area.spec.mjs",
+      "wordpress/tests/support/wc-admin.mjs"
+    ]
+  },
+  "checks": [
+    {
+      "cwd": "wordpress",
+      "argv": ["docker", "compose", "--profile", "tools", "run", "--rm", "-T", "cli", "php", "-l", "wp-content/plugins/scorpion-core/includes/class-order-tracking.php"],
+      "status": "passed",
+      "evidence": "No syntax errors detected"
+    },
+    {
+      "cwd": "wordpress",
+      "argv": ["docker", "compose", "--profile", "tools", "run", "--rm", "-T", "cli", "wp", "eval-file", "-", "--allow-root"],
+      "status": "passed",
+      "evidence": "Script de verificação da etapa (stdin): 23 OK, 0 FAIL — status, mapa de etapas, datas, previsão automática/manual/entregue, peça pronta com soma de quantidades, marca fora dos metadados de e-mail, rastreio só a partir de Enviado, cancelado, etapa pulada. Pedidos de teste apagados ao final."
+    },
+    {
+      "cwd": "wordpress",
+      "argv": ["npm", "run", "test:ui", "--", "tests/customer-area.spec.mjs", "--project=desktop"],
+      "status": "passed",
+      "evidence": "2 passed (31.7s), após rebuild da imagem com a correção"
+    },
+    {
+      "cwd": "wordpress",
+      "argv": ["npm", "run", "test:ui", "--", "tests/shop.spec.mjs"],
+      "status": "passed",
+      "evidence": "6 passed (1.1m), desktop e mobile, após a correção"
+    }
+  ],
+  "limitations": [
+    "Revisão feita pelo próprio implementador, sem revisor independente.",
+    "Salvamento da Peça pronta pelo botão Salvar dos itens (AJAX, woocommerce_saved_order_items) não tem teste de UI; o teste cobre o botão Atualizar do pedido.",
+    "Tela legada de pedidos (sem HPOS) não exercitada: o ambiente usa HPOS.",
+    "Lint do frontend (npm run lint na raiz) não se aplica: a mudança é PHP do plugin e specs do wordpress/."
+  ],
+  "blockers": [],
+  "findings": []
+}

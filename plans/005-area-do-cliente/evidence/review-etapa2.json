@@ -1,0 +1,64 @@
+{
+  "schema_version": 2,
+  "summary": "Etapa 005.2: Mailpit no compose e SMTP local, Customer_Area com página /meus-pedidos/ (seed), pedido de link com nonce, honeypot e limite, token de uso único guardado como hash, sessão em cookie assinado, lista e detalhe conferindo o dono, sair, sem cache e noindex. Revisão própria: um ajuste aplicado (cabeçalhos sem cache também no redirect do token) e uma decisão de escopo (limite por IP 20, só para IP público). Um P3 aberto.",
+  "verdict": "approve",
+  "scope": {
+    "base": "727694a2d6f9de1053d6c35a51a741b5e3248144",
+    "head": "727694a2d6f9de1053d6c35a51a741b5e3248144 + working tree (git diff -- wordpress sha256 af14c3fa0ee62d124e93d3643c7314835b311c1b0d45b49c86665f6c1c3dad12), branch codex/005-area-do-cliente; inclui a etapa 1",
+    "files": [
+      "wordpress/wp-content/plugins/scorpion-core/includes/class-customer-area.php",
+      "wordpress/wp-content/plugins/scorpion-core/includes/class-shop.php",
+      "wordpress/wp-content/plugins/scorpion-core/includes/class-plugin.php",
+      "wordpress/wp-content/plugins/scorpion-core/assets/css/customer.css",
+      "wordpress/wp-content/plugins/scorpion-core/languages/scorpion-core-pt_BR.l10n.php",
+      "wordpress/seed/seed.php",
+      "wordpress/compose.yaml",
+      "wordpress/.env.example",
+      "wordpress/tests/customer-area.spec.mjs",
+      "wordpress/tests/support/mailpit.mjs",
+      "wordpress/tests/support/wc-admin.mjs"
+    ]
+  },
+  "checks": [
+    {
+      "cwd": "wordpress",
+      "argv": ["docker", "compose", "exec", "-T", "wordpress", "php", "-l", "wp-content/plugins/scorpion-core/includes/class-customer-area.php"],
+      "status": "passed",
+      "evidence": "No syntax errors detected"
+    },
+    {
+      "cwd": "wordpress",
+      "argv": ["docker", "compose", "--profile", "tools", "run", "--rm", "-T", "cli", "wp", "eval-file", "-", "--allow-root"],
+      "status": "passed",
+      "evidence": "Verificação da etapa 2: 14 OK — página seed, limite por IP público (21ª recusada) e IP privado fora do limite, token vence, guarda só hash, validade de 15 min, segunda remoção falha (uso único), cookie válido/adulterado/vencido/malformado, lista sem diferença de maiúsculas e sem rascunho, dono conferido no detalhe. Verificação da etapa 1 reexecutada: Tudo certo."
+    },
+    {
+      "cwd": "wordpress",
+      "argv": ["npm", "run", "test:ui", "--", "tests/customer-area.spec.mjs", "tests/shop.spec.mjs"],
+      "status": "passed",
+      "evidence": "16 passed, 2 skipped (testes de admin só no desktop), 4.8 min, desktop e mobile"
+    },
+    {
+      "cwd": "wordpress",
+      "argv": ["npm", "run", "test:ui", "--", "tests/customer-area.spec.mjs", "--grep", "login:|limite:", "--project=desktop"],
+      "status": "passed",
+      "evidence": "2 passed depois de refazer o arquivo de traduções sem realinhar as linhas existentes (mesmas mensagens)"
+    }
+  ],
+  "limitations": [
+    "Revisão feita pelo próprio implementador, sem revisor independente.",
+    "Token vencido conferido pelo wp eval (transient), não pela UI: não há como avançar o relógio do servidor pelo navegador.",
+    "Login, lista e detalhe ainda com markup mínimo; visual, inglês em /en/ e acessibilidade completa são das etapas 3 e 4.",
+    "Cookie Secure só é exercitado fora do ambiente local (aqui é http)."
+  ],
+  "blockers": [],
+  "findings": [
+    {
+      "severity": "P3",
+      "file": "wordpress/wp-content/plugins/scorpion-core/includes/class-customer-area.php",
+      "line": 118,
+      "title": "Tempo de resposta pode indicar se o e-mail tem pedidos",
+      "body": "Com pedidos, handle_link envia o e-mail (SMTP) antes do redirect; sem pedidos, responde na hora. A mensagem é igual, mas medir o tempo revela o comprador. Impacto baixo (a loja não guarda dados sensíveis além do pedido e o limite por e-mail freia sondagem em massa). Correção possível: enviar depois de responder (fila ou cron), quando houver hospedagem definida (D-03 do plano 003)."
+    }
+  ]
+}

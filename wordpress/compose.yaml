@@ -11,6 +11,8 @@ x-wordpress-environment: &wordpress-environment
   WORDPRESS_ADMIN_PASSWORD: ${WORDPRESS_ADMIN_PASSWORD}
   WORDPRESS_ADMIN_EMAIL: ${WORDPRESS_ADMIN_EMAIL}
   WP_CLI_ALLOW_ROOT: "1"
+  # E-mail local vai para o Mailpit (plano 005). Vazio no .env desliga o SMTP.
+  SCORPION_SMTP_HOST: ${SCORPION_SMTP_HOST-mailpit:1025}
 
 x-wordpress-volumes: &wordpress-volumes
   - wordpress_runtime:/var/www/html
@@ -32,6 +34,17 @@ services:
       timeout: 5s
       retries: 30
       start_period: 10s
+    networks: [internal]
+
+  # Caixa de e-mail do ambiente local: recebe tudo o que o WordPress envia
+  # (link de acesso de Meus pedidos, e-mails do WooCommerce). Nada sai para fora.
+  mailpit:
+    image: axllent/mailpit:v1.35.1@sha256:1f1a10999bb1ff72519f4d2693b1e08d878dd90f3beeb6abb5ecf1889f960721
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: "1"
+      MP_SMTP_AUTH_ALLOW_INSECURE: "1"
+    ports:
+      - "127.0.0.1:${MAILPIT_PORT:-8025}:8025"
     networks: [internal]
 
   init:
@@ -56,6 +69,8 @@ services:
     depends_on:
       init:
         condition: service_completed_successfully
+      mailpit:
+        condition: service_started
     environment: *wordpress-environment
     ports:
       # WORDPRESS_BIND=0.0.0.0 no .env abre o site para a rede local (ver .env.example).
@@ -106,6 +121,7 @@ services:
     environment:
       SCORPION_BASE_URL: ${WORDPRESS_URL}
       SCORPION_UPSTREAM: wordpress:80
+      SCORPION_MAILPIT_URL: http://mailpit:8025
       WORDPRESS_ADMIN_USER: ${WORDPRESS_ADMIN_USER}
       WORDPRESS_ADMIN_PASSWORD: ${WORDPRESS_ADMIN_PASSWORD}
     working_dir: /workspace

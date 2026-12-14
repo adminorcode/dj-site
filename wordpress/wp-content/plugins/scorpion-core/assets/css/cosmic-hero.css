@@ -71,6 +71,15 @@
   text-transform: uppercase;
 }
 .cosmicHero .cosmicNavLinks a:hover { color: #aaff00; }
+/* Plano 005: com "Meus pedidos" o menu tem 7 links; no tablet o espaço entre
+   eles encolhe para caber numa linha junto do seletor PT · EN. */
+@media (min-width: 760px) and (max-width: 1099px) {
+  .cosmicNavLinks { gap: 8px 14px; }
+}
+@media (min-width: 760px) and (max-width: 899px) {
+  .cosmicNavLinks { gap: 8px 10px; letter-spacing: 0; }
+  .cosmicHero .cosmicNavLinks .sc-lang { margin-left: 4px; padding-left: 8px; }
+}
 .cosmicHero .navToggle {
   display: none;
   flex: none;
